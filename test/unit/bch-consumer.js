@@ -19,7 +19,7 @@ function mockHttp () {
         data: {
           success: true,
           usd: 250,
-          psfPrice: 0.08,
+          satsPerMb: 1000,
           txData: [{ txid: 'abc' }],
           pubkey: { publicKey: '02aa' }
         }
@@ -30,7 +30,7 @@ function mockHttp () {
       return {
         data: {
           usd: 250,
-          psfPrice: 0.08,
+          satsPerMb: 1000,
           token: { id: 'cid' }
         }
       }
@@ -224,13 +224,13 @@ describe('#bch-consumer', () => {
     assert.deepEqual(http.calls[1].body, { tokenId: 'token-id', updateCache: true })
   })
 
-  it('should return the PSF write price', async () => {
+  it('should return the PSFFPP write price in sats/MB', async () => {
     const http = mockHttp()
     const uut = new BchConsumer({ restURL, axios: http })
 
     const price = await uut.bch.getPsffppWritePrice()
 
-    assert.equal(price, 0.08)
+    assert.equal(price, 1000)
     assert.equal(http.calls[0].url, `${restURL}/price/psffpp`)
   })
 
@@ -240,7 +240,7 @@ describe('#bch-consumer', () => {
 
     const result = await uut.bch.cid2json({ cid: 'bafytest' })
 
-    assert.deepEqual(result, { usd: 250, psfPrice: 0.08, token: { id: 'cid' } })
+    assert.deepEqual(result, { usd: 250, satsPerMb: 1000, token: { id: 'cid' } })
     assert.equal(http.calls[0].url, `${restURL}/ipfs/cid2json/bafytest`)
   })
 

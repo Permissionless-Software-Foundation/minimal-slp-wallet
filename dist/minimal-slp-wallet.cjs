@@ -75572,9 +75572,12 @@ var BchApi = class {
     });
     return result.data;
   }
+  // Returns the cost in satoshis to write 1MB of data to the PSFFPP
+  // (psffpp.com) IPFS pinning network. The consumer API is BCH-only, so the
+  // price is denominated in sats/MB, not PSF tokens.
   async getPsffppWritePrice() {
     const result = await this.axios.get(`${this.restURL}/price/psffpp`);
-    return result.data.psfPrice;
+    return result.data.satsPerMb;
   }
   async cid2json(inObj = {}) {
     const { cid } = inObj;
@@ -75874,8 +75877,10 @@ var AdapterRouter = class {
       throw err;
     }
   }
-  // Retrieve the current price in PSF tokens to write 1MB of data to the
-  // PSFFPP (psffpp.com) IPFS pinning network.
+  // Retrieve the current price to write 1MB of data to the PSFFPP
+  // (psffpp.com) IPFS pinning network. The consumer API returns the price in
+  // satoshis per MB (satsPerMb), since it is BCH-only. The legacy rest-api
+  // interface returns the price in PSF tokens.
   async getPsfWritePrice() {
     try {
       let price;
