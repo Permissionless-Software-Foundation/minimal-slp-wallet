@@ -60,7 +60,18 @@ const BchWallet = require('minimal-slp-wallet')
 
 ### Instantiate Library
 
-The wallet has different configuration parameters, that allow it to use web2 or web3 infrastructure. After instantiating a class, two Promises should be awaited:
+The wallet has different configuration parameters, that allow it to use web2 or web3 infrastructure. If you pass no configuration, the library ships with these defaults:
+
+```js
+{
+  interface: 'consumer-api',
+  restURL: 'https://free-bch.fullstack.cash'
+}
+```
+
+That default `restURL` is an [ipfs-bch-wallet-consumer](https://github.com/Permissionless-Software-Foundation/ipfs-bch-wallet-consumer) REST gateway. Wallet commands travel from the wallet over REST to the consumer, which proxies them over the PSF IPFS network to an [ipfs-bch-wallet-service](https://github.com/Permissionless-Software-Foundation/ipfs-bch-wallet-service) instance that provides the actual blockchain access.
+
+After instantiating a class, two Promises should be awaited:
 
 - `await bchWallet.walletInfoPromise` will resolve when the BCH has been fully created. It only takes a few microseconds. Once resolves, the object `bchWallet.walletInfo` will contain all the wallet information.
 - `await bchWallet.initialize()` will reach out to the blockchain and initialize the wallet by fetching its balance, tokens, and UTXO information. This is not necessary to call when creating a new wallet without a transaction history.
@@ -77,6 +88,8 @@ const bchWallet = new BchWallet(undefined, {
 await bchWallet.initialize()
 ```
 
+This is the *exception path*: `interface: 'rest-api'` calls go directly to a [psf-bch-api](https://github.com/Permissionless-Software-Foundation/psf-bch-api) server over plain REST. The standard endpoint is `https://bch.fullstack.cash/v6`; any bch-api compatible host works (the example above uses the older `https://api.fullstack.cash/v5/` host with an explicit API version). No IPFS is involved in this mode.
+
 #### Using Web 3 Interface
 
 ```js
@@ -90,6 +103,19 @@ const bchWallet = new BchWallet(undefined, {
 })
 await bchWallet.initialize()
 ```
+
+This is the default configuration. In `consumer-api` mode the wallet speaks REST to whatever is at `restURL`, and that consumer acts as a gateway: it forwards each wallet command over the PSF IPFS network to any reachable `ipfs-bch-wallet-service` instance, which performs the blockchain work. Your app never needs to know which service instance answers the call.
+
+#### Consumer API vs REST API
+
+| Interface | Typical `restURL` | Topology |
+|-----------|-------------------|----------|
+| `consumer-api` (default) | `https://free-bch.fullstack.cash` | wallet -> REST -> ipfs-bch-wallet-consumer -> PSF IPFS network -> ipfs-bch-wallet-service -> blockchain |
+| `rest-api` | `https://bch.fullstack.cash/v6` | wallet -> REST -> psf-bch-api -> blockchain |
+
+Use `consumer-api` when you want the resilient, decentralized Web 3 path: the consumer is a stable REST endpoint, while blockchain access is served by whichever wallet-service peer is reachable on the PSF IPFS network. Use `rest-api` when you want the simpler, fully direct Web 2 path against a specific psf-bch-api server (for example a self-hosted one, or an x402-protected endpoint as shown below).
+
+**Local-consumer fallback.** If the public gateway at `https://free-bch.fullstack.cash` is down or rate-limited, run your own [ipfs-bch-wallet-consumer](https://github.com/Permissionless-Software-Foundation/ipfs-bch-wallet-consumer) and point `restURL` at it (e.g. `http://localhost:5005`). A local consumer discovers any reachable wallet-service on the PSF IPFS network, so resilience is preserved: the REST endpoint is yours, but blockchain access can still be served by any available service peer.
 
 #### Using x402 Payment Protocol
 
