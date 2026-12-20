@@ -6,6 +6,7 @@ esbuild.build({
   entryPoints: ['index.js'],
   bundle: true,
   minify: true,
+  keepNames: true,
   format: 'iife',
   globalName: 'SlpWallet',
   outfile: 'dist/minimal-slp-wallet.min.js',
