@@ -4,6 +4,7 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 var __commonJS = (cb, mod) => function __require() {
   return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
 };
@@ -44,6 +45,7 @@ var require_delayed_stream = __commonJS({
       this._released = false;
       this._bufferedEvents = [];
     }
+    __name(DelayedStream, "DelayedStream");
     util4.inherits(DelayedStream, Stream);
     DelayedStream.create = function(source, options) {
       var delayedStream = new this();
@@ -139,6 +141,7 @@ var require_combined_stream = __commonJS({
       this._insideLoop = false;
       this._pendingNext = false;
     }
+    __name(CombinedStream, "CombinedStream");
     util4.inherits(CombinedStream, Stream);
     CombinedStream.create = function(options) {
       var combinedStream = new this();
@@ -8853,6 +8856,7 @@ var require_mime_types = __commonJS({
       }
       return false;
     }
+    __name(charset, "charset");
     function contentType(str) {
       if (!str || typeof str !== "string") {
         return false;
@@ -8868,6 +8872,7 @@ var require_mime_types = __commonJS({
       }
       return mime;
     }
+    __name(contentType, "contentType");
     function extension(type) {
       if (!type || typeof type !== "string") {
         return false;
@@ -8879,6 +8884,7 @@ var require_mime_types = __commonJS({
       }
       return exts[0];
     }
+    __name(extension, "extension");
     function lookup(path) {
       if (!path || typeof path !== "string") {
         return false;
@@ -8889,9 +8895,10 @@ var require_mime_types = __commonJS({
       }
       return exports2.types[extension2] || false;
     }
+    __name(lookup, "lookup");
     function populateMaps(extensions, types) {
       var preference = ["nginx", "apache", void 0, "iana"];
-      Object.keys(db).forEach(function forEachMimeType(type) {
+      Object.keys(db).forEach(/* @__PURE__ */ __name(function forEachMimeType(type) {
         var mime = db[type];
         var exts = mime.extensions;
         if (!exts || !exts.length) {
@@ -8909,8 +8916,9 @@ var require_mime_types = __commonJS({
           }
           types[extension2] = type;
         }
-      });
+      }, "forEachMimeType"));
     }
+    __name(populateMaps, "populateMaps");
   }
 });
 
@@ -8926,6 +8934,7 @@ var require_defer = __commonJS({
         setTimeout(fn, 0);
       }
     }
+    __name(defer, "defer");
   }
 });
 
@@ -8939,16 +8948,17 @@ var require_async = __commonJS({
       defer(function() {
         isAsync = true;
       });
-      return function async_callback(err, result) {
+      return /* @__PURE__ */ __name(function async_callback(err, result) {
         if (isAsync) {
           callback(err, result);
         } else {
-          defer(function nextTick_callback() {
+          defer(/* @__PURE__ */ __name(function nextTick_callback() {
             callback(err, result);
-          });
+          }, "nextTick_callback"));
         }
-      };
+      }, "async_callback");
     }
+    __name(async, "async");
   }
 });
 
@@ -8960,11 +8970,13 @@ var require_abort = __commonJS({
       Object.keys(state.jobs).forEach(clean.bind(state));
       state.jobs = {};
     }
+    __name(abort, "abort");
     function clean(key) {
       if (typeof this.jobs[key] == "function") {
         this.jobs[key]();
       }
     }
+    __name(clean, "clean");
   }
 });
 
@@ -8989,6 +9001,7 @@ var require_iterate = __commonJS({
         callback(error, state.results);
       });
     }
+    __name(iterate, "iterate");
     function runJob(iterator2, key, item, callback) {
       var aborter;
       if (iterator2.length == 2) {
@@ -8998,6 +9011,7 @@ var require_iterate = __commonJS({
       }
       return aborter;
     }
+    __name(runJob, "runJob");
   }
 });
 
@@ -9020,6 +9034,7 @@ var require_state = __commonJS({
       }
       return initState;
     }
+    __name(state, "state");
   }
 });
 
@@ -9037,6 +9052,7 @@ var require_terminator = __commonJS({
       abort(this);
       async(callback)(null, this.results);
     }
+    __name(terminator, "terminator");
   }
 });
 
@@ -9064,6 +9080,7 @@ var require_parallel = __commonJS({
       }
       return terminator.bind(state, callback);
     }
+    __name(parallel, "parallel");
   }
 });
 
@@ -9078,7 +9095,7 @@ var require_serialOrdered = __commonJS({
     module2.exports.descending = descending;
     function serialOrdered(list, iterator2, sortMethod, callback) {
       var state = initState(list, sortMethod);
-      iterate(list, iterator2, state, function iteratorHandler(error, result) {
+      iterate(list, iterator2, state, /* @__PURE__ */ __name(function iteratorHandler(error, result) {
         if (error) {
           callback(error, result);
           return;
@@ -9089,15 +9106,18 @@ var require_serialOrdered = __commonJS({
           return;
         }
         callback(null, state.results);
-      });
+      }, "iteratorHandler"));
       return terminator.bind(state, callback);
     }
+    __name(serialOrdered, "serialOrdered");
     function ascending(a, b) {
       return a < b ? -1 : a > b ? 1 : 0;
     }
+    __name(ascending, "ascending");
     function descending(a, b) {
       return -1 * ascending(a, b);
     }
+    __name(descending, "descending");
   }
 });
 
@@ -9109,6 +9129,7 @@ var require_serial = __commonJS({
     function serial(list, iterator2, callback) {
       return serialOrdered(list, iterator2, null, callback);
     }
+    __name(serial, "serial");
   }
 });
 
@@ -9239,9 +9260,9 @@ var require_round = __commonJS({
 var require_isNaN = __commonJS({
   "node_modules/math-intrinsics/isNaN.js"(exports2, module2) {
     "use strict";
-    module2.exports = Number.isNaN || function isNaN2(a) {
+    module2.exports = Number.isNaN || /* @__PURE__ */ __name(function isNaN2(a) {
       return a !== a;
-    };
+    }, "isNaN");
   }
 });
 
@@ -9250,12 +9271,12 @@ var require_sign = __commonJS({
   "node_modules/math-intrinsics/sign.js"(exports2, module2) {
     "use strict";
     var $isNaN = require_isNaN();
-    module2.exports = function sign2(number) {
+    module2.exports = /* @__PURE__ */ __name(function sign2(number) {
       if ($isNaN(number) || number === 0) {
         return number;
       }
       return number < 0 ? -1 : 1;
-    };
+    }, "sign");
   }
 });
 
@@ -9303,7 +9324,7 @@ var require_es_define_property = __commonJS({
 var require_shams = __commonJS({
   "node_modules/has-symbols/shams.js"(exports2, module2) {
     "use strict";
-    module2.exports = function hasSymbols() {
+    module2.exports = /* @__PURE__ */ __name(function hasSymbols() {
       if (typeof Symbol !== "function" || typeof Object.getOwnPropertySymbols !== "function") {
         return false;
       }
@@ -9350,7 +9371,7 @@ var require_shams = __commonJS({
         }
       }
       return true;
-    };
+    }, "hasSymbols");
   }
 });
 
@@ -9360,7 +9381,7 @@ var require_has_symbols = __commonJS({
     "use strict";
     var origSymbol = typeof Symbol !== "undefined" && Symbol;
     var hasSymbolSham = require_shams();
-    module2.exports = function hasNativeSymbols() {
+    module2.exports = /* @__PURE__ */ __name(function hasNativeSymbols() {
       if (typeof origSymbol !== "function") {
         return false;
       }
@@ -9374,7 +9395,7 @@ var require_has_symbols = __commonJS({
         return false;
       }
       return hasSymbolSham();
-    };
+    }, "hasNativeSymbols");
   }
 });
 
@@ -9403,7 +9424,7 @@ var require_implementation = __commonJS({
     var toStr = Object.prototype.toString;
     var max = Math.max;
     var funcType = "[object Function]";
-    var concatty = function concatty2(a, b) {
+    var concatty = /* @__PURE__ */ __name(function concatty2(a, b) {
       var arr = [];
       for (var i = 0; i < a.length; i += 1) {
         arr[i] = a[i];
@@ -9412,15 +9433,15 @@ var require_implementation = __commonJS({
         arr[j + a.length] = b[j];
       }
       return arr;
-    };
-    var slicy = function slicy2(arrLike, offset) {
+    }, "concatty");
+    var slicy = /* @__PURE__ */ __name(function slicy2(arrLike, offset) {
       var arr = [];
       for (var i = offset || 0, j = 0; i < arrLike.length; i += 1, j += 1) {
         arr[j] = arrLike[i];
       }
       return arr;
-    };
-    var joiny = function(arr, joiner) {
+    }, "slicy");
+    var joiny = /* @__PURE__ */ __name(function(arr, joiner) {
       var str = "";
       for (var i = 0; i < arr.length; i += 1) {
         str += arr[i];
@@ -9429,15 +9450,15 @@ var require_implementation = __commonJS({
         }
       }
       return str;
-    };
-    module2.exports = function bind2(that) {
+    }, "joiny");
+    module2.exports = /* @__PURE__ */ __name(function bind2(that) {
       var target = this;
       if (typeof target !== "function" || toStr.apply(target) !== funcType) {
         throw new TypeError(ERROR_MESSAGE + target);
       }
       var args = slicy(arguments, 1);
       var bound;
-      var binder = function() {
+      var binder = /* @__PURE__ */ __name(function() {
         if (this instanceof bound) {
           var result = target.apply(
             this,
@@ -9452,7 +9473,7 @@ var require_implementation = __commonJS({
           that,
           concatty(args, arguments)
         );
-      };
+      }, "binder");
       var boundLength = max(0, target.length - args.length);
       var boundArgs = [];
       for (var i = 0; i < boundLength; i++) {
@@ -9460,14 +9481,14 @@ var require_implementation = __commonJS({
       }
       bound = Function("binder", "return function (" + joiny(boundArgs, ",") + "){ return binder.apply(this,arguments); }")(binder);
       if (target.prototype) {
-        var Empty = function Empty2() {
-        };
+        var Empty = /* @__PURE__ */ __name(function Empty2() {
+        }, "Empty");
         Empty.prototype = target.prototype;
         bound.prototype = new Empty();
         Empty.prototype = null;
       }
       return bound;
-    };
+    }, "bind");
   }
 });
 
@@ -9524,12 +9545,12 @@ var require_call_bind_apply_helpers = __commonJS({
     var $TypeError = require_type();
     var $call = require_functionCall();
     var $actualApply = require_actualApply();
-    module2.exports = function callBindBasic(args) {
+    module2.exports = /* @__PURE__ */ __name(function callBindBasic(args) {
       if (args.length < 1 || typeof args[0] !== "function") {
         throw new $TypeError("a function is required");
       }
       return $actualApply(bind2, $call, args);
-    };
+    }, "callBindBasic");
   }
 });
 
@@ -9557,9 +9578,9 @@ var require_get = __commonJS({
     var $getPrototypeOf = $Object.getPrototypeOf;
     module2.exports = desc && typeof desc.get === "function" ? callBind([desc.get]) : typeof $getPrototypeOf === "function" ? (
       /** @type {import('./get')} */
-      function getDunder(value) {
+      /* @__PURE__ */ __name(function getDunder(value) {
         return $getPrototypeOf(value == null ? value : $Object(value));
-      }
+      }, "getDunder")
     ) : false;
   }
 });
@@ -9571,16 +9592,16 @@ var require_get_proto = __commonJS({
     var reflectGetProto = require_Reflect_getPrototypeOf();
     var originalGetProto = require_Object_getPrototypeOf();
     var getDunderProto = require_get();
-    module2.exports = reflectGetProto ? function getProto(O) {
+    module2.exports = reflectGetProto ? /* @__PURE__ */ __name(function getProto(O) {
       return reflectGetProto(O);
-    } : originalGetProto ? function getProto(O) {
+    }, "getProto") : originalGetProto ? /* @__PURE__ */ __name(function getProto(O) {
       if (!O || typeof O !== "object" && typeof O !== "function") {
         throw new TypeError("getProto: not an object");
       }
       return originalGetProto(O);
-    } : getDunderProto ? function getProto(O) {
+    }, "getProto") : getDunderProto ? /* @__PURE__ */ __name(function getProto(O) {
       return getDunderProto(O);
-    } : null;
+    }, "getProto") : null;
   }
 });
 
@@ -9616,17 +9637,17 @@ var require_get_intrinsic = __commonJS({
     var round = require_round();
     var sign2 = require_sign();
     var $Function = Function;
-    var getEvalledConstructor = function(expressionSyntax) {
+    var getEvalledConstructor = /* @__PURE__ */ __name(function(expressionSyntax) {
       try {
         return $Function('"use strict"; return (' + expressionSyntax + ").constructor;")();
       } catch (e) {
       }
-    };
+    }, "getEvalledConstructor");
     var $gOPD = require_gopd();
     var $defineProperty = require_es_define_property();
-    var throwTypeError = function() {
+    var throwTypeError = /* @__PURE__ */ __name(function() {
       throw new $TypeError();
-    };
+    }, "throwTypeError");
     var ThrowTypeError = $gOPD ? function() {
       try {
         arguments.callee;
@@ -9740,7 +9761,7 @@ var require_get_intrinsic = __commonJS({
       }
     }
     var errorProto;
-    var doEval = function doEval2(name) {
+    var doEval = /* @__PURE__ */ __name(function doEval2(name) {
       var value;
       if (name === "%AsyncFunction%") {
         value = getEvalledConstructor("async function () {}");
@@ -9761,7 +9782,7 @@ var require_get_intrinsic = __commonJS({
       }
       INTRINSICS[name] = value;
       return value;
-    };
+    }, "doEval");
     var LEGACY_ALIASES = {
       __proto__: null,
       "%ArrayBufferPrototype%": ["ArrayBuffer", "prototype"],
@@ -9825,7 +9846,7 @@ var require_get_intrinsic = __commonJS({
     var $exec = bind2.call($call, RegExp.prototype.exec);
     var rePropName = /[^%.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|%$))/g;
     var reEscapeChar = /\\(\\)?/g;
-    var stringToPath = function stringToPath2(string) {
+    var stringToPath = /* @__PURE__ */ __name(function stringToPath2(string) {
       var first = $strSlice(string, 0, 1);
       var last = $strSlice(string, -1);
       if (first === "%" && last !== "%") {
@@ -9838,8 +9859,8 @@ var require_get_intrinsic = __commonJS({
         result[result.length] = quote ? $replace(subString, reEscapeChar, "$1") : number || match;
       });
       return result;
-    };
-    var getBaseIntrinsic = function getBaseIntrinsic2(name, allowMissing) {
+    }, "stringToPath");
+    var getBaseIntrinsic = /* @__PURE__ */ __name(function getBaseIntrinsic2(name, allowMissing) {
       var intrinsicName = name;
       var alias;
       if (hasOwn(LEGACY_ALIASES, intrinsicName)) {
@@ -9861,8 +9882,8 @@ var require_get_intrinsic = __commonJS({
         };
       }
       throw new $SyntaxError("intrinsic " + name + " does not exist!");
-    };
-    module2.exports = function GetIntrinsic(name, allowMissing) {
+    }, "getBaseIntrinsic");
+    module2.exports = /* @__PURE__ */ __name(function GetIntrinsic(name, allowMissing) {
       if (typeof name !== "string" || name.length === 0) {
         throw new $TypeError("intrinsic name must be a non-empty string");
       }
@@ -9922,7 +9943,7 @@ var require_get_intrinsic = __commonJS({
         }
       }
       return value;
-    };
+    }, "GetIntrinsic");
   }
 });
 
@@ -9931,9 +9952,9 @@ var require_shams2 = __commonJS({
   "node_modules/has-tostringtag/shams.js"(exports2, module2) {
     "use strict";
     var hasSymbols = require_shams();
-    module2.exports = function hasToStringTagShams() {
+    module2.exports = /* @__PURE__ */ __name(function hasToStringTagShams() {
       return hasSymbols() && !!Symbol.toStringTag;
-    };
+    }, "hasToStringTagShams");
   }
 });
 
@@ -9947,7 +9968,7 @@ var require_es_set_tostringtag = __commonJS({
     var hasOwn = require_hasown();
     var $TypeError = require_type();
     var toStringTag2 = hasToStringTag ? Symbol.toStringTag : null;
-    module2.exports = function setToStringTag(object, value) {
+    module2.exports = /* @__PURE__ */ __name(function setToStringTag(object, value) {
       var overrideIfSet = arguments.length > 2 && !!arguments[2] && arguments[2].force;
       var nonConfigurable = arguments.length > 2 && !!arguments[2] && arguments[2].nonConfigurable;
       if (typeof overrideIfSet !== "undefined" && typeof overrideIfSet !== "boolean" || typeof nonConfigurable !== "undefined" && typeof nonConfigurable !== "boolean") {
@@ -9965,7 +9986,7 @@ var require_es_set_tostringtag = __commonJS({
           object[toStringTag2] = value;
         }
       }
-    };
+    }, "setToStringTag");
   }
 });
 
@@ -10003,6 +10024,7 @@ var require_form_data = __commonJS({
     function escapeHeaderParam(str) {
       return String(str).replace(/\r/g, "%0D").replace(/\n/g, "%0A").replace(/"/g, "%22");
     }
+    __name(escapeHeaderParam, "escapeHeaderParam");
     function FormData3(options) {
       if (!(this instanceof FormData3)) {
         return new FormData3(options);
@@ -10016,6 +10038,7 @@ var require_form_data = __commonJS({
         this[option] = options[option];
       }
     }
+    __name(FormData3, "FormData");
     util4.inherits(FormData3, CombinedStream);
     FormData3.LINE_BREAK = "\r\n";
     FormData3.DEFAULT_CONTENT_TYPE = "application/octet-stream";
@@ -10277,11 +10300,11 @@ var require_form_data = __commonJS({
         this.pipe(request);
         if (cb) {
           var onResponse;
-          var callback = function(error, responce) {
+          var callback = /* @__PURE__ */ __name(function(error, responce) {
             request.removeListener("error", callback);
             request.removeListener("response", onResponse);
             return cb.call(this, error, responce);
-          };
+          }, "callback");
           onResponse = callback.bind(this, null);
           request.on("error", callback);
           request.on("response", onResponse);
@@ -10381,6 +10404,7 @@ var require_ms = __commonJS({
           return void 0;
       }
     }
+    __name(parse, "parse");
     function fmtShort(ms) {
       var msAbs = Math.abs(ms);
       if (msAbs >= d) {
@@ -10397,6 +10421,7 @@ var require_ms = __commonJS({
       }
       return ms + "ms";
     }
+    __name(fmtShort, "fmtShort");
     function fmtLong(ms) {
       var msAbs = Math.abs(ms);
       if (msAbs >= d) {
@@ -10413,10 +10438,12 @@ var require_ms = __commonJS({
       }
       return ms + " ms";
     }
+    __name(fmtLong, "fmtLong");
     function plural(ms, msAbs, n, name) {
       var isPlural = msAbs >= n * 1.5;
       return Math.round(ms / n) + " " + name + (isPlural ? "s" : "");
     }
+    __name(plural, "plural");
   }
 });
 
@@ -10446,6 +10473,7 @@ var require_common = __commonJS({
         }
         return createDebug.colors[Math.abs(hash) % createDebug.colors.length];
       }
+      __name(selectColor, "selectColor");
       createDebug.selectColor = selectColor;
       function createDebug(namespace) {
         let prevTime;
@@ -10486,6 +10514,7 @@ var require_common = __commonJS({
           const logFn = self2.log || createDebug.log;
           logFn.apply(self2, args);
         }
+        __name(debug, "debug");
         debug.namespace = namespace;
         debug.useColors = createDebug.useColors();
         debug.color = createDebug.selectColor(namespace);
@@ -10513,11 +10542,13 @@ var require_common = __commonJS({
         }
         return debug;
       }
+      __name(createDebug, "createDebug");
       function extend2(namespace, delimiter) {
         const newDebug = createDebug(this.namespace + (typeof delimiter === "undefined" ? ":" : delimiter) + namespace);
         newDebug.log = this.log;
         return newDebug;
       }
+      __name(extend2, "extend");
       function enable(namespaces) {
         createDebug.save(namespaces);
         createDebug.namespaces = namespaces;
@@ -10532,6 +10563,7 @@ var require_common = __commonJS({
           }
         }
       }
+      __name(enable, "enable");
       function matchesTemplate(search, template) {
         let searchIndex = 0;
         let templateIndex = 0;
@@ -10560,6 +10592,7 @@ var require_common = __commonJS({
         }
         return templateIndex === template.length;
       }
+      __name(matchesTemplate, "matchesTemplate");
       function disable() {
         const namespaces = [
           ...createDebug.names,
@@ -10568,6 +10601,7 @@ var require_common = __commonJS({
         createDebug.enable("");
         return namespaces;
       }
+      __name(disable, "disable");
       function enabled(name) {
         for (const skip of createDebug.skips) {
           if (matchesTemplate(name, skip)) {
@@ -10581,18 +10615,22 @@ var require_common = __commonJS({
         }
         return false;
       }
+      __name(enabled, "enabled");
       function coerce(val) {
         if (val instanceof Error) {
           return val.stack || val.message;
         }
         return val;
       }
+      __name(coerce, "coerce");
       function destroy() {
         console.warn("Instance method `debug.destroy()` is deprecated and no longer does anything. It will be removed in the next major version of `debug`.");
       }
+      __name(destroy, "destroy");
       createDebug.enable(createDebug.load());
       return createDebug;
     }
+    __name(setup, "setup");
     module2.exports = setup;
   }
 });
@@ -10706,6 +10744,7 @@ var require_browser = __commonJS({
       typeof navigator !== "undefined" && navigator.userAgent && (m = navigator.userAgent.toLowerCase().match(/firefox\/(\d+)/)) && parseInt(m[1], 10) >= 31 || // Double check webkit in userAgent just in case we are in a worker
       typeof navigator !== "undefined" && navigator.userAgent && navigator.userAgent.toLowerCase().match(/applewebkit\/(\d+)/);
     }
+    __name(useColors, "useColors");
     function formatArgs(args) {
       args[0] = (this.useColors ? "%c" : "") + this.namespace + (this.useColors ? " %c" : " ") + args[0] + (this.useColors ? "%c " : " ") + "+" + module2.exports.humanize(this.diff);
       if (!this.useColors) {
@@ -10726,6 +10765,7 @@ var require_browser = __commonJS({
       });
       args.splice(lastC, 0, c);
     }
+    __name(formatArgs, "formatArgs");
     exports2.log = console.debug || console.log || (() => {
     });
     function save(namespaces) {
@@ -10738,6 +10778,7 @@ var require_browser = __commonJS({
       } catch (error) {
       }
     }
+    __name(save, "save");
     function load() {
       let r;
       try {
@@ -10749,12 +10790,14 @@ var require_browser = __commonJS({
       }
       return r;
     }
+    __name(load, "load");
     function localstorage() {
       try {
         return localStorage;
       } catch (error) {
       }
     }
+    __name(localstorage, "localstorage");
     module2.exports = require_common()(exports2);
     var { formatters } = module2.exports;
     formatters.j = function(v) {
@@ -10814,6 +10857,7 @@ var require_supports_color = __commonJS({
         has16m: level >= 3
       };
     }
+    __name(translateLevel, "translateLevel");
     function supportsColor(haveStream, streamIsTTY) {
       if (forceColor === 0) {
         return 0;
@@ -10870,10 +10914,12 @@ var require_supports_color = __commonJS({
       }
       return min;
     }
+    __name(supportsColor, "supportsColor");
     function getSupportLevel(stream4) {
       const level = supportsColor(stream4, stream4 && stream4.isTTY);
       return translateLevel(level);
     }
+    __name(getSupportLevel, "getSupportLevel");
     module2.exports = {
       supportsColor: getSupportLevel,
       stdout: translateLevel(supportsColor(true, tty.isatty(1))),
@@ -11005,6 +11051,7 @@ var require_node = __commonJS({
     function useColors() {
       return "colors" in exports2.inspectOpts ? Boolean(exports2.inspectOpts.colors) : tty.isatty(process.stderr.fd);
     }
+    __name(useColors, "useColors");
     function formatArgs(args) {
       const { namespace: name, useColors: useColors2 } = this;
       if (useColors2) {
@@ -11017,15 +11064,18 @@ var require_node = __commonJS({
         args[0] = getDate() + name + " " + args[0];
       }
     }
+    __name(formatArgs, "formatArgs");
     function getDate() {
       if (exports2.inspectOpts.hideDate) {
         return "";
       }
       return (/* @__PURE__ */ new Date()).toISOString() + " ";
     }
+    __name(getDate, "getDate");
     function log(...args) {
       return process.stderr.write(util4.formatWithOptions(exports2.inspectOpts, ...args) + "\n");
     }
+    __name(log, "log");
     function save(namespaces) {
       if (namespaces) {
         process.env.DEBUG = namespaces;
@@ -11033,9 +11083,11 @@ var require_node = __commonJS({
         delete process.env.DEBUG;
       }
     }
+    __name(save, "save");
     function load() {
       return process.env.DEBUG;
     }
+    __name(load, "load");
     function init(debug) {
       debug.inspectOpts = {};
       const keys = Object.keys(exports2.inspectOpts);
@@ -11043,6 +11095,7 @@ var require_node = __commonJS({
         debug.inspectOpts[keys[i]] = exports2.inspectOpts[keys[i]];
       }
     }
+    __name(init, "init");
     module2.exports = require_common()(exports2);
     var { formatters } = module2.exports;
     formatters.o = function(v) {
@@ -11085,6 +11138,7 @@ var require_promisify = __commonJS({
         });
       };
     }
+    __name(promisify, "promisify");
     exports2.default = promisify;
   }
 });
@@ -11103,17 +11157,23 @@ var require_src2 = __commonJS({
     function isAgent(v) {
       return Boolean(v) && typeof v.addRequest === "function";
     }
+    __name(isAgent, "isAgent");
     function isSecureEndpoint() {
       const { stack } = new Error();
       if (typeof stack !== "string")
         return false;
       return stack.split("\n").some((l) => l.indexOf("(https.js:") !== -1 || l.indexOf("node:https:") !== -1);
     }
+    __name(isSecureEndpoint, "isSecureEndpoint");
     function createAgent(callback, opts) {
       return new createAgent.Agent(callback, opts);
     }
+    __name(createAgent, "createAgent");
     (function(createAgent2) {
       class Agent extends events_1.EventEmitter {
+        static {
+          __name(this, "Agent");
+        }
         constructor(callback, _opts) {
           super();
           let opts = _opts;
@@ -11188,20 +11248,20 @@ var require_src2 = __commonJS({
           let timedOut = false;
           let timeoutId = null;
           const timeoutMs = opts.timeout || this.timeout;
-          const onerror = (err) => {
+          const onerror = /* @__PURE__ */ __name((err) => {
             if (req._hadError)
               return;
             req.emit("error", err);
             req._hadError = true;
-          };
-          const ontimeout = () => {
+          }, "onerror");
+          const ontimeout = /* @__PURE__ */ __name(() => {
             timeoutId = null;
             timedOut = true;
             const err = new Error(`A "socket" was not created for HTTP request before ${timeoutMs}ms`);
             err.code = "ETIMEOUT";
             onerror(err);
-          };
-          const callbackError = (err) => {
+          }, "ontimeout");
+          const callbackError = /* @__PURE__ */ __name((err) => {
             if (timedOut)
               return;
             if (timeoutId !== null) {
@@ -11209,8 +11269,8 @@ var require_src2 = __commonJS({
               timeoutId = null;
             }
             onerror(err);
-          };
-          const onsocket = (socket) => {
+          }, "callbackError");
+          const onsocket = /* @__PURE__ */ __name((socket) => {
             if (timedOut)
               return;
             if (timeoutId != null) {
@@ -11231,7 +11291,7 @@ var require_src2 = __commonJS({
             }
             const err = new Error(`no Duplex stream was returned to agent-base for \`${req.method} ${req.path}\``);
             onerror(err);
-          };
+          }, "onsocket");
           if (typeof this.callback !== "function") {
             onerror(new Error("`callback` is not defined"));
             return;
@@ -11293,23 +11353,28 @@ var require_parse_proxy_response = __commonJS({
           else
             socket.once("readable", read);
         }
+        __name(read, "read");
         function cleanup() {
           socket.removeListener("end", onend);
           socket.removeListener("error", onerror);
           socket.removeListener("close", onclose);
           socket.removeListener("readable", read);
         }
+        __name(cleanup, "cleanup");
         function onclose(err) {
           debug("onclose had error %o", err);
         }
+        __name(onclose, "onclose");
         function onend() {
           debug("onend");
         }
+        __name(onend, "onend");
         function onerror(err) {
           cleanup();
           debug("onerror %o", err);
           reject(err);
         }
+        __name(onerror, "onerror");
         function ondata(b) {
           buffers.push(b);
           buffersLength += b.length;
@@ -11328,12 +11393,14 @@ var require_parse_proxy_response = __commonJS({
             buffered
           });
         }
+        __name(ondata, "ondata");
         socket.on("error", onerror);
         socket.on("close", onclose);
         socket.on("end", onend);
         read();
       });
     }
+    __name(parseProxyResponse, "parseProxyResponse");
     exports2.default = parseProxyResponse;
   }
 });
@@ -11348,6 +11415,7 @@ var require_agent = __commonJS({
           resolve(value);
         });
       }
+      __name(adopt, "adopt");
       return new (P || (P = Promise))(function(resolve, reject) {
         function fulfilled(value) {
           try {
@@ -11356,6 +11424,7 @@ var require_agent = __commonJS({
             reject(e);
           }
         }
+        __name(fulfilled, "fulfilled");
         function rejected(value) {
           try {
             step(generator["throw"](value));
@@ -11363,9 +11432,11 @@ var require_agent = __commonJS({
             reject(e);
           }
         }
+        __name(rejected, "rejected");
         function step(result) {
           result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
         }
+        __name(step, "step");
         step((generator = generator.apply(thisArg, _arguments || [])).next());
       });
     };
@@ -11382,6 +11453,9 @@ var require_agent = __commonJS({
     var parse_proxy_response_1 = __importDefault(require_parse_proxy_response());
     var debug = debug_1.default("https-proxy-agent:agent");
     var HttpsProxyAgent2 = class extends agent_base_1.Agent {
+      static {
+        __name(this, "HttpsProxyAgent");
+      }
       constructor(_opts) {
         let opts;
         if (typeof _opts === "string") {
@@ -11479,12 +11553,15 @@ var require_agent = __commonJS({
     function resume(socket) {
       socket.resume();
     }
+    __name(resume, "resume");
     function isDefaultPort(port, secure) {
       return Boolean(!secure && port === 80 || secure && port === 443);
     }
+    __name(isDefaultPort, "isDefaultPort");
     function isHTTPS(protocol) {
       return typeof protocol === "string" ? /^https:?$/i.test(protocol) : false;
     }
+    __name(isHTTPS, "isHTTPS");
     function omit(obj, ...keys) {
       const ret = {};
       let key;
@@ -11495,6 +11572,7 @@ var require_agent = __commonJS({
       }
       return ret;
     }
+    __name(omit, "omit");
   }
 });
 
@@ -11509,6 +11587,7 @@ var require_dist = __commonJS({
     function createHttpsProxyAgent(opts) {
       return new agent_1.default(opts);
     }
+    __name(createHttpsProxyAgent, "createHttpsProxyAgent");
     (function(createHttpsProxyAgent2) {
       createHttpsProxyAgent2.HttpsProxyAgent = agent_1.default;
       createHttpsProxyAgent2.prototype = agent_1.default.prototype;
@@ -11528,8 +11607,8 @@ var require_debug = __commonJS({
         } catch (error) {
         }
         if (typeof debug !== "function") {
-          debug = function() {
-          };
+          debug = /* @__PURE__ */ __name(function() {
+          }, "debug");
         }
       }
       debug.apply(null, arguments);
@@ -11547,14 +11626,14 @@ var require_follow_redirects = __commonJS({
     var Writable = require("stream").Writable;
     var assert = require("assert");
     var debug = require_debug();
-    (function detectUnsupportedEnvironment() {
+    (/* @__PURE__ */ __name(function detectUnsupportedEnvironment() {
       var looksLikeNode = typeof process !== "undefined";
       var looksLikeBrowser = typeof window !== "undefined" && typeof document !== "undefined";
       var looksLikeV8 = isFunction3(Error.captureStackTrace);
       if (!looksLikeNode && (looksLikeBrowser || !looksLikeV8)) {
         console.warn("The follow-redirects package should be excluded from browser builds.");
       }
-    })();
+    }, "detectUnsupportedEnvironment"))();
     var useNativeURL = false;
     try {
       assert(new URL2(""));
@@ -11633,6 +11712,7 @@ var require_follow_redirects = __commonJS({
       this._headerFilter = new RegExp("^(?:" + sensitiveHeaders.concat(options.sensitiveHeaders).map(escapeRegex).join("|") + ")$", "i");
       this._performRequest();
     }
+    __name(RedirectableRequest, "RedirectableRequest");
     RedirectableRequest.prototype = Object.create(Writable.prototype);
     RedirectableRequest.prototype.abort = function() {
       destroyRequest(this._currentRequest);
@@ -11706,6 +11786,7 @@ var require_follow_redirects = __commonJS({
         socket.removeListener("timeout", socket.destroy);
         socket.addListener("timeout", socket.destroy);
       }
+      __name(destroyOnTimeout, "destroyOnTimeout");
       function startTimer(socket) {
         if (self2._timeout) {
           clearTimeout(self2._timeout);
@@ -11716,6 +11797,7 @@ var require_follow_redirects = __commonJS({
         }, msecs);
         destroyOnTimeout(socket);
       }
+      __name(startTimer, "startTimer");
       function clearTimer() {
         if (self2._timeout) {
           clearTimeout(self2._timeout);
@@ -11732,6 +11814,7 @@ var require_follow_redirects = __commonJS({
           self2._currentRequest.removeListener("socket", startTimer);
         }
       }
+      __name(clearTimer, "clearTimer");
       if (callback) {
         this.on("timeout", callback);
       }
@@ -11817,7 +11900,7 @@ var require_follow_redirects = __commonJS({
         var i = 0;
         var self2 = this;
         var buffers = this._requestBodyBuffers;
-        (function writeNext(error) {
+        (/* @__PURE__ */ __name(function writeNext(error) {
           if (request === self2._currentRequest) {
             if (error) {
               self2.emit("error", error);
@@ -11830,7 +11913,7 @@ var require_follow_redirects = __commonJS({
               request.end();
             }
           }
-        })();
+        }, "writeNext"))();
       }
     };
     RedirectableRequest.prototype._processResponse = function(response) {
@@ -11935,11 +12018,13 @@ var require_follow_redirects = __commonJS({
           debug("options", options);
           return new RedirectableRequest(options, callback);
         }
+        __name(request, "request");
         function get(input, options, callback) {
           var wrappedRequest = wrappedProtocol.request(input, options, callback);
           wrappedRequest.end();
           return wrappedRequest;
         }
+        __name(get, "get");
         Object.defineProperties(wrappedProtocol, {
           request: { value: request, configurable: true, enumerable: true, writable: true },
           get: { value: get, configurable: true, enumerable: true, writable: true }
@@ -11947,8 +12032,10 @@ var require_follow_redirects = __commonJS({
       });
       return exports3;
     }
+    __name(wrap, "wrap");
     function noop2() {
     }
+    __name(noop2, "noop");
     function parseUrl2(input) {
       var parsed;
       if (useNativeURL) {
@@ -11961,9 +12048,11 @@ var require_follow_redirects = __commonJS({
       }
       return parsed;
     }
+    __name(parseUrl2, "parseUrl");
     function resolveUrl(relative, base) {
       return useNativeURL ? new URL2(relative, base) : parseUrl2(url2.resolve(base, relative));
     }
+    __name(resolveUrl, "resolveUrl");
     function validateUrl(input) {
       if (/^\[/.test(input.hostname) && !/^\[[:0-9a-f]+\]$/i.test(input.hostname)) {
         throw new InvalidUrlError({ input: input.href || input });
@@ -11973,6 +12062,7 @@ var require_follow_redirects = __commonJS({
       }
       return input;
     }
+    __name(validateUrl, "validateUrl");
     function spreadUrlObject(urlObject, target) {
       var spread3 = target || {};
       for (var key of preservedUrlFields) {
@@ -11987,6 +12077,7 @@ var require_follow_redirects = __commonJS({
       spread3.path = spread3.search ? spread3.pathname + spread3.search : spread3.pathname;
       return spread3;
     }
+    __name(spreadUrlObject, "spreadUrlObject");
     function removeMatchingHeaders(regex, headers) {
       var lastValue;
       for (var header in headers) {
@@ -11997,6 +12088,7 @@ var require_follow_redirects = __commonJS({
       }
       return lastValue === null || typeof lastValue === "undefined" ? void 0 : String(lastValue).trim();
     }
+    __name(removeMatchingHeaders, "removeMatchingHeaders");
     function createErrorType(code, message, baseClass) {
       function CustomError(properties) {
         if (isFunction3(Error.captureStackTrace)) {
@@ -12006,6 +12098,7 @@ var require_follow_redirects = __commonJS({
         this.code = code;
         this.message = this.cause ? message + ": " + this.cause.message : message;
       }
+      __name(CustomError, "CustomError");
       CustomError.prototype = new (baseClass || Error)();
       Object.defineProperties(CustomError.prototype, {
         constructor: {
@@ -12019,6 +12112,7 @@ var require_follow_redirects = __commonJS({
       });
       return CustomError;
     }
+    __name(createErrorType, "createErrorType");
     function destroyRequest(request, error) {
       for (var event of events) {
         request.removeListener(event, eventHandlers[event]);
@@ -12026,29 +12120,37 @@ var require_follow_redirects = __commonJS({
       request.on("error", noop2);
       request.destroy(error);
     }
+    __name(destroyRequest, "destroyRequest");
     function isSubdomain(subdomain, domain) {
       assert(isString2(subdomain) && isString2(domain));
       var dot = subdomain.length - domain.length - 1;
       return dot > 0 && subdomain[dot] === "." && subdomain.endsWith(domain);
     }
+    __name(isSubdomain, "isSubdomain");
     function isArray2(value) {
       return value instanceof Array;
     }
+    __name(isArray2, "isArray");
     function isString2(value) {
       return typeof value === "string" || value instanceof String;
     }
+    __name(isString2, "isString");
     function isFunction3(value) {
       return typeof value === "function";
     }
+    __name(isFunction3, "isFunction");
     function isBuffer2(value) {
       return typeof value === "object" && "length" in value;
     }
+    __name(isBuffer2, "isBuffer");
     function isURL(value) {
       return URL2 && value instanceof URL2;
     }
+    __name(isURL, "isURL");
     function escapeRegex(regex) {
       return regex.replace(/[[\]\\/()*+?.^$|]/g, "\\$&");
     }
+    __name(escapeRegex, "escapeRegex");
     module2.exports = wrap({ http: http3, https: https2 });
     module2.exports.wrap = wrap;
   }
@@ -12064,6 +12166,7 @@ var require_safe_buffer = __commonJS({
         dst[key] = src[key];
       }
     }
+    __name(copyProps, "copyProps");
     if (Buffer4.from && Buffer4.alloc && Buffer4.allocUnsafe && Buffer4.allocUnsafeSlow) {
       module2.exports = buffer;
     } else {
@@ -12073,6 +12176,7 @@ var require_safe_buffer = __commonJS({
     function SafeBuffer(arg, encodingOrOffset, length) {
       return Buffer4(arg, encodingOrOffset, length);
     }
+    __name(SafeBuffer, "SafeBuffer");
     SafeBuffer.prototype = Object.create(Buffer4.prototype);
     copyProps(Buffer4, SafeBuffer);
     SafeBuffer.from = function(arg, encodingOrOffset, length) {
@@ -12149,6 +12253,7 @@ var require_bip66 = __commonJS({
         return false;
       return true;
     }
+    __name(check, "check");
     function decode(buffer) {
       if (buffer.length < 8)
         throw new Error("DER sequence length is too short");
@@ -12185,6 +12290,7 @@ var require_bip66 = __commonJS({
         s: buffer.slice(6 + lenR)
       };
     }
+    __name(decode, "decode");
     function encode3(r, s) {
       var lenR = r.length;
       var lenS = s.length;
@@ -12215,6 +12321,7 @@ var require_bip66 = __commonJS({
       s.copy(signature, 6 + lenR);
       return signature;
     }
+    __name(encode3, "encode");
     module2.exports = {
       check,
       decode,
@@ -12359,6 +12466,7 @@ var require_pushdata_bitcoin = __commonJS({
     function encodingLength(i) {
       return i < OPS.OP_PUSHDATA1 ? 1 : i <= 255 ? 2 : i <= 65535 ? 3 : 5;
     }
+    __name(encodingLength, "encodingLength");
     function encode3(buffer, number, offset) {
       var size = encodingLength(number);
       if (size === 1) {
@@ -12375,6 +12483,7 @@ var require_pushdata_bitcoin = __commonJS({
       }
       return size;
     }
+    __name(encode3, "encode");
     function decode(buffer, offset) {
       var opcode = buffer.readUInt8(offset);
       var number, size;
@@ -12405,6 +12514,7 @@ var require_pushdata_bitcoin = __commonJS({
         size
       };
     }
+    __name(decode, "decode");
     module2.exports = {
       encodingLength,
       encode: encode3,
@@ -12460,9 +12570,11 @@ var require_errors = __commonJS({
     function getTypeName(fn) {
       return fn.name || fn.toString().match(/function (.*?)\s*\(/)[1];
     }
+    __name(getTypeName, "getTypeName");
     function getValueTypeName(value) {
       return native.Nil(value) ? "" : getTypeName(value.constructor);
     }
+    __name(getValueTypeName, "getValueTypeName");
     function getValue(value) {
       if (native.Function(value))
         return "";
@@ -12472,11 +12584,13 @@ var require_errors = __commonJS({
         return "";
       return value;
     }
+    __name(getValue, "getValue");
     function captureStackTrace(e, t) {
       if (Error.captureStackTrace) {
         Error.captureStackTrace(e, t);
       }
     }
+    __name(captureStackTrace, "captureStackTrace");
     function tfJSON(type) {
       if (native.Function(type))
         return type.toJSON ? type.toJSON() : getTypeName(type);
@@ -12486,10 +12600,12 @@ var require_errors = __commonJS({
         return "Object";
       return type !== void 0 ? type : "";
     }
+    __name(tfJSON, "tfJSON");
     function tfErrorString(type, value, valueTypeName) {
       var valueJson = getValue(value);
       return "Expected " + tfJSON(type) + ", got" + (valueTypeName !== "" ? " " + valueTypeName : "") + (valueJson !== "" ? " " + valueJson : "");
     }
+    __name(tfErrorString, "tfErrorString");
     function TfTypeError(type, value, valueTypeName) {
       valueTypeName = valueTypeName || getValueTypeName(value);
       this.message = tfErrorString(type, value, valueTypeName);
@@ -12498,6 +12614,7 @@ var require_errors = __commonJS({
       this.__value = value;
       this.__valueTypeName = valueTypeName;
     }
+    __name(TfTypeError, "TfTypeError");
     TfTypeError.prototype = Object.create(Error.prototype);
     TfTypeError.prototype.constructor = TfTypeError;
     function tfPropertyErrorString(type, label, name, value, valueTypeName) {
@@ -12506,6 +12623,7 @@ var require_errors = __commonJS({
         description = '" with key type ';
       return tfErrorString('property "' + tfJSON(name) + description + tfJSON(type), value, valueTypeName);
     }
+    __name(tfPropertyErrorString, "tfPropertyErrorString");
     function TfPropertyTypeError(type, property, label, value, valueTypeName) {
       if (type) {
         valueTypeName = valueTypeName || getValueTypeName(value);
@@ -12520,11 +12638,13 @@ var require_errors = __commonJS({
       this.__value = value;
       this.__valueTypeName = valueTypeName;
     }
+    __name(TfPropertyTypeError, "TfPropertyTypeError");
     TfPropertyTypeError.prototype = Object.create(Error.prototype);
     TfPropertyTypeError.prototype.constructor = TfTypeError;
     function tfCustomError(expected, actual) {
       return new TfTypeError(expected, {}, actual);
     }
+    __name(tfCustomError, "tfCustomError");
     function tfSubError(e, property, label) {
       if (e instanceof TfPropertyTypeError) {
         property = property + "." + e.__property;
@@ -12547,6 +12667,7 @@ var require_errors = __commonJS({
       captureStackTrace(e);
       return e;
     }
+    __name(tfSubError, "tfSubError");
     module2.exports = {
       TfTypeError,
       TfPropertyTypeError,
@@ -12566,9 +12687,11 @@ var require_extra = __commonJS({
     function _Buffer(value) {
       return Buffer.isBuffer(value);
     }
+    __name(_Buffer, "_Buffer");
     function Hex(value) {
       return typeof value === "string" && /^([0-9a-f]{2})+$/i.test(value);
     }
+    __name(Hex, "Hex");
     function _LengthN(type, length) {
       var name = type.toJSON();
       function Length(value) {
@@ -12578,11 +12701,13 @@ var require_extra = __commonJS({
           return true;
         throw ERRORS.tfCustomError(name + "(Length: " + length + ")", name + "(Length: " + value.length + ")");
       }
+      __name(Length, "Length");
       Length.toJSON = function() {
         return name;
       };
       return Length;
     }
+    __name(_LengthN, "_LengthN");
     var _ArrayN = _LengthN.bind(null, NATIVE.Array);
     var _BufferN = _LengthN.bind(null, _Buffer);
     var _HexN = _LengthN.bind(null, Hex);
@@ -12592,39 +12717,50 @@ var require_extra = __commonJS({
       function _range(value, strict) {
         return f(value, strict) && value > a && value < b;
       }
+      __name(_range, "_range");
       _range.toJSON = function() {
         return `${f.toJSON()} between [${a}, ${b}]`;
       };
       return _range;
     }
+    __name(Range, "Range");
     var INT53_MAX = Math.pow(2, 53) - 1;
     function Finite(value) {
       return typeof value === "number" && isFinite(value);
     }
+    __name(Finite, "Finite");
     function Int8(value) {
       return value << 24 >> 24 === value;
     }
+    __name(Int8, "Int8");
     function Int16(value) {
       return value << 16 >> 16 === value;
     }
+    __name(Int16, "Int16");
     function Int32(value) {
       return (value | 0) === value;
     }
+    __name(Int32, "Int32");
     function Int53(value) {
       return typeof value === "number" && value >= -INT53_MAX && value <= INT53_MAX && Math.floor(value) === value;
     }
+    __name(Int53, "Int53");
     function UInt8(value) {
       return (value & 255) === value;
     }
+    __name(UInt8, "UInt8");
     function UInt16(value) {
       return (value & 65535) === value;
     }
+    __name(UInt16, "UInt16");
     function UInt32(value) {
       return value >>> 0 === value;
     }
+    __name(UInt32, "UInt32");
     function UInt53(value) {
       return typeof value === "number" && value >= 0 && value <= INT53_MAX && Math.floor(value) === value;
     }
+    __name(UInt53, "UInt53");
     var types = {
       ArrayN: _ArrayN,
       Buffer: _Buffer,
@@ -12664,7 +12800,7 @@ var require_typeforce = __commonJS({
     var tfSubError = ERRORS.tfSubError;
     var getValueTypeName = ERRORS.getValueTypeName;
     var TYPES = {
-      arrayOf: function arrayOf(type, options) {
+      arrayOf: /* @__PURE__ */ __name(function arrayOf(type, options) {
         type = compile(type);
         options = options || {};
         function _arrayOf(array, strict) {
@@ -12686,6 +12822,7 @@ var require_typeforce = __commonJS({
             }
           });
         }
+        __name(_arrayOf, "_arrayOf");
         _arrayOf.toJSON = function() {
           var str = "[" + tfJSON(type) + "]";
           if (options.length !== void 0) {
@@ -12696,18 +12833,19 @@ var require_typeforce = __commonJS({
           return str;
         };
         return _arrayOf;
-      },
-      maybe: function maybe(type) {
+      }, "arrayOf"),
+      maybe: /* @__PURE__ */ __name(function maybe(type) {
         type = compile(type);
         function _maybe(value, strict) {
           return NATIVE.Nil(value) || type(value, strict, maybe);
         }
+        __name(_maybe, "_maybe");
         _maybe.toJSON = function() {
           return "?" + tfJSON(type);
         };
         return _maybe;
-      },
-      map: function map(propertyType, propertyKeyType) {
+      }, "maybe"),
+      map: /* @__PURE__ */ __name(function map(propertyType, propertyKeyType) {
         propertyType = compile(propertyType);
         if (propertyKeyType)
           propertyKeyType = compile(propertyKeyType);
@@ -12733,6 +12871,7 @@ var require_typeforce = __commonJS({
           }
           return true;
         }
+        __name(_map, "_map");
         if (propertyKeyType) {
           _map.toJSON = function() {
             return "{" + tfJSON(propertyKeyType) + ": " + tfJSON(propertyType) + "}";
@@ -12743,8 +12882,8 @@ var require_typeforce = __commonJS({
           };
         }
         return _map;
-      },
-      object: function object(uncompiled) {
+      }, "map"),
+      object: /* @__PURE__ */ __name(function object(uncompiled) {
         var type = {};
         for (var typePropertyName in uncompiled) {
           type[typePropertyName] = compile(uncompiled[typePropertyName]);
@@ -12773,12 +12912,13 @@ var require_typeforce = __commonJS({
           }
           return true;
         }
+        __name(_object, "_object");
         _object.toJSON = function() {
           return tfJSON(type);
         };
         return _object;
-      },
-      anyOf: function anyOf() {
+      }, "object"),
+      anyOf: /* @__PURE__ */ __name(function anyOf() {
         var types = [].slice.call(arguments).map(compile);
         function _anyOf(value, strict) {
           return types.some(function(type) {
@@ -12789,12 +12929,13 @@ var require_typeforce = __commonJS({
             }
           });
         }
+        __name(_anyOf, "_anyOf");
         _anyOf.toJSON = function() {
           return types.map(tfJSON).join("|");
         };
         return _anyOf;
-      },
-      allOf: function allOf() {
+      }, "anyOf"),
+      allOf: /* @__PURE__ */ __name(function allOf() {
         var types = [].slice.call(arguments).map(compile);
         function _allOf(value, strict) {
           return types.every(function(type) {
@@ -12805,21 +12946,23 @@ var require_typeforce = __commonJS({
             }
           });
         }
+        __name(_allOf, "_allOf");
         _allOf.toJSON = function() {
           return types.map(tfJSON).join(" & ");
         };
         return _allOf;
-      },
-      quacksLike: function quacksLike(type) {
+      }, "allOf"),
+      quacksLike: /* @__PURE__ */ __name(function quacksLike(type) {
         function _quacksLike(value) {
           return type === getValueTypeName(value);
         }
+        __name(_quacksLike, "_quacksLike");
         _quacksLike.toJSON = function() {
           return type;
         };
         return _quacksLike;
-      },
-      tuple: function tuple() {
+      }, "quacksLike"),
+      tuple: /* @__PURE__ */ __name(function tuple() {
         var types = [].slice.call(arguments).map(compile);
         function _tuple(values, strict) {
           if (NATIVE.Nil(values))
@@ -12836,20 +12979,22 @@ var require_typeforce = __commonJS({
             }
           });
         }
+        __name(_tuple, "_tuple");
         _tuple.toJSON = function() {
           return "(" + types.map(tfJSON).join(", ") + ")";
         };
         return _tuple;
-      },
-      value: function value(expected) {
+      }, "tuple"),
+      value: /* @__PURE__ */ __name(function value(expected) {
         function _value(actual) {
           return actual === expected;
         }
+        __name(_value, "_value");
         _value.toJSON = function() {
           return expected;
         };
         return _value;
-      }
+      }, "value")
     };
     TYPES.oneOf = TYPES.anyOf;
     function compile(type) {
@@ -12869,6 +13014,7 @@ var require_typeforce = __commonJS({
       }
       return TYPES.value(type);
     }
+    __name(compile, "compile");
     function typeforce(type, value, strict, surrogate) {
       if (NATIVE.Function(type)) {
         if (type(value, strict))
@@ -12877,6 +13023,7 @@ var require_typeforce = __commonJS({
       }
       return typeforce(compile(type), value, strict);
     }
+    __name(typeforce, "typeforce");
     for (typeName in NATIVE) {
       typeforce[typeName] = NATIVE[typeName];
     }
@@ -12903,9 +13050,11 @@ var require_types = __commonJS({
     function UInt31(value) {
       return typeforce.UInt32(value) && value <= UINT31_MAX;
     }
+    __name(UInt31, "UInt31");
     function BIP32Path(value) {
       return typeforce.String(value) && value.match(/^(m\/)?(\d+'?\/)*\d+'?$/);
     }
+    __name(BIP32Path, "BIP32Path");
     BIP32Path.toJSON = function() {
       return "BIP32 derivation path";
     };
@@ -12913,6 +13062,7 @@ var require_types = __commonJS({
     function Satoshi(value) {
       return typeforce.UInt53(value) && value <= SATOSHI_MAX;
     }
+    __name(Satoshi, "Satoshi");
     var BigInt2 = typeforce.quacksLike("BigInteger");
     var ECPoint = typeforce.quacksLike("Point");
     var ECSignature = typeforce.compile({ r: BigInt2, s: BigInt2 });
@@ -12979,9 +13129,11 @@ var require_script_number = __commonJS({
         return -(result & ~(128 << 8 * (length - 1)));
       return result;
     }
+    __name(decode, "decode");
     function scriptNumSize(i) {
       return i > 2147483647 ? 5 : i > 8388607 ? 4 : i > 32767 ? 3 : i > 127 ? 2 : i > 0 ? 1 : 0;
     }
+    __name(scriptNumSize, "scriptNumSize");
     function encode3(number) {
       var value = Math.abs(number);
       var size = scriptNumSize(value);
@@ -12998,6 +13150,7 @@ var require_script_number = __commonJS({
       }
       return buffer;
     }
+    __name(encode3, "encode");
     module2.exports = {
       decode,
       encode: encode3
@@ -13035,12 +13188,15 @@ var require_script = __commonJS({
     function isOPInt(value) {
       return types.Number(value) && (value === OPS.OP_0 || value >= OPS.OP_1 && value <= OPS.OP_16 || value === OPS.OP_1NEGATE);
     }
+    __name(isOPInt, "isOPInt");
     function isPushOnlyChunk(value) {
       return types.Buffer(value) || isOPInt(value);
     }
+    __name(isPushOnlyChunk, "isPushOnlyChunk");
     function isPushOnly(value) {
       return types.Array(value) && value.every(isPushOnlyChunk);
     }
+    __name(isPushOnly, "isPushOnly");
     function asMinimalOP(buffer) {
       if (buffer.length === 0)
         return OPS.OP_0;
@@ -13051,6 +13207,7 @@ var require_script = __commonJS({
       if (buffer[0] === 129)
         return OPS.OP_1NEGATE;
     }
+    __name(asMinimalOP, "asMinimalOP");
     function compile(chunks) {
       if (Buffer4.isBuffer(chunks))
         return chunks;
@@ -13086,6 +13243,7 @@ var require_script = __commonJS({
         throw new Error("Could not decode chunks");
       return buffer;
     }
+    __name(compile, "compile");
     function compile2(chunks) {
       if (Buffer4.isBuffer(chunks))
         return chunks;
@@ -13111,6 +13269,7 @@ var require_script = __commonJS({
         throw new Error("Could not decode chunks");
       return buffer;
     }
+    __name(compile2, "compile2");
     function decompile(buffer) {
       if (types.Array(buffer))
         return buffer;
@@ -13139,6 +13298,7 @@ var require_script = __commonJS({
       }
       return chunks;
     }
+    __name(decompile, "decompile");
     function toASM(chunks) {
       if (Buffer4.isBuffer(chunks)) {
         chunks = decompile(chunks);
@@ -13153,6 +13313,7 @@ var require_script = __commonJS({
         return REVERSE_OPS[chunk];
       }).join(" ");
     }
+    __name(toASM, "toASM");
     function fromASM(asm) {
       typeforce(types.String, asm);
       return compile(
@@ -13163,6 +13324,7 @@ var require_script = __commonJS({
         })
       );
     }
+    __name(fromASM, "fromASM");
     function toStack(chunks) {
       chunks = decompile(chunks);
       typeforce(isPushOnly, chunks);
@@ -13174,6 +13336,7 @@ var require_script = __commonJS({
         return scriptNumber.encode(op - OP_INT_BASE);
       });
     }
+    __name(toStack, "toStack");
     function isCanonicalPubKey(buffer) {
       if (!Buffer4.isBuffer(buffer))
         return false;
@@ -13188,10 +13351,12 @@ var require_script = __commonJS({
       }
       return false;
     }
+    __name(isCanonicalPubKey, "isCanonicalPubKey");
     function isDefinedHashType(hashType) {
       var hashTypeMod = hashType & ~192;
       return hashTypeMod > 0 && hashTypeMod < 4;
     }
+    __name(isDefinedHashType, "isDefinedHashType");
     function isCanonicalSignature(buffer) {
       if (!Buffer4.isBuffer(buffer))
         return false;
@@ -13201,6 +13366,7 @@ var require_script = __commonJS({
         return true;
       return bip662.check(buffer.slice(0, -1));
     }
+    __name(isCanonicalSignature, "isCanonicalSignature");
     module2.exports = {
       compile,
       compile2,
@@ -13250,6 +13416,7 @@ var require_output = __commonJS({
       var keys = chunks.slice(1, -2);
       return keys.every(bscript.isCanonicalPubKey);
     }
+    __name(check, "check");
     check.toJSON = function() {
       return "multi-sig output";
     };
@@ -13271,6 +13438,7 @@ var require_output = __commonJS({
         OPS.OP_CHECKMULTISIG
       ));
     }
+    __name(encode3, "encode");
     function decode(buffer, allowIncomplete) {
       var chunks = bscript.decompile(buffer);
       typeforce(check, chunks, allowIncomplete);
@@ -13279,6 +13447,7 @@ var require_output = __commonJS({
         pubKeys: chunks.slice(1, -2)
       };
     }
+    __name(decode, "decode");
     module2.exports = {
       check,
       decode,
@@ -13298,6 +13467,7 @@ var require_input = __commonJS({
     function partialSignature(value) {
       return value === OPS.OP_0 || bscript.isCanonicalSignature(value);
     }
+    __name(partialSignature, "partialSignature");
     function check(script, allowIncomplete) {
       var chunks = bscript.decompile(script);
       if (chunks.length < 2)
@@ -13309,6 +13479,7 @@ var require_input = __commonJS({
       }
       return chunks.slice(1).every(bscript.isCanonicalSignature);
     }
+    __name(check, "check");
     check.toJSON = function() {
       return "multisig input";
     };
@@ -13331,18 +13502,22 @@ var require_input = __commonJS({
         return sig;
       }));
     }
+    __name(encodeStack, "encodeStack");
     function encode3(signatures, scriptPubKey) {
       return bscript.compile(encodeStack(signatures, scriptPubKey));
     }
+    __name(encode3, "encode");
     function decodeStack(stack, allowIncomplete) {
       typeforce(typeforce.Array, stack);
       typeforce(check, stack, allowIncomplete);
       return stack.slice(1);
     }
+    __name(decodeStack, "decodeStack");
     function decode(buffer, allowIncomplete) {
       var stack = bscript.decompile(buffer);
       return decodeStack(stack, allowIncomplete);
     }
+    __name(decode, "decode");
     module2.exports = {
       check,
       decode,
@@ -13374,6 +13549,7 @@ var require_nulldata = __commonJS({
       var buffer = bscript.compile(script);
       return buffer.length > 1 && buffer[0] === OPS.OP_RETURN;
     }
+    __name(check, "check");
     check.toJSON = function() {
       return "null data output";
     };
@@ -13381,10 +13557,12 @@ var require_nulldata = __commonJS({
       typeforce(types.Buffer, data);
       return bscript.compile([OPS.OP_RETURN, data]);
     }
+    __name(encode3, "encode");
     function decode(buffer) {
       typeforce(check, buffer);
       return buffer.slice(2);
     }
+    __name(decode, "decode");
     module2.exports = {
       output: {
         check,
@@ -13404,6 +13582,7 @@ var require_input2 = __commonJS({
       var chunks = bscript.decompile(script);
       return chunks.length === 1 && bscript.isCanonicalSignature(chunks[0]);
     }
+    __name(check, "check");
     check.toJSON = function() {
       return "pubKey input";
     };
@@ -13411,18 +13590,22 @@ var require_input2 = __commonJS({
       typeforce(bscript.isCanonicalSignature, signature);
       return [signature];
     }
+    __name(encodeStack, "encodeStack");
     function encode3(signature) {
       return bscript.compile(encodeStack(signature));
     }
+    __name(encode3, "encode");
     function decodeStack(stack) {
       typeforce(typeforce.Array, stack);
       typeforce(check, stack);
       return stack[0];
     }
+    __name(decodeStack, "decodeStack");
     function decode(buffer) {
       var stack = bscript.decompile(buffer);
       return decodeStack(stack);
     }
+    __name(decode, "decode");
     module2.exports = {
       check,
       decode,
@@ -13443,6 +13626,7 @@ var require_output2 = __commonJS({
       var chunks = bscript.decompile(script);
       return chunks.length === 2 && bscript.isCanonicalPubKey(chunks[0]) && chunks[1] === OPS.OP_CHECKSIG;
     }
+    __name(check, "check");
     check.toJSON = function() {
       return "pubKey output";
     };
@@ -13450,11 +13634,13 @@ var require_output2 = __commonJS({
       typeforce(bscript.isCanonicalPubKey, pubKey);
       return bscript.compile([pubKey, OPS.OP_CHECKSIG]);
     }
+    __name(encode3, "encode");
     function decode(buffer) {
       var chunks = bscript.decompile(buffer);
       typeforce(check, chunks);
       return chunks[0];
     }
+    __name(decode, "decode");
     module2.exports = {
       check,
       decode,
@@ -13482,6 +13668,7 @@ var require_input3 = __commonJS({
       var chunks = bscript.decompile(script);
       return chunks.length === 2 && bscript.isCanonicalSignature(chunks[0]) && bscript.isCanonicalPubKey(chunks[1]);
     }
+    __name(check, "check");
     check.toJSON = function() {
       return "pubKeyHash input";
     };
@@ -13495,9 +13682,11 @@ var require_input3 = __commonJS({
       });
       return [signature, pubKey];
     }
+    __name(encodeStack, "encodeStack");
     function encode3(signature, pubKey) {
       return bscript.compile(encodeStack(signature, pubKey));
     }
+    __name(encode3, "encode");
     function decodeStack(stack) {
       typeforce(typeforce.Array, stack);
       typeforce(check, stack);
@@ -13506,10 +13695,12 @@ var require_input3 = __commonJS({
         pubKey: stack[1]
       };
     }
+    __name(decodeStack, "decodeStack");
     function decode(buffer) {
       var stack = bscript.decompile(buffer);
       return decodeStack(stack);
     }
+    __name(decode, "decode");
     module2.exports = {
       check,
       decode,
@@ -13531,6 +13722,7 @@ var require_output3 = __commonJS({
       var buffer = bscript.compile(script);
       return buffer.length === 25 && buffer[0] === OPS.OP_DUP && buffer[1] === OPS.OP_HASH160 && buffer[2] === 20 && buffer[23] === OPS.OP_EQUALVERIFY && buffer[24] === OPS.OP_CHECKSIG;
     }
+    __name(check, "check");
     check.toJSON = function() {
       return "pubKeyHash output";
     };
@@ -13544,10 +13736,12 @@ var require_output3 = __commonJS({
         OPS.OP_CHECKSIG
       ]);
     }
+    __name(encode3, "encode");
     function decode(buffer) {
       typeforce(check, buffer);
       return buffer.slice(3, 23);
     }
+    __name(decode, "decode");
     module2.exports = {
       check,
       decode,
@@ -13577,6 +13771,7 @@ var require_output4 = __commonJS({
       var buffer = bscript.compile(script);
       return buffer.length === 22 && buffer[0] === OPS.OP_0 && buffer[1] === 20;
     }
+    __name(check, "check");
     check.toJSON = function() {
       return "Witness pubKeyHash output";
     };
@@ -13584,10 +13779,12 @@ var require_output4 = __commonJS({
       typeforce(types.Hash160bit, pubKeyHash);
       return bscript.compile([OPS.OP_0, pubKeyHash]);
     }
+    __name(encode3, "encode");
     function decode(buffer) {
       typeforce(check, buffer);
       return buffer.slice(2);
     }
+    __name(decode, "decode");
     module2.exports = {
       check,
       decode,
@@ -13607,6 +13804,7 @@ var require_output5 = __commonJS({
       var buffer = bscript.compile(script);
       return buffer.length === 34 && buffer[0] === OPS.OP_0 && buffer[1] === 32;
     }
+    __name(check, "check");
     check.toJSON = function() {
       return "Witness scriptHash output";
     };
@@ -13614,10 +13812,12 @@ var require_output5 = __commonJS({
       typeforce(types.Hash256bit, scriptHash);
       return bscript.compile([OPS.OP_0, scriptHash]);
     }
+    __name(encode3, "encode");
     function decode(buffer) {
       typeforce(check, buffer);
       return buffer.slice(2);
     }
+    __name(decode, "decode");
     module2.exports = {
       check,
       decode,
@@ -13661,6 +13861,7 @@ var require_input4 = __commonJS({
         return true;
       return false;
     }
+    __name(check, "check");
     check.toJSON = function() {
       return "scriptHash input";
     };
@@ -13668,10 +13869,12 @@ var require_input4 = __commonJS({
       var serializedScriptPubKey = bscript.compile(redeemScript);
       return [].concat(redeemScriptStack, serializedScriptPubKey);
     }
+    __name(encodeStack, "encodeStack");
     function encode3(redeemScriptSig, redeemScript) {
       var redeemScriptStack = bscript.decompile(redeemScriptSig);
       return bscript.compile(encodeStack(redeemScriptStack, redeemScript));
     }
+    __name(encode3, "encode");
     function decodeStack(stack) {
       typeforce(typeforce.Array, stack);
       typeforce(check, stack);
@@ -13680,6 +13883,7 @@ var require_input4 = __commonJS({
         redeemScript: stack[stack.length - 1]
       };
     }
+    __name(decodeStack, "decodeStack");
     function decode(buffer) {
       var stack = bscript.decompile(buffer);
       var result = decodeStack(stack);
@@ -13687,6 +13891,7 @@ var require_input4 = __commonJS({
       delete result.redeemScriptStack;
       return result;
     }
+    __name(decode, "decode");
     module2.exports = {
       check,
       decode,
@@ -13708,6 +13913,7 @@ var require_output6 = __commonJS({
       var buffer = bscript.compile(script);
       return buffer.length === 23 && buffer[0] === OPS.OP_HASH160 && buffer[1] === 20 && buffer[22] === OPS.OP_EQUAL;
     }
+    __name(check, "check");
     check.toJSON = function() {
       return "scriptHash output";
     };
@@ -13715,10 +13921,12 @@ var require_output6 = __commonJS({
       typeforce(types.Hash160bit, scriptHash);
       return bscript.compile([OPS.OP_HASH160, scriptHash, OPS.OP_EQUAL]);
     }
+    __name(encode3, "encode");
     function decode(buffer) {
       typeforce(check, buffer);
       return buffer.slice(2, 22);
     }
+    __name(decode, "decode");
     module2.exports = {
       check,
       decode,
@@ -13745,10 +13953,12 @@ var require_input5 = __commonJS({
     function isCompressedCanonicalPubKey(pubKey) {
       return bscript.isCanonicalPubKey(pubKey) && pubKey.length === 33;
     }
+    __name(isCompressedCanonicalPubKey, "isCompressedCanonicalPubKey");
     function check(script) {
       var chunks = bscript.decompile(script);
       return chunks.length === 2 && bscript.isCanonicalSignature(chunks[0]) && isCompressedCanonicalPubKey(chunks[1]);
     }
+    __name(check, "check");
     check.toJSON = function() {
       return "witnessPubKeyHash input";
     };
@@ -13762,6 +13972,7 @@ var require_input5 = __commonJS({
       });
       return [signature, pubKey];
     }
+    __name(encodeStack, "encodeStack");
     function decodeStack(stack) {
       typeforce(typeforce.Array, stack);
       typeforce(check, stack);
@@ -13770,6 +13981,7 @@ var require_input5 = __commonJS({
         pubKey: stack[1]
       };
     }
+    __name(decodeStack, "decodeStack");
     module2.exports = {
       check,
       decodeStack,
@@ -13816,6 +14028,7 @@ var require_input6 = __commonJS({
         return true;
       return false;
     }
+    __name(check, "check");
     check.toJSON = function() {
       return "witnessScriptHash input";
     };
@@ -13829,6 +14042,7 @@ var require_input6 = __commonJS({
       });
       return [].concat(witnessData, witnessScript);
     }
+    __name(encodeStack, "encodeStack");
     function decodeStack(stack) {
       typeforce(typeforce.Array, stack);
       typeforce(check, stack);
@@ -13837,6 +14051,7 @@ var require_input6 = __commonJS({
         witnessScript: stack[stack.length - 1]
       };
     }
+    __name(decodeStack, "decodeStack");
     module2.exports = {
       check,
       decodeStack,
@@ -13868,6 +14083,7 @@ var require_output7 = __commonJS({
       var buffer = bscript.compile(script);
       return buffer.length > 37 && buffer[0] === OPS.OP_RETURN && buffer[1] === 36 && buffer.slice(2, 6).equals(HEADER);
     }
+    __name(check, "check");
     check.toJSON = function() {
       return "Witness commitment output";
     };
@@ -13878,10 +14094,12 @@ var require_output7 = __commonJS({
       commitment.copy(buffer, 4);
       return bscript.compile([OPS.OP_RETURN, buffer]);
     }
+    __name(encode3, "encode");
     function decode(buffer) {
       typeforce(check, buffer);
       return bscript.decompile(buffer)[1].slice(4, 36);
     }
+    __name(decode, "decode");
     module2.exports = {
       check,
       decode,
@@ -13942,6 +14160,7 @@ var require_templates = __commonJS({
         return types.NULLDATA;
       return types.NONSTANDARD;
     }
+    __name(classifyOutput, "classifyOutput");
     function classifyInput(script, allowIncomplete) {
       var chunks = decompile(script);
       if (pubKeyHash.input.check(chunks))
@@ -13954,6 +14173,7 @@ var require_templates = __commonJS({
         return types.P2PK;
       return types.NONSTANDARD;
     }
+    __name(classifyInput, "classifyInput");
     function classifyWitness(script, allowIncomplete) {
       var chunks = decompile(script);
       if (witnessPubKeyHash.input.check(chunks))
@@ -13962,6 +14182,7 @@ var require_templates = __commonJS({
         return types.P2WSH;
       return types.NONSTANDARD;
     }
+    __name(classifyWitness, "classifyWitness");
     module2.exports = {
       classifyInput,
       classifyOutput,
@@ -13989,6 +14210,7 @@ var require_varuint_bitcoin = __commonJS({
       if (n < 0 || n > MAX_SAFE_INTEGER2 || n % 1 !== 0)
         throw new RangeError("value out of range");
     }
+    __name(checkUInt53, "checkUInt53");
     function encode3(number, buffer, offset) {
       checkUInt53(number);
       if (!buffer)
@@ -14016,6 +14238,7 @@ var require_varuint_bitcoin = __commonJS({
       }
       return buffer;
     }
+    __name(encode3, "encode");
     function decode(buffer, offset) {
       if (!Buffer4.isBuffer(buffer))
         throw new TypeError("buffer must be a Buffer instance");
@@ -14040,10 +14263,12 @@ var require_varuint_bitcoin = __commonJS({
         return number;
       }
     }
+    __name(decode, "decode");
     function encodingLength(number) {
       checkUInt53(number);
       return number < 253 ? 1 : number <= 65535 ? 3 : number <= 4294967295 ? 5 : 9;
     }
+    __name(encodingLength, "encodingLength");
     module2.exports = { encode: encode3, decode, encodingLength };
   }
 });
@@ -14063,6 +14288,7 @@ var require_bufferutils = __commonJS({
       if (Math.floor(value) !== value)
         throw new Error("value has a fractional component");
     }
+    __name(verifuint, "verifuint");
     function readUInt64LE(buffer, offset) {
       var a = buffer.readUInt32LE(offset);
       var b = buffer.readUInt32LE(offset + 4);
@@ -14070,12 +14296,14 @@ var require_bufferutils = __commonJS({
       verifuint(b + a, 9007199254740991);
       return b + a;
     }
+    __name(readUInt64LE, "readUInt64LE");
     function writeUInt64LE(buffer, value, offset) {
       verifuint(value, 9007199254740991);
       buffer.writeInt32LE(value & -1, offset);
       buffer.writeUInt32LE(Math.floor(value / 4294967296), offset + 4);
       return offset + 8;
     }
+    __name(writeUInt64LE, "writeUInt64LE");
     function readVarInt(buffer, offset) {
       var result = varuint.decode(buffer, offset);
       return {
@@ -14083,10 +14311,12 @@ var require_bufferutils = __commonJS({
         size: varuint.decode.bytes
       };
     }
+    __name(readVarInt, "readVarInt");
     function writeVarInt(buffer, number, offset) {
       varuint.encode(number, buffer, offset);
       return varuint.encode.bytes;
     }
+    __name(writeVarInt, "writeVarInt");
     module2.exports = {
       pushDataSize: pushdata.encodingLength,
       readPushDataInt: pushdata.decode,
@@ -14115,18 +14345,23 @@ var require_crypto = __commonJS({
     function ripemd160(buffer) {
       return createHash("ripemd160").update(buffer).digest();
     }
+    __name(ripemd160, "ripemd160");
     function sha1(buffer) {
       return createHash("sha1").update(buffer).digest();
     }
+    __name(sha1, "sha1");
     function sha256(buffer) {
       return createHash("sha256").update(buffer).digest();
     }
+    __name(sha256, "sha256");
     function hash160(buffer) {
       return ripemd160(sha256(buffer));
     }
+    __name(hash160, "hash160");
     function hash256(buffer) {
       return sha256(sha256(buffer));
     }
+    __name(hash256, "hash256");
     module2.exports = {
       hash160,
       hash256,
@@ -14140,7 +14375,7 @@ var require_crypto = __commonJS({
 // node_modules/merkle-lib/fastRoot.js
 var require_fastRoot = __commonJS({
   "node_modules/merkle-lib/fastRoot.js"(exports2, module2) {
-    module2.exports = function fastRoot(values, digestFn) {
+    module2.exports = /* @__PURE__ */ __name(function fastRoot(values, digestFn) {
       if (!Array.isArray(values))
         throw TypeError("Expected values Array");
       if (typeof digestFn !== "function")
@@ -14158,7 +14393,7 @@ var require_fastRoot = __commonJS({
         length = j;
       }
       return results[0];
-    };
+    }, "fastRoot");
   }
 });
 
@@ -14177,18 +14412,21 @@ var require_transaction = __commonJS({
       var length = someScript.length;
       return varuint.encodingLength(length) + length;
     }
+    __name(varSliceSize, "varSliceSize");
     function vectorSize(someVector) {
       var length = someVector.length;
       return varuint.encodingLength(length) + someVector.reduce(function(sum, witness) {
         return sum + varSliceSize(witness);
       }, 0);
     }
+    __name(vectorSize, "vectorSize");
     function Transaction2() {
       this.version = 2;
       this.locktime = 0;
       this.ins = [];
       this.outs = [];
     }
+    __name(Transaction2, "Transaction");
     Transaction2.DEFAULT_SEQUENCE = 4294967295;
     Transaction2.SIGHASH_ALL = 1;
     Transaction2.SIGHASH_NONE = 2;
@@ -14212,29 +14450,35 @@ var require_transaction = __commonJS({
         offset += n;
         return buffer.slice(offset - n, offset);
       }
+      __name(readSlice, "readSlice");
       function readUInt32() {
         var i2 = buffer.readUInt32LE(offset);
         offset += 4;
         return i2;
       }
+      __name(readUInt32, "readUInt32");
       function readInt32() {
         var i2 = buffer.readInt32LE(offset);
         offset += 4;
         return i2;
       }
+      __name(readInt32, "readInt32");
       function readUInt64() {
         var i2 = bufferutils.readUInt64LE(buffer, offset);
         offset += 8;
         return i2;
       }
+      __name(readUInt64, "readUInt64");
       function readVarInt() {
         var vi = varuint.decode(buffer, offset);
         offset += varuint.decode.bytes;
         return vi;
       }
+      __name(readVarInt, "readVarInt");
       function readVarSlice() {
         return readSlice(readVarInt());
       }
+      __name(readVarSlice, "readVarSlice");
       function readVector() {
         var count = readVarInt();
         var vector = [];
@@ -14242,6 +14486,7 @@ var require_transaction = __commonJS({
           vector.push(readVarSlice());
         return vector;
       }
+      __name(readVector, "readVector");
       var tx = new Transaction2();
       tx.version = readInt32();
       var marker = buffer.readUInt8(offset);
@@ -14421,20 +14666,25 @@ var require_transaction = __commonJS({
       function writeSlice(slice) {
         toffset += slice.copy(tbuffer, toffset);
       }
+      __name(writeSlice, "writeSlice");
       function writeUInt32(i) {
         toffset = tbuffer.writeUInt32LE(i, toffset);
       }
+      __name(writeUInt32, "writeUInt32");
       function writeUInt64(i) {
         toffset = bufferutils.writeUInt64LE(tbuffer, i, toffset);
       }
+      __name(writeUInt64, "writeUInt64");
       function writeVarInt(i) {
         varuint.encode(i, tbuffer, toffset);
         toffset += varuint.encode.bytes;
       }
+      __name(writeVarInt, "writeVarInt");
       function writeVarSlice(slice) {
         writeVarInt(slice.length);
         writeSlice(slice);
       }
+      __name(writeVarSlice, "writeVarSlice");
       var hashOutputs = ZERO;
       var hashPrevouts = ZERO;
       var hashSequence = ZERO;
@@ -14523,30 +14773,38 @@ var require_transaction = __commonJS({
       function writeSlice(slice) {
         offset += slice.copy(buffer, offset);
       }
+      __name(writeSlice, "writeSlice");
       function writeUInt8(i) {
         offset = buffer.writeUInt8(i, offset);
       }
+      __name(writeUInt8, "writeUInt8");
       function writeUInt32(i) {
         offset = buffer.writeUInt32LE(i, offset);
       }
+      __name(writeUInt32, "writeUInt32");
       function writeInt32(i) {
         offset = buffer.writeInt32LE(i, offset);
       }
+      __name(writeInt32, "writeInt32");
       function writeUInt64(i) {
         offset = bufferutils.writeUInt64LE(buffer, i, offset);
       }
+      __name(writeUInt64, "writeUInt64");
       function writeVarInt(i) {
         varuint.encode(i, buffer, offset);
         offset += varuint.encode.bytes;
       }
+      __name(writeVarInt, "writeVarInt");
       function writeVarSlice(slice) {
         writeVarInt(slice.length);
         writeSlice(slice);
       }
+      __name(writeVarSlice, "writeVarSlice");
       function writeVector(vector) {
         writeVarInt(vector.length);
         vector.forEach(writeVarSlice);
       }
+      __name(writeVector, "writeVector");
       writeInt32(this.version);
       var hasWitnesses = __allowWitness && this.hasWitnesses();
       if (hasWitnesses) {
@@ -14612,6 +14870,7 @@ var require_block = __commonJS({
       this.bits = 0;
       this.nonce = 0;
     }
+    __name(Block, "Block");
     Block.fromBuffer = function(buffer) {
       if (buffer.length < 80)
         throw new Error("Buffer too small (< 80 bytes)");
@@ -14620,16 +14879,19 @@ var require_block = __commonJS({
         offset += n;
         return buffer.slice(offset - n, offset);
       }
+      __name(readSlice, "readSlice");
       function readUInt32() {
         var i2 = buffer.readUInt32LE(offset);
         offset += 4;
         return i2;
       }
+      __name(readUInt32, "readUInt32");
       function readInt32() {
         var i2 = buffer.readInt32LE(offset);
         offset += 4;
         return i2;
       }
+      __name(readInt32, "readInt32");
       var block = new Block();
       block.version = readInt32();
       block.prevHash = readSlice(32);
@@ -14644,11 +14906,13 @@ var require_block = __commonJS({
         offset += varuint.decode.bytes;
         return vi;
       }
+      __name(readVarInt, "readVarInt");
       function readTransaction() {
         var tx2 = Transaction2.fromBuffer(buffer.slice(offset), true);
         offset += tx2.byteLength();
         return tx2;
       }
+      __name(readTransaction, "readTransaction");
       var nTransactions = readVarInt();
       block.transactions = [];
       for (var i = 0; i < nTransactions; ++i) {
@@ -14685,14 +14949,17 @@ var require_block = __commonJS({
         slice.copy(buffer, offset);
         offset += slice.length;
       }
+      __name(writeSlice, "writeSlice");
       function writeInt32(i) {
         buffer.writeInt32LE(i, offset);
         offset += 4;
       }
+      __name(writeInt32, "writeInt32");
       function writeUInt32(i) {
         buffer.writeUInt32LE(i, offset);
         offset += 4;
       }
+      __name(writeUInt32, "writeUInt32");
       writeInt32(this.version);
       writeSlice(this.prevHash);
       writeSlice(this.merkleRoot);
@@ -14762,6 +15029,7 @@ var require_bech32 = __commonJS({
       var b = pre >> 25;
       return (pre & 33554431) << 5 ^ -(b >> 0 & 1) & 996825010 ^ -(b >> 1 & 1) & 642813549 ^ -(b >> 2 & 1) & 513874426 ^ -(b >> 3 & 1) & 1027748829 ^ -(b >> 4 & 1) & 705979059;
     }
+    __name(polymodStep, "polymodStep");
     function prefixChk(prefix) {
       var chk = 1;
       for (var i = 0; i < prefix.length; ++i) {
@@ -14777,6 +15045,7 @@ var require_bech32 = __commonJS({
       }
       return chk;
     }
+    __name(prefixChk, "prefixChk");
     function encode3(prefix, words, LIMIT) {
       LIMIT = LIMIT || 90;
       if (prefix.length + 7 + words.length > LIMIT)
@@ -14803,6 +15072,7 @@ var require_bech32 = __commonJS({
       }
       return result;
     }
+    __name(encode3, "encode");
     function __decode(str, LIMIT) {
       LIMIT = LIMIT || 90;
       if (str.length < 8)
@@ -14841,17 +15111,20 @@ var require_bech32 = __commonJS({
         return "Invalid checksum for " + str;
       return { prefix, words };
     }
+    __name(__decode, "__decode");
     function decodeUnsafe() {
       var res = __decode.apply(null, arguments);
       if (typeof res === "object")
         return res;
     }
+    __name(decodeUnsafe, "decodeUnsafe");
     function decode(str) {
       var res = __decode.apply(null, arguments);
       if (typeof res === "object")
         return res;
       throw new Error(res);
     }
+    __name(decode, "decode");
     function convert(data, inBits, outBits, pad) {
       var value = 0;
       var bits = 0;
@@ -14877,28 +15150,33 @@ var require_bech32 = __commonJS({
       }
       return result;
     }
+    __name(convert, "convert");
     function toWordsUnsafe(bytes) {
       var res = convert(bytes, 8, 5, true);
       if (Array.isArray(res))
         return res;
     }
+    __name(toWordsUnsafe, "toWordsUnsafe");
     function toWords(bytes) {
       var res = convert(bytes, 8, 5, true);
       if (Array.isArray(res))
         return res;
       throw new Error(res);
     }
+    __name(toWords, "toWords");
     function fromWordsUnsafe(words) {
       var res = convert(words, 5, 8, false);
       if (Array.isArray(res))
         return res;
     }
+    __name(fromWordsUnsafe, "fromWordsUnsafe");
     function fromWords(words) {
       var res = convert(words, 5, 8, false);
       if (Array.isArray(res))
         return res;
       throw new Error(res);
     }
+    __name(fromWords, "fromWords");
     module2.exports = {
       decodeUnsafe,
       decode,
@@ -14980,6 +15258,7 @@ var require_src3 = __commonJS({
         }
         return str;
       }
+      __name(encode3, "encode");
       function decodeUnsafe(source) {
         if (typeof source !== "string") {
           throw new TypeError("Expected String");
@@ -15029,6 +15308,7 @@ var require_src3 = __commonJS({
         }
         return vch;
       }
+      __name(decodeUnsafe, "decodeUnsafe");
       function decode(string) {
         var buffer = decodeUnsafe(string);
         if (buffer) {
@@ -15036,12 +15316,14 @@ var require_src3 = __commonJS({
         }
         throw new Error("Non-base" + BASE2 + " character");
       }
+      __name(decode, "decode");
       return {
         encode: encode3,
         decodeUnsafe,
         decode
       };
     }
+    __name(base, "base");
     module2.exports = base;
   }
 });
@@ -15069,6 +15351,7 @@ var require_base = __commonJS({
           checksum
         ], payload.length + 4));
       }
+      __name(encode3, "encode");
       function decodeRaw(buffer) {
         var payload = buffer.slice(0, -4);
         var checksum = buffer.slice(-4);
@@ -15077,12 +15360,14 @@ var require_base = __commonJS({
           return;
         return payload;
       }
+      __name(decodeRaw, "decodeRaw");
       function decodeUnsafe(string) {
         var buffer = base58.decodeUnsafe(string);
         if (!buffer)
           return;
         return decodeRaw(buffer);
       }
+      __name(decodeUnsafe, "decodeUnsafe");
       function decode(string) {
         var buffer = base58.decode(string);
         var payload = decodeRaw(buffer, checksumFn);
@@ -15090,6 +15375,7 @@ var require_base = __commonJS({
           throw new Error("Invalid checksum");
         return payload;
       }
+      __name(decode, "decode");
       return {
         encode: encode3,
         decode,
@@ -15109,6 +15395,7 @@ var require_bs58check = __commonJS({
       var tmp = createHash("sha256").update(buffer).digest();
       return createHash("sha256").update(tmp).digest();
     }
+    __name(sha256x2, "sha256x2");
     module2.exports = bs58checkBase(sha256x2);
   }
 });
@@ -15174,6 +15461,7 @@ var require_address = __commonJS({
       var hash = payload.slice(1);
       return { version, hash };
     }
+    __name(fromBase58Check, "fromBase58Check");
     function fromBech32(address) {
       var result = bech32.decode(address);
       var data = bech32.fromWords(result.words.slice(1));
@@ -15183,6 +15471,7 @@ var require_address = __commonJS({
         data: Buffer4.from(data)
       };
     }
+    __name(fromBech32, "fromBech32");
     function toBase58Check(hash, version) {
       typeforce(types.tuple(types.Hash160bit, types.UInt8), arguments);
       var payload = Buffer4.allocUnsafe(21);
@@ -15190,11 +15479,13 @@ var require_address = __commonJS({
       hash.copy(payload, 1);
       return bs58check.encode(payload);
     }
+    __name(toBase58Check, "toBase58Check");
     function toBech32(data, version, prefix) {
       var words = bech32.toWords(data);
       words.unshift(version);
       return bech32.encode(prefix, words);
     }
+    __name(toBech32, "toBech32");
     function fromOutputScript(outputScript, network) {
       network = network || networks.bitcoin;
       if (btemplates.pubKeyHash.output.check(outputScript))
@@ -15207,6 +15498,7 @@ var require_address = __commonJS({
         return toBech32(bscript.compile(outputScript).slice(2, 34), 0, network.bech32);
       throw new Error(bscript.toASM(outputScript) + " has no matching Address");
     }
+    __name(fromOutputScript, "fromOutputScript");
     function toOutputScript(address, network) {
       network = network || networks.bitcoin;
       var decode;
@@ -15237,6 +15529,7 @@ var require_address = __commonJS({
       }
       throw new Error(address + " has no matching Script");
     }
+    __name(toOutputScript, "toOutputScript");
     module2.exports = {
       fromBase58Check,
       fromBech32,
@@ -15324,6 +15617,7 @@ var require_bigi = __commonJS({
           this.fromString(a, b);
       }
     }
+    __name(BigInteger2, "BigInteger");
     var proto = BigInteger2.prototype;
     proto.__bigi = require_package().version;
     BigInteger2.isBigInteger = function(obj, check_ver) {
@@ -15338,6 +15632,7 @@ var require_bigi = __commonJS({
       }
       return c;
     }
+    __name(am1, "am1");
     BigInteger2.prototype.am = am1;
     dbits = 26;
     BigInteger2.prototype.DB = dbits;
@@ -15363,16 +15658,19 @@ var require_bigi = __commonJS({
     function int2char(n) {
       return BI_RM.charAt(n);
     }
+    __name(int2char, "int2char");
     function intAt(s, i) {
       var c = BI_RC[s.charCodeAt(i)];
       return c == null ? -1 : c;
     }
+    __name(intAt, "intAt");
     function bnpCopyTo(r) {
       for (var i = this.t - 1; i >= 0; --i)
         r[i] = this[i];
       r.t = this.t;
       r.s = this.s;
     }
+    __name(bnpCopyTo, "bnpCopyTo");
     function bnpFromInt(x) {
       this.t = 1;
       this.s = x < 0 ? -1 : 0;
@@ -15383,11 +15681,13 @@ var require_bigi = __commonJS({
       else
         this.t = 0;
     }
+    __name(bnpFromInt, "bnpFromInt");
     function nbv(i) {
       var r = new BigInteger2();
       r.fromInt(i);
       return r;
     }
+    __name(nbv, "nbv");
     function bnpFromString(s, b) {
       var self2 = this;
       var k;
@@ -15438,11 +15738,13 @@ var require_bigi = __commonJS({
       if (mi)
         BigInteger2.ZERO.subTo(self2, self2);
     }
+    __name(bnpFromString, "bnpFromString");
     function bnpClamp() {
       var c = this.s & this.DM;
       while (this.t > 0 && this[this.t - 1] == c)
         --this.t;
     }
+    __name(bnpClamp, "bnpClamp");
     function bnToString(b) {
       var self2 = this;
       if (self2.s < 0)
@@ -15486,14 +15788,17 @@ var require_bigi = __commonJS({
       }
       return m ? r : "0";
     }
+    __name(bnToString, "bnToString");
     function bnNegate() {
       var r = new BigInteger2();
       BigInteger2.ZERO.subTo(this, r);
       return r;
     }
+    __name(bnNegate, "bnNegate");
     function bnAbs() {
       return this.s < 0 ? this.negate() : this;
     }
+    __name(bnAbs, "bnAbs");
     function bnCompareTo(a) {
       var r = this.s - a.s;
       if (r != 0)
@@ -15507,6 +15812,7 @@ var require_bigi = __commonJS({
           return r;
       return 0;
     }
+    __name(bnCompareTo, "bnCompareTo");
     function nbits(x) {
       var r = 1, t;
       if ((t = x >>> 16) != 0) {
@@ -15531,14 +15837,17 @@ var require_bigi = __commonJS({
       }
       return r;
     }
+    __name(nbits, "nbits");
     function bnBitLength() {
       if (this.t <= 0)
         return 0;
       return this.DB * (this.t - 1) + nbits(this[this.t - 1] ^ this.s & this.DM);
     }
+    __name(bnBitLength, "bnBitLength");
     function bnByteLength() {
       return this.bitLength() >> 3;
     }
+    __name(bnByteLength, "bnByteLength");
     function bnpDLShiftTo(n, r) {
       var i;
       for (i = this.t - 1; i >= 0; --i)
@@ -15548,12 +15857,14 @@ var require_bigi = __commonJS({
       r.t = this.t + n;
       r.s = this.s;
     }
+    __name(bnpDLShiftTo, "bnpDLShiftTo");
     function bnpDRShiftTo(n, r) {
       for (var i = n; i < this.t; ++i)
         r[i - n] = this[i];
       r.t = Math.max(this.t - n, 0);
       r.s = this.s;
     }
+    __name(bnpDRShiftTo, "bnpDRShiftTo");
     function bnpLShiftTo(n, r) {
       var self2 = this;
       var bs = n % self2.DB;
@@ -15571,6 +15882,7 @@ var require_bigi = __commonJS({
       r.s = self2.s;
       r.clamp();
     }
+    __name(bnpLShiftTo, "bnpLShiftTo");
     function bnpRShiftTo(n, r) {
       var self2 = this;
       r.s = self2.s;
@@ -15592,6 +15904,7 @@ var require_bigi = __commonJS({
       r.t = self2.t - ds;
       r.clamp();
     }
+    __name(bnpRShiftTo, "bnpRShiftTo");
     function bnpSubTo(a, r) {
       var self2 = this;
       var i = 0, c = 0, m = Math.min(a.t, self2.t);
@@ -15625,6 +15938,7 @@ var require_bigi = __commonJS({
       r.t = i;
       r.clamp();
     }
+    __name(bnpSubTo, "bnpSubTo");
     function bnpMultiplyTo(a, r) {
       var x = this.abs(), y = a.abs();
       var i = x.t;
@@ -15638,6 +15952,7 @@ var require_bigi = __commonJS({
       if (this.s != a.s)
         BigInteger2.ZERO.subTo(r, r);
     }
+    __name(bnpMultiplyTo, "bnpMultiplyTo");
     function bnpSquareTo(r) {
       var x = this.abs();
       var i = r.t = 2 * x.t;
@@ -15655,6 +15970,7 @@ var require_bigi = __commonJS({
       r.s = 0;
       r.clamp();
     }
+    __name(bnpSquareTo, "bnpSquareTo");
     function bnpDivRemTo(m, q, r) {
       var self2 = this;
       var pm = m.abs();
@@ -15716,6 +16032,7 @@ var require_bigi = __commonJS({
       if (ts < 0)
         BigInteger2.ZERO.subTo(r, r);
     }
+    __name(bnpDivRemTo, "bnpDivRemTo");
     function bnMod(a) {
       var r = new BigInteger2();
       this.abs().divRemTo(a, null, r);
@@ -15723,29 +16040,36 @@ var require_bigi = __commonJS({
         a.subTo(r, r);
       return r;
     }
+    __name(bnMod, "bnMod");
     function Classic(m) {
       this.m = m;
     }
+    __name(Classic, "Classic");
     function cConvert(x) {
       if (x.s < 0 || x.compareTo(this.m) >= 0)
         return x.mod(this.m);
       else
         return x;
     }
+    __name(cConvert, "cConvert");
     function cRevert(x) {
       return x;
     }
+    __name(cRevert, "cRevert");
     function cReduce(x) {
       x.divRemTo(this.m, null, x);
     }
+    __name(cReduce, "cReduce");
     function cMulTo(x, y, r) {
       x.multiplyTo(y, r);
       this.reduce(r);
     }
+    __name(cMulTo, "cMulTo");
     function cSqrTo(x, r) {
       x.squareTo(r);
       this.reduce(r);
     }
+    __name(cSqrTo, "cSqrTo");
     Classic.prototype.convert = cConvert;
     Classic.prototype.revert = cRevert;
     Classic.prototype.reduce = cReduce;
@@ -15764,6 +16088,7 @@ var require_bigi = __commonJS({
       y = y * (2 - x * y % this.DV) % this.DV;
       return y > 0 ? this.DV - y : -y;
     }
+    __name(bnpInvDigit, "bnpInvDigit");
     function Montgomery(m) {
       this.m = m;
       this.mp = m.invDigit();
@@ -15772,6 +16097,7 @@ var require_bigi = __commonJS({
       this.um = (1 << m.DB - 15) - 1;
       this.mt2 = 2 * m.t;
     }
+    __name(Montgomery, "Montgomery");
     function montConvert(x) {
       var r = new BigInteger2();
       x.abs().dlShiftTo(this.m.t, r);
@@ -15780,12 +16106,14 @@ var require_bigi = __commonJS({
         this.m.subTo(r, r);
       return r;
     }
+    __name(montConvert, "montConvert");
     function montRevert(x) {
       var r = new BigInteger2();
       x.copyTo(r);
       this.reduce(r);
       return r;
     }
+    __name(montRevert, "montRevert");
     function montReduce(x) {
       while (x.t <= this.mt2)
         x[x.t++] = 0;
@@ -15804,14 +16132,17 @@ var require_bigi = __commonJS({
       if (x.compareTo(this.m) >= 0)
         x.subTo(this.m, x);
     }
+    __name(montReduce, "montReduce");
     function montSqrTo(x, r) {
       x.squareTo(r);
       this.reduce(r);
     }
+    __name(montSqrTo, "montSqrTo");
     function montMulTo(x, y, r) {
       x.multiplyTo(y, r);
       this.reduce(r);
     }
+    __name(montMulTo, "montMulTo");
     Montgomery.prototype.convert = montConvert;
     Montgomery.prototype.revert = montRevert;
     Montgomery.prototype.reduce = montReduce;
@@ -15820,6 +16151,7 @@ var require_bigi = __commonJS({
     function bnpIsEven() {
       return (this.t > 0 ? this[0] & 1 : this.s) == 0;
     }
+    __name(bnpIsEven, "bnpIsEven");
     function bnpExp(e, z) {
       if (e > 4294967295 || e < 1)
         return BigInteger2.ONE;
@@ -15837,6 +16169,7 @@ var require_bigi = __commonJS({
       }
       return z.revert(r);
     }
+    __name(bnpExp, "bnpExp");
     function bnModPowInt(e, m) {
       var z;
       if (e < 256 || m.isEven())
@@ -15845,6 +16178,7 @@ var require_bigi = __commonJS({
         z = new Montgomery(m);
       return this.exp(e, z);
     }
+    __name(bnModPowInt, "bnModPowInt");
     proto.copyTo = bnpCopyTo;
     proto.fromInt = bnpFromInt;
     proto.fromString = bnpFromString;
@@ -15873,6 +16207,7 @@ var require_bigi = __commonJS({
       this.copyTo(r);
       return r;
     }
+    __name(bnClone, "bnClone");
     function bnIntValue() {
       if (this.s < 0) {
         if (this.t == 1)
@@ -15885,15 +16220,19 @@ var require_bigi = __commonJS({
         return 0;
       return (this[1] & (1 << 32 - this.DB) - 1) << this.DB | this[0];
     }
+    __name(bnIntValue, "bnIntValue");
     function bnByteValue() {
       return this.t == 0 ? this.s : this[0] << 24 >> 24;
     }
+    __name(bnByteValue, "bnByteValue");
     function bnShortValue() {
       return this.t == 0 ? this.s : this[0] << 16 >> 16;
     }
+    __name(bnShortValue, "bnShortValue");
     function bnpChunkSize(r) {
       return Math.floor(Math.LN2 * this.DB / Math.log(r));
     }
+    __name(bnpChunkSize, "bnpChunkSize");
     function bnSigNum() {
       if (this.s < 0)
         return -1;
@@ -15902,6 +16241,7 @@ var require_bigi = __commonJS({
       else
         return 1;
     }
+    __name(bnSigNum, "bnSigNum");
     function bnpToRadix(b) {
       if (b == null)
         b = 10;
@@ -15917,6 +16257,7 @@ var require_bigi = __commonJS({
       }
       return z.intValue().toString(b) + r;
     }
+    __name(bnpToRadix, "bnpToRadix");
     function bnpFromRadix(s, b) {
       var self2 = this;
       self2.fromInt(0);
@@ -15946,6 +16287,7 @@ var require_bigi = __commonJS({
       if (mi)
         BigInteger2.ZERO.subTo(self2, self2);
     }
+    __name(bnpFromRadix, "bnpFromRadix");
     function bnpFromNumber(a, b, c) {
       var self2 = this;
       if ("number" == typeof b) {
@@ -15974,6 +16316,7 @@ var require_bigi = __commonJS({
         self2.fromString(x, 256);
       }
     }
+    __name(bnpFromNumber, "bnpFromNumber");
     function bnToByteArray() {
       var self2 = this;
       var i = self2.t, r = new Array();
@@ -16003,15 +16346,19 @@ var require_bigi = __commonJS({
       }
       return r;
     }
+    __name(bnToByteArray, "bnToByteArray");
     function bnEquals(a) {
       return this.compareTo(a) == 0;
     }
+    __name(bnEquals, "bnEquals");
     function bnMin(a) {
       return this.compareTo(a) < 0 ? this : a;
     }
+    __name(bnMin, "bnMin");
     function bnMax(a) {
       return this.compareTo(a) > 0 ? this : a;
     }
+    __name(bnMax, "bnMax");
     function bnpBitwiseTo(a, op, r) {
       var self2 = this;
       var i, f, m = Math.min(a.t, self2.t);
@@ -16031,38 +16378,47 @@ var require_bigi = __commonJS({
       r.s = op(self2.s, a.s);
       r.clamp();
     }
+    __name(bnpBitwiseTo, "bnpBitwiseTo");
     function op_and(x, y) {
       return x & y;
     }
+    __name(op_and, "op_and");
     function bnAnd(a) {
       var r = new BigInteger2();
       this.bitwiseTo(a, op_and, r);
       return r;
     }
+    __name(bnAnd, "bnAnd");
     function op_or(x, y) {
       return x | y;
     }
+    __name(op_or, "op_or");
     function bnOr(a) {
       var r = new BigInteger2();
       this.bitwiseTo(a, op_or, r);
       return r;
     }
+    __name(bnOr, "bnOr");
     function op_xor(x, y) {
       return x ^ y;
     }
+    __name(op_xor, "op_xor");
     function bnXor(a) {
       var r = new BigInteger2();
       this.bitwiseTo(a, op_xor, r);
       return r;
     }
+    __name(bnXor, "bnXor");
     function op_andnot(x, y) {
       return x & ~y;
     }
+    __name(op_andnot, "op_andnot");
     function bnAndNot(a) {
       var r = new BigInteger2();
       this.bitwiseTo(a, op_andnot, r);
       return r;
     }
+    __name(bnAndNot, "bnAndNot");
     function bnNot() {
       var r = new BigInteger2();
       for (var i = 0; i < this.t; ++i)
@@ -16071,6 +16427,7 @@ var require_bigi = __commonJS({
       r.s = ~this.s;
       return r;
     }
+    __name(bnNot, "bnNot");
     function bnShiftLeft(n) {
       var r = new BigInteger2();
       if (n < 0)
@@ -16079,6 +16436,7 @@ var require_bigi = __commonJS({
         this.lShiftTo(n, r);
       return r;
     }
+    __name(bnShiftLeft, "bnShiftLeft");
     function bnShiftRight(n) {
       var r = new BigInteger2();
       if (n < 0)
@@ -16087,6 +16445,7 @@ var require_bigi = __commonJS({
         this.rShiftTo(n, r);
       return r;
     }
+    __name(bnShiftRight, "bnShiftRight");
     function lbit(x) {
       if (x == 0)
         return -1;
@@ -16111,6 +16470,7 @@ var require_bigi = __commonJS({
         ++r;
       return r;
     }
+    __name(lbit, "lbit");
     function bnGetLowestSetBit() {
       for (var i = 0; i < this.t; ++i)
         if (this[i] != 0)
@@ -16119,6 +16479,7 @@ var require_bigi = __commonJS({
         return this.t * this.DB;
       return -1;
     }
+    __name(bnGetLowestSetBit, "bnGetLowestSetBit");
     function cbit(x) {
       var r = 0;
       while (x != 0) {
@@ -16127,32 +16488,39 @@ var require_bigi = __commonJS({
       }
       return r;
     }
+    __name(cbit, "cbit");
     function bnBitCount() {
       var r = 0, x = this.s & this.DM;
       for (var i = 0; i < this.t; ++i)
         r += cbit(this[i] ^ x);
       return r;
     }
+    __name(bnBitCount, "bnBitCount");
     function bnTestBit(n) {
       var j = Math.floor(n / this.DB);
       if (j >= this.t)
         return this.s != 0;
       return (this[j] & 1 << n % this.DB) != 0;
     }
+    __name(bnTestBit, "bnTestBit");
     function bnpChangeBit(n, op) {
       var r = BigInteger2.ONE.shiftLeft(n);
       this.bitwiseTo(r, op, r);
       return r;
     }
+    __name(bnpChangeBit, "bnpChangeBit");
     function bnSetBit(n) {
       return this.changeBit(n, op_or);
     }
+    __name(bnSetBit, "bnSetBit");
     function bnClearBit(n) {
       return this.changeBit(n, op_andnot);
     }
+    __name(bnClearBit, "bnClearBit");
     function bnFlipBit(n) {
       return this.changeBit(n, op_xor);
     }
+    __name(bnFlipBit, "bnFlipBit");
     function bnpAddTo(a, r) {
       var self2 = this;
       var i = 0, c = 0, m = Math.min(a.t, self2.t);
@@ -16186,46 +16554,55 @@ var require_bigi = __commonJS({
       r.t = i;
       r.clamp();
     }
+    __name(bnpAddTo, "bnpAddTo");
     function bnAdd(a) {
       var r = new BigInteger2();
       this.addTo(a, r);
       return r;
     }
+    __name(bnAdd, "bnAdd");
     function bnSubtract(a) {
       var r = new BigInteger2();
       this.subTo(a, r);
       return r;
     }
+    __name(bnSubtract, "bnSubtract");
     function bnMultiply(a) {
       var r = new BigInteger2();
       this.multiplyTo(a, r);
       return r;
     }
+    __name(bnMultiply, "bnMultiply");
     function bnSquare() {
       var r = new BigInteger2();
       this.squareTo(r);
       return r;
     }
+    __name(bnSquare, "bnSquare");
     function bnDivide(a) {
       var r = new BigInteger2();
       this.divRemTo(a, r, null);
       return r;
     }
+    __name(bnDivide, "bnDivide");
     function bnRemainder(a) {
       var r = new BigInteger2();
       this.divRemTo(a, null, r);
       return r;
     }
+    __name(bnRemainder, "bnRemainder");
     function bnDivideAndRemainder(a) {
       var q = new BigInteger2(), r = new BigInteger2();
       this.divRemTo(a, q, r);
       return new Array(q, r);
     }
+    __name(bnDivideAndRemainder, "bnDivideAndRemainder");
     function bnpDMultiply(n) {
       this[this.t] = this.am(0, n - 1, this, 0, 0, this.t);
       ++this.t;
       this.clamp();
     }
+    __name(bnpDMultiply, "bnpDMultiply");
     function bnpDAddOffset(n, w) {
       if (n == 0)
         return;
@@ -16239,17 +16616,22 @@ var require_bigi = __commonJS({
         ++this[w];
       }
     }
+    __name(bnpDAddOffset, "bnpDAddOffset");
     function NullExp() {
     }
+    __name(NullExp, "NullExp");
     function nNop(x) {
       return x;
     }
+    __name(nNop, "nNop");
     function nMulTo(x, y, r) {
       x.multiplyTo(y, r);
     }
+    __name(nMulTo, "nMulTo");
     function nSqrTo(x, r) {
       x.squareTo(r);
     }
+    __name(nSqrTo, "nSqrTo");
     NullExp.prototype.convert = nNop;
     NullExp.prototype.revert = nNop;
     NullExp.prototype.mulTo = nMulTo;
@@ -16257,6 +16639,7 @@ var require_bigi = __commonJS({
     function bnPow(e) {
       return this.exp(e, new NullExp());
     }
+    __name(bnPow, "bnPow");
     function bnpMultiplyLowerTo(a, n, r) {
       var i = Math.min(this.t + a.t, n);
       r.s = 0;
@@ -16270,6 +16653,7 @@ var require_bigi = __commonJS({
         this.am(0, a[i], r, i, 0, n - i);
       r.clamp();
     }
+    __name(bnpMultiplyLowerTo, "bnpMultiplyLowerTo");
     function bnpMultiplyUpperTo(a, n, r) {
       --n;
       var i = r.t = this.t + a.t - n;
@@ -16281,6 +16665,7 @@ var require_bigi = __commonJS({
       r.clamp();
       r.drShiftTo(1, r);
     }
+    __name(bnpMultiplyUpperTo, "bnpMultiplyUpperTo");
     function Barrett(m) {
       this.r2 = new BigInteger2();
       this.q3 = new BigInteger2();
@@ -16288,6 +16673,7 @@ var require_bigi = __commonJS({
       this.mu = this.r2.divide(m);
       this.m = m;
     }
+    __name(Barrett, "Barrett");
     function barrettConvert(x) {
       if (x.s < 0 || x.t > 2 * this.m.t)
         return x.mod(this.m);
@@ -16300,9 +16686,11 @@ var require_bigi = __commonJS({
         return r;
       }
     }
+    __name(barrettConvert, "barrettConvert");
     function barrettRevert(x) {
       return x;
     }
+    __name(barrettRevert, "barrettRevert");
     function barrettReduce(x) {
       var self2 = this;
       x.drShiftTo(self2.m.t - 1, self2.r2);
@@ -16318,14 +16706,17 @@ var require_bigi = __commonJS({
       while (x.compareTo(self2.m) >= 0)
         x.subTo(self2.m, x);
     }
+    __name(barrettReduce, "barrettReduce");
     function barrettSqrTo(x, r) {
       x.squareTo(r);
       this.reduce(r);
     }
+    __name(barrettSqrTo, "barrettSqrTo");
     function barrettMulTo(x, y, r) {
       x.multiplyTo(y, r);
       this.reduce(r);
     }
+    __name(barrettMulTo, "barrettMulTo");
     Barrett.prototype.convert = barrettConvert;
     Barrett.prototype.revert = barrettRevert;
     Barrett.prototype.reduce = barrettReduce;
@@ -16412,6 +16803,7 @@ var require_bigi = __commonJS({
       }
       return z.revert(r);
     }
+    __name(bnModPow, "bnModPow");
     function bnGCD(a) {
       var x = this.s < 0 ? this.negate() : this.clone();
       var y = a.s < 0 ? a.negate() : a.clone();
@@ -16446,6 +16838,7 @@ var require_bigi = __commonJS({
         y.lShiftTo(g, y);
       return y;
     }
+    __name(bnGCD, "bnGCD");
     function bnpModInt(n) {
       if (n <= 0)
         return 0;
@@ -16458,6 +16851,7 @@ var require_bigi = __commonJS({
             r = (d * r + this[i]) % n;
       return r;
     }
+    __name(bnpModInt, "bnpModInt");
     function bnModInverse(m) {
       var ac = m.isEven();
       if (this.signum() === 0)
@@ -16511,6 +16905,7 @@ var require_bigi = __commonJS({
         d.addTo(m, d);
       return d;
     }
+    __name(bnModInverse, "bnModInverse");
     var lowprimes = [
       2,
       3,
@@ -16704,6 +17099,7 @@ var require_bigi = __commonJS({
       }
       return x.millerRabin(t);
     }
+    __name(bnIsProbablePrime, "bnIsProbablePrime");
     function bnpMillerRabin(t) {
       var n1 = this.subtract(BigInteger2.ONE);
       var k = n1.getLowestSetBit();
@@ -16737,6 +17133,7 @@ var require_bigi = __commonJS({
       }
       return true;
     }
+    __name(bnpMillerRabin, "bnpMillerRabin");
     proto.chunkSize = bnpChunkSize;
     proto.toRadix = bnpToRadix;
     proto.fromRadix = bnpFromRadix;
@@ -16859,6 +17256,7 @@ var require_ecsignature = __commonJS({
       this.r = r;
       this.s = s;
     }
+    __name(ECSignature, "ECSignature");
     ECSignature.ECDSA = 0;
     ECSignature.SCHNORR = 1;
     ECSignature.parseCompact = function(buffer) {
@@ -16956,6 +17354,7 @@ var require_point = __commonJS({
       this._zInv = null;
       this.compressed = true;
     }
+    __name(Point, "Point");
     Object.defineProperty(Point.prototype, "zInv", {
       get: function() {
         if (this._zInv === null) {
@@ -17145,6 +17544,7 @@ var require_curve = __commonJS({
       this.pOverFour = p.add(BigInteger2.ONE).shiftRight(2);
       this.pLength = Math.floor((this.p.bitLength() + 7) / 8);
     }
+    __name(Curve, "Curve");
     Curve.prototype.pointFromX = function(isOdd2, x) {
       var alpha = x.pow(3).add(this.a.multiply(x)).add(this.b).mod(this.p);
       var beta = alpha.modPow(this.pOverFour, this.p);
@@ -17276,6 +17676,7 @@ var require_names = __commonJS({
       var Gy = new BigInteger2(curve2.Gy, 16);
       return new Curve(p, a, b, Gx, Gy, n, h);
     }
+    __name(getCurveByName, "getCurveByName");
     module2.exports = getCurveByName;
   }
 });
@@ -17340,6 +17741,7 @@ var require_rfc6979 = __commonJS({
       }
       return T;
     }
+    __name(deterministicGenerateK, "deterministicGenerateK");
     module2.exports = {
       deterministicGenerateK
     };
@@ -17381,6 +17783,7 @@ var require_ecdsa = __commonJS({
       }
       return new ECSignature(r, s);
     }
+    __name(sign2, "sign");
     function verify2(hash, signature, Q) {
       typeforce(types.tuple(
         types.Hash256bit,
@@ -17406,6 +17809,7 @@ var require_ecdsa = __commonJS({
       var v = xR.mod(n);
       return v.equals(r);
     }
+    __name(verify2, "verify");
     module2.exports = {
       deterministicGenerateK,
       sign: sign2,
@@ -17454,6 +17858,7 @@ var require_schnorr = __commonJS({
         s = k2.add(e.multiply(x)).mod(n);
         return true;
       }
+      __name(signWithK, "signWithK");
       if (USE_RFC6979) {
         deterministicGenerateK(h, x.toBuffer(32), signWithK, Buffer.from("Schnorr+SHA256  ", "ascii"));
       } else {
@@ -17463,6 +17868,7 @@ var require_schnorr = __commonJS({
       }
       return new ECSignature(r, s);
     }
+    __name(sign2, "sign");
     function verify2(h, signature, P) {
       typeforce(types.tuple(
         types.BufferN(32),
@@ -17494,15 +17900,18 @@ var require_schnorr = __commonJS({
         return false;
       return true;
     }
+    __name(verify2, "verify");
     function jacobi(a, p) {
       return a.modPow(p.subtract(BigInteger2.ONE).divide(BigInteger2.valueOf(2)), p).intValue();
     }
+    __name(jacobi, "jacobi");
     function toCompressedPoint(P) {
       typeforce(types.tuple(
         types.ECPoint
       ), arguments);
       return Buffer.concat([Buffer.from([P.affineY.isEven() ? 2 : 3]), P.affineX.toBuffer(32)]);
     }
+    __name(toCompressedPoint, "toCompressedPoint");
     function fromCompressedPoint(buffer) {
       typeforce(types.tuple(
         types.BufferN(33)
@@ -17515,6 +17924,7 @@ var require_schnorr = __commonJS({
       var x = BigInteger2.fromBuffer(buffer.slice(1, 33));
       return secp256k1.pointFromX(isOdd2, x);
     }
+    __name(fromCompressedPoint, "fromCompressedPoint");
     module2.exports = {
       deterministicGenerateK,
       sign: sign2,
@@ -17562,6 +17972,7 @@ var require_wif = __commonJS({
         compressed: true
       };
     }
+    __name(decodeRaw, "decodeRaw");
     function encodeRaw(version, privateKey, compressed) {
       var result = new Buffer(compressed ? 34 : 33);
       result.writeUInt8(version, 0);
@@ -17571,9 +17982,11 @@ var require_wif = __commonJS({
       }
       return result;
     }
+    __name(encodeRaw, "encodeRaw");
     function decode(string, version) {
       return decodeRaw(bs58check.decode(string), version);
     }
+    __name(decode, "decode");
     function encode3(version, privateKey, compressed) {
       if (typeof version === "number")
         return bs58check.encode(encodeRaw(version, privateKey, compressed));
@@ -17585,6 +17998,7 @@ var require_wif = __commonJS({
         )
       );
     }
+    __name(encode3, "encode");
     module2.exports = {
       decode,
       decodeRaw,
@@ -17633,6 +18047,7 @@ var require_ecpair = __commonJS({
       this.compressed = options.compressed === void 0 ? true : options.compressed;
       this.network = options.network || NETWORKS.bitcoin;
     }
+    __name(ECPair3, "ECPair");
     Object.defineProperty(ECPair3.prototype, "Q", {
       get: function() {
         if (!this.__Q && this.d) {
@@ -17734,6 +18149,7 @@ var require_hdnode = __commonJS({
       this.index = 0;
       this.parentFingerprint = 0;
     }
+    __name(HDNode2, "HDNode");
     HDNode2.HIGHEST_BIT = 2147483648;
     HDNode2.LENGTH = 78;
     HDNode2.MASTER_SECRET = Buffer4.from("Bitcoin seed", "utf8");
@@ -17946,9 +18362,11 @@ var require_transaction_builder = __commonJS({
     function supportedType(type) {
       return SIGNABLE.indexOf(type) !== -1;
     }
+    __name(supportedType, "supportedType");
     function supportedP2SHType(type) {
       return P2SH.indexOf(type) !== -1;
     }
+    __name(supportedP2SHType, "supportedP2SHType");
     function extractChunks(type, chunks, script) {
       var pubKeys = [];
       var signatures = [];
@@ -17976,6 +18394,7 @@ var require_transaction_builder = __commonJS({
         signatures
       };
     }
+    __name(extractChunks, "extractChunks");
     function expandInput(scriptSig, witnessStack) {
       if (scriptSig.length === 0 && witnessStack.length === 0)
         return {};
@@ -18081,6 +18500,7 @@ var require_transaction_builder = __commonJS({
       }
       return result;
     }
+    __name(expandInput, "expandInput");
     function fixMultisigOrder(input, transaction, vin, value, bitcoinCash) {
       if (input.redeemScriptType !== scriptTypes.MULTISIG || !input.redeemScript)
         return;
@@ -18113,6 +18533,7 @@ var require_transaction_builder = __commonJS({
         return match;
       });
     }
+    __name(fixMultisigOrder, "fixMultisigOrder");
     function expandOutput(script, scriptType, ourPubKey) {
       typeforce(types.Buffer, script);
       var scriptChunks = bscript.decompile(script);
@@ -18154,6 +18575,7 @@ var require_transaction_builder = __commonJS({
         })
       };
     }
+    __name(expandOutput, "expandOutput");
     function checkP2SHInput(input, redeemScriptHash) {
       if (input.prevOutType) {
         if (input.prevOutType !== scriptTypes.P2SH)
@@ -18163,6 +18585,7 @@ var require_transaction_builder = __commonJS({
           throw new Error("Inconsistent hash160(RedeemScript)");
       }
     }
+    __name(checkP2SHInput, "checkP2SHInput");
     function checkP2WSHInput(input, witnessScriptHash) {
       if (input.prevOutType) {
         if (input.prevOutType !== scriptTypes.P2WSH)
@@ -18172,6 +18595,7 @@ var require_transaction_builder = __commonJS({
           throw new Error("Inconsistent sha25(WitnessScript)");
       }
     }
+    __name(checkP2WSHInput, "checkP2WSHInput");
     function prepareInput(input, kpPubKey, redeemScript, witnessValue, witnessScript) {
       var expanded;
       var prevOutType;
@@ -18262,6 +18686,7 @@ var require_transaction_builder = __commonJS({
       input.prevOutType = prevOutType;
       input.witness = witness;
     }
+    __name(prepareInput, "prepareInput");
     function buildStack(type, signatures, pubKeys, allowIncomplete) {
       if (type === scriptTypes.P2PKH) {
         if (signatures.length === 1 && Buffer4.isBuffer(signatures[0]) && pubKeys.length === 1)
@@ -18288,6 +18713,7 @@ var require_transaction_builder = __commonJS({
         throw new Error("Not enough signatures provided");
       return [];
     }
+    __name(buildStack, "buildStack");
     function buildInput(input, allowIncomplete) {
       var scriptType = input.prevOutType;
       var sig = [];
@@ -18332,6 +18758,7 @@ var require_transaction_builder = __commonJS({
         witness
       };
     }
+    __name(buildInput, "buildInput");
     function TransactionBuilder2(network, maximumFeeRate) {
       this.prevTxMap = {};
       this.network = network || networks.bitcoin;
@@ -18340,6 +18767,7 @@ var require_transaction_builder = __commonJS({
       this.bitcoinCash = true;
       this.tx = new Transaction2();
     }
+    __name(TransactionBuilder2, "TransactionBuilder");
     TransactionBuilder2.prototype.setLockTime = function(locktime) {
       typeforce(types.UInt32, locktime);
       if (this.inputs.some(function(input) {
@@ -18469,6 +18897,7 @@ var require_transaction_builder = __commonJS({
     function canSign(input) {
       return input.prevOutScript !== void 0 && input.signScript !== void 0 && input.pubKeys !== void 0 && input.signatures !== void 0 && input.signatures.length === input.pubKeys.length && input.pubKeys.length > 0 && (input.witness === false || input.witness === true && input.value !== void 0);
     }
+    __name(canSign, "canSign");
     TransactionBuilder2.prototype.sign = function(vin, keyPair, redeemScript, hashType, witnessValue, witnessScript, signatureAlgorithm) {
       hashType = hashType | Transaction2.SIGHASH_BITCOINCASHBIP143;
       if (!this.inputs[vin])
@@ -18511,6 +18940,7 @@ var require_transaction_builder = __commonJS({
     function signatureHashType(buffer) {
       return buffer.readUInt8(buffer.length - 1);
     }
+    __name(signatureHashType, "signatureHashType");
     TransactionBuilder2.prototype.__canModifyInputs = function() {
       return this.inputs.every(function(input) {
         if (input.signatures === void 0)
@@ -18594,12 +19024,14 @@ var require_validation = __commonJS({
       this.message = error.message = message;
       this.stack = error.stack;
     }
+    __name(ValidationError, "ValidationError");
     ValidationError.prototype = Object.create(Error.prototype);
     function validate(condition, message) {
       if (!condition) {
         throw new ValidationError(message);
       }
     }
+    __name(validate, "validate");
     module2.exports = {
       ValidationError,
       validate
@@ -18657,6 +19089,7 @@ var require_base32 = __commonJS({
       }
       return base32;
     }
+    __name(encode3, "encode");
     function decode(string) {
       validate(typeof string === "string", "Invalid base32-encoded string: " + string + ".");
       var data = new Uint8Array(string.length);
@@ -18667,6 +19100,7 @@ var require_base32 = __commonJS({
       }
       return data;
     }
+    __name(decode, "decode");
     module2.exports = {
       encode: encode3,
       decode
@@ -18687,21 +19121,25 @@ var require_BigInteger = __commonJS({
           return +radix === 10 ? parseValue(v) : parseBase(v, radix);
         return parseValue(v);
       }
+      __name(Integer, "Integer");
       function BigInteger2(value, sign2) {
         this.value = value;
         this.sign = sign2;
         this.isSmall = false;
       }
+      __name(BigInteger2, "BigInteger");
       BigInteger2.prototype = Object.create(Integer.prototype);
       function SmallInteger(value) {
         this.value = value;
         this.sign = value < 0;
         this.isSmall = true;
       }
+      __name(SmallInteger, "SmallInteger");
       SmallInteger.prototype = Object.create(Integer.prototype);
       function isPrecise(n) {
         return -MAX_INT < n && n < MAX_INT;
       }
+      __name(isPrecise, "isPrecise");
       function smallToArray(n) {
         if (n < 1e7)
           return [n];
@@ -18709,6 +19147,7 @@ var require_BigInteger = __commonJS({
           return [n % 1e7, Math.floor(n / 1e7)];
         return [n % 1e7, Math.floor(n / 1e7) % 1e7, Math.floor(n / 1e14)];
       }
+      __name(smallToArray, "smallToArray");
       function arrayToSmall(arr) {
         trim2(arr);
         var length = arr.length;
@@ -18726,12 +19165,14 @@ var require_BigInteger = __commonJS({
         }
         return arr;
       }
+      __name(arrayToSmall, "arrayToSmall");
       function trim2(v) {
         var i2 = v.length;
         while (v[--i2] === 0)
           ;
         v.length = i2 + 1;
       }
+      __name(trim2, "trim");
       function createArray(length) {
         var x = new Array(length);
         var i2 = -1;
@@ -18740,11 +19181,13 @@ var require_BigInteger = __commonJS({
         }
         return x;
       }
+      __name(createArray, "createArray");
       function truncate(n) {
         if (n > 0)
           return Math.floor(n);
         return Math.ceil(n);
       }
+      __name(truncate, "truncate");
       function add(a, b) {
         var l_a = a.length, l_b = b.length, r = new Array(l_a), carry = 0, base = BASE2, sum, i2;
         for (i2 = 0; i2 < l_b; i2++) {
@@ -18761,11 +19204,13 @@ var require_BigInteger = __commonJS({
           r.push(carry);
         return r;
       }
+      __name(add, "add");
       function addAny(a, b) {
         if (a.length >= b.length)
           return add(a, b);
         return add(b, a);
       }
+      __name(addAny, "addAny");
       function addSmall(a, carry) {
         var l = a.length, r = new Array(l), base = BASE2, sum, i2;
         for (i2 = 0; i2 < l; i2++) {
@@ -18780,6 +19225,7 @@ var require_BigInteger = __commonJS({
         }
         return r;
       }
+      __name(addSmall, "addSmall");
       BigInteger2.prototype.add = function(v) {
         var n = parseValue(v);
         if (this.sign !== n.sign) {
@@ -18834,6 +19280,7 @@ var require_BigInteger = __commonJS({
         trim2(r);
         return r;
       }
+      __name(subtract, "subtract");
       function subtractAny(a, b, sign2) {
         var value;
         if (compareAbs(a, b) >= 0) {
@@ -18850,6 +19297,7 @@ var require_BigInteger = __commonJS({
         }
         return new BigInteger2(value, sign2);
       }
+      __name(subtractAny, "subtractAny");
       function subtractSmall(a, b, sign2) {
         var l = a.length, r = new Array(l), carry = -b, base = BASE2, i2, difference;
         for (i2 = 0; i2 < l; i2++) {
@@ -18866,6 +19314,7 @@ var require_BigInteger = __commonJS({
         }
         return new BigInteger2(r, sign2);
       }
+      __name(subtractSmall, "subtractSmall");
       BigInteger2.prototype.subtract = function(v) {
         var n = parseValue(v);
         if (this.sign !== n.sign) {
@@ -18920,6 +19369,7 @@ var require_BigInteger = __commonJS({
         trim2(r);
         return r;
       }
+      __name(multiplyLong, "multiplyLong");
       function multiplySmall(a, b) {
         var l = a.length, r = new Array(l), base = BASE2, carry = 0, product, i2;
         for (i2 = 0; i2 < l; i2++) {
@@ -18933,12 +19383,14 @@ var require_BigInteger = __commonJS({
         }
         return r;
       }
+      __name(multiplySmall, "multiplySmall");
       function shiftLeft(x, n) {
         var r = [];
         while (n-- > 0)
           r.push(0);
         return r.concat(x);
       }
+      __name(shiftLeft, "shiftLeft");
       function multiplyKaratsuba(x, y) {
         var n = Math.max(x.length, y.length);
         if (n <= 30)
@@ -18950,9 +19402,11 @@ var require_BigInteger = __commonJS({
         trim2(product);
         return product;
       }
+      __name(multiplyKaratsuba, "multiplyKaratsuba");
       function useKaratsuba(l1, l2) {
         return -0.012 * l1 - 0.012 * l2 + 15e-6 * l1 * l2 > 0;
       }
+      __name(useKaratsuba, "useKaratsuba");
       BigInteger2.prototype.multiply = function(v) {
         var n = parseValue(v), a = this.value, b = n.value, sign2 = this.sign !== n.sign, abs;
         if (n.isSmall) {
@@ -18979,6 +19433,7 @@ var require_BigInteger = __commonJS({
         }
         return new BigInteger2(multiplyLong(b, smallToArray(a)), sign2);
       }
+      __name(multiplySmallAndArray, "multiplySmallAndArray");
       SmallInteger.prototype._multiplyBySmall = function(a) {
         if (isPrecise(a.value * this.value)) {
           return new SmallInteger(a.value * this.value);
@@ -19014,6 +19469,7 @@ var require_BigInteger = __commonJS({
         trim2(r);
         return r;
       }
+      __name(square, "square");
       BigInteger2.prototype.square = function() {
         return new BigInteger2(square(this.value), false);
       };
@@ -19070,6 +19526,7 @@ var require_BigInteger = __commonJS({
         remainder = divModSmall(remainder, lambda)[0];
         return [arrayToSmall(result), arrayToSmall(remainder)];
       }
+      __name(divMod1, "divMod1");
       function divMod2(a, b) {
         var a_l = a.length, b_l = b.length, result = [], part = [], base = BASE2, guess, xlen, highx, highy, check;
         while (a_l) {
@@ -19098,6 +19555,7 @@ var require_BigInteger = __commonJS({
         result.reverse();
         return [arrayToSmall(result), arrayToSmall(part)];
       }
+      __name(divMod2, "divMod2");
       function divModSmall(value, lambda) {
         var length = value.length, quotient = createArray(length), base = BASE2, i2, q, remainder, divisor;
         remainder = 0;
@@ -19109,6 +19567,7 @@ var require_BigInteger = __commonJS({
         }
         return [quotient, remainder | 0];
       }
+      __name(divModSmall, "divModSmall");
       function divModAny(self2, v) {
         var value, n = parseValue(v);
         var a = self2.value, b = n.value;
@@ -19167,6 +19626,7 @@ var require_BigInteger = __commonJS({
           mod = new BigInteger2(mod, mSign);
         return [quotient, mod];
       }
+      __name(divModAny, "divModAny");
       BigInteger2.prototype.divmod = function(v) {
         var result = divModAny(this, v);
         return {
@@ -19244,6 +19704,7 @@ var require_BigInteger = __commonJS({
         }
         return 0;
       }
+      __name(compareAbs, "compareAbs");
       BigInteger2.prototype.compareAbs = function(v) {
         var n = parseValue(v), a = this.value, b = n.value;
         if (n.isSmall)
@@ -19375,6 +19836,7 @@ var require_BigInteger = __commonJS({
         if (n.lesser(49))
           return true;
       }
+      __name(isBasicPrime, "isBasicPrime");
       function millerRabinTest(n, a) {
         var nPrev = n.prev(), b = nPrev, r = 0, d, t, i2, x;
         while (b.isEven())
@@ -19397,6 +19859,7 @@ var require_BigInteger = __commonJS({
           }
         return true;
       }
+      __name(millerRabinTest, "millerRabinTest");
       BigInteger2.prototype.isPrime = function(strict) {
         var isPrime = isBasicPrime(this);
         if (isPrime !== undefined2)
@@ -19480,6 +19943,7 @@ var require_BigInteger = __commonJS({
       function shift_isSmall(n) {
         return (typeof n === "number" || typeof n === "string") && +Math.abs(n) <= BASE2 || n instanceof BigInteger2 && n.value.length <= 1;
       }
+      __name(shift_isSmall, "shift_isSmall");
       BigInteger2.prototype.shiftLeft = function(n) {
         if (!shift_isSmall(n)) {
           throw new Error(String(n) + " is too large for shifting.");
@@ -19545,6 +20009,7 @@ var require_BigInteger = __commonJS({
         }
         return sum;
       }
+      __name(bitwise, "bitwise");
       BigInteger2.prototype.not = function() {
         return this.negate().prev();
       };
@@ -19572,6 +20037,7 @@ var require_BigInteger = __commonJS({
         var v = n.value, x = typeof v === "number" ? v | LOBMASK_I : v[0] + v[1] * BASE2 | LOBMASK_BI;
         return x & -x;
       }
+      __name(roughLOB, "roughLOB");
       function integerLogarithm(value, base) {
         if (base.compareTo(value) <= 0) {
           var tmp = integerLogarithm(value, base.square(base));
@@ -19582,6 +20048,7 @@ var require_BigInteger = __commonJS({
         }
         return { p: bigInt(1), e: 0 };
       }
+      __name(integerLogarithm, "integerLogarithm");
       BigInteger2.prototype.bitLength = function() {
         var n = this;
         if (n.compareTo(bigInt(0)) < 0) {
@@ -19598,11 +20065,13 @@ var require_BigInteger = __commonJS({
         b = parseValue(b);
         return a.greater(b) ? a : b;
       }
+      __name(max, "max");
       function min(a, b) {
         a = parseValue(a);
         b = parseValue(b);
         return a.lesser(b) ? a : b;
       }
+      __name(min, "min");
       function gcd(a, b) {
         a = parseValue(a).abs();
         b = parseValue(b).abs();
@@ -19635,11 +20104,13 @@ var require_BigInteger = __commonJS({
         } while (!b.isZero());
         return c.isUnit() ? a : a.multiply(c);
       }
+      __name(gcd, "gcd");
       function lcm(a, b) {
         a = parseValue(a).abs();
         b = parseValue(b).abs();
         return a.divide(gcd(a, b)).multiply(b);
       }
+      __name(lcm, "lcm");
       function randBetween(a, b) {
         a = parseValue(a);
         b = parseValue(b);
@@ -19659,7 +20130,8 @@ var require_BigInteger = __commonJS({
         result = arrayToSmall(result);
         return low.add(typeof result === "number" ? new SmallInteger(result) : new BigInteger2(result, false));
       }
-      var parseBase = function(text, base) {
+      __name(randBetween, "randBetween");
+      var parseBase = /* @__PURE__ */ __name(function(text, base) {
         var length = text.length;
         var i2;
         var absBase = Math.abs(base);
@@ -19705,7 +20177,7 @@ var require_BigInteger = __commonJS({
             throw new Error(c + " is not a valid character");
         }
         return parseBaseFromArray(digits, base, isNegative);
-      };
+      }, "parseBase");
       function parseBaseFromArray(digits, base, isNegative) {
         var val = Integer[0], pow = Integer[1], i2;
         for (i2 = digits.length - 1; i2 >= 0; i2--) {
@@ -19714,12 +20186,14 @@ var require_BigInteger = __commonJS({
         }
         return isNegative ? val.negate() : val;
       }
+      __name(parseBaseFromArray, "parseBaseFromArray");
       function stringify(digit) {
         if (digit <= 35) {
           return "0123456789abcdefghijklmnopqrstuvwxyz".charAt(digit);
         }
         return "<" + digit + ">";
       }
+      __name(stringify, "stringify");
       function toBase(n, base) {
         base = bigInt(base);
         if (base.isZero()) {
@@ -19773,10 +20247,12 @@ var require_BigInteger = __commonJS({
         out.push(left.toJSNumber());
         return { value: out.reverse(), isNegative: neg };
       }
+      __name(toBase, "toBase");
       function toBaseString(n, base) {
         var arr = toBase(n, base);
         return (arr.isNegative ? "-" : "") + arr.value.map(stringify).join("");
       }
+      __name(toBaseString, "toBaseString");
       BigInteger2.prototype.toArray = function(radix) {
         return toBase(this, radix);
       };
@@ -19859,6 +20335,7 @@ var require_BigInteger = __commonJS({
         trim2(r);
         return new BigInteger2(r, sign2);
       }
+      __name(parseStringValue, "parseStringValue");
       function parseNumberValue(v) {
         if (isPrecise(v)) {
           if (v !== truncate(v))
@@ -19867,6 +20344,7 @@ var require_BigInteger = __commonJS({
         }
         return parseStringValue(v.toString());
       }
+      __name(parseNumberValue, "parseNumberValue");
       function parseValue(v) {
         if (typeof v === "number") {
           return parseNumberValue(v);
@@ -19876,6 +20354,7 @@ var require_BigInteger = __commonJS({
         }
         return v;
       }
+      __name(parseValue, "parseValue");
       for (var i = 0; i < 1e3; i++) {
         Integer[i] = new SmallInteger(i);
         if (i > 0)
@@ -19967,6 +20446,7 @@ var require_cashaddr = __commonJS({
       var payload = concat(payloadData, checksumToUint5Array(polymod(checksumData)));
       return prefix + ":" + base32.encode(payload);
     }
+    __name(encode3, "encode");
     function decode(address) {
       validate(typeof address === "string" && hasSingleCase(address), "Invalid address: " + address + ".");
       var pieces = address.toLowerCase().split(":");
@@ -19985,11 +20465,13 @@ var require_cashaddr = __commonJS({
         hash
       };
     }
+    __name(decode, "decode");
     var ValidationError = validation.ValidationError;
     var VALID_PREFIXES = ["ecash", "bitcoincash", "simpleledger", "etoken", "ectest", "bchtest", "bchreg"];
     function isValidPrefix(prefix) {
       return hasSingleCase(prefix) && VALID_PREFIXES.indexOf(prefix.toLowerCase()) !== -1;
     }
+    __name(isValidPrefix, "isValidPrefix");
     function prefixToUint5Array(prefix) {
       var result = new Uint8Array(prefix.length);
       for (var i = 0; i < prefix.length; ++i) {
@@ -19997,6 +20479,7 @@ var require_cashaddr = __commonJS({
       }
       return result;
     }
+    __name(prefixToUint5Array, "prefixToUint5Array");
     function checksumToUint5Array(checksum) {
       var result = new Uint8Array(8);
       for (var i = 0; i < 8; ++i) {
@@ -20005,6 +20488,7 @@ var require_cashaddr = __commonJS({
       }
       return result;
     }
+    __name(checksumToUint5Array, "checksumToUint5Array");
     function getTypeBits(type) {
       switch (type) {
         case "P2PKH":
@@ -20015,6 +20499,7 @@ var require_cashaddr = __commonJS({
           throw new ValidationError("Invalid type: " + type + ".");
       }
     }
+    __name(getTypeBits, "getTypeBits");
     function getType(versionByte) {
       switch (versionByte & 120) {
         case 0:
@@ -20025,6 +20510,7 @@ var require_cashaddr = __commonJS({
           throw new ValidationError("Invalid address type in version byte: " + versionByte + ".");
       }
     }
+    __name(getType, "getType");
     function getHashSizeBits(hash) {
       switch (hash.length * 8) {
         case 160:
@@ -20047,6 +20533,7 @@ var require_cashaddr = __commonJS({
           throw new ValidationError("Invalid hash size: " + hash.length + ".");
       }
     }
+    __name(getHashSizeBits, "getHashSizeBits");
     function getHashSize(versionByte) {
       switch (versionByte & 7) {
         case 0:
@@ -20067,18 +20554,22 @@ var require_cashaddr = __commonJS({
           return 512;
       }
     }
+    __name(getHashSize, "getHashSize");
     function toUint5Array(data) {
       return convertBits(data, 8, 5);
     }
+    __name(toUint5Array, "toUint5Array");
     function fromUint5Array(data) {
       return convertBits(data, 5, 8, true);
     }
+    __name(fromUint5Array, "fromUint5Array");
     function concat(a, b) {
       var ab = new Uint8Array(a.length + b.length);
       ab.set(a);
       ab.set(b, a.length);
       return ab;
     }
+    __name(concat, "concat");
     function polymod(data) {
       var GENERATOR = [656907472481, 522768456162, 1044723512260, 748107326120, 130178868336];
       var checksum = bigInt(1);
@@ -20094,14 +20585,17 @@ var require_cashaddr = __commonJS({
       }
       return checksum.xor(1);
     }
+    __name(polymod, "polymod");
     function validChecksum(prefix, payload) {
       var prefixData = concat(prefixToUint5Array(prefix), new Uint8Array(1));
       var checksumData = concat(prefixData, payload);
       return polymod(checksumData).equals(0);
     }
+    __name(validChecksum, "validChecksum");
     function hasSingleCase(string) {
       return string === string.toLowerCase() || string === string.toUpperCase();
     }
+    __name(hasSingleCase, "hasSingleCase");
     module2.exports = {
       encode: encode3,
       decode,
@@ -21049,6 +21543,7 @@ var require_coininfo = __commonJS({
         return supportedCoins[coin];
       }
     }
+    __name(coininfo6, "coininfo");
     coins.forEach(function(coin) {
       coininfo6[coin.main.name.toLowerCase()] = coin;
     });
@@ -21066,6 +21561,7 @@ var require_coininfo = __commonJS({
         // TODO
       });
     }
+    __name(toBitcoinJS, "toBitcoinJS");
     function toBitcore() {
       var nm = Buffer4.allocUnsafe(4);
       nm.writeUInt32BE(this.protocol ? this.protocol.magic : 0, 0);
@@ -21083,6 +21579,7 @@ var require_coininfo = __commonJS({
         dnsSeeds: this.seedsDns || []
       });
     }
+    __name(toBitcore, "toBitcore");
     module2.exports = coininfo6;
   }
 });
@@ -21108,6 +21605,7 @@ var require_big = __commonJS({
           }
           x.constructor = Big2;
         }
+        __name(Big2, "Big");
         Big2.prototype = P;
         Big2.DP = DP;
         Big2.RM = RM;
@@ -21115,6 +21613,7 @@ var require_big = __commonJS({
         Big2.E_POS = E_POS;
         return Big2;
       }
+      __name(bigFactory, "bigFactory");
       function format(x, dp, toE) {
         var Big2 = x.constructor, i = dp - (x = new Big2(x)).e, c = x.c;
         if (c.length > ++dp) {
@@ -21136,6 +21635,7 @@ var require_big = __commonJS({
           (x.s < 0 && c[0] ? "-" : "") + (c.length > 1 ? c[0] + "." + c.join("").slice(1) : c[0]) + (i < 0 ? "e" : "e+") + i
         ) : x.toString();
       }
+      __name(format, "format");
       function parse(x, n) {
         var e, i, nL;
         if (n === 0 && 1 / n < 0) {
@@ -21171,6 +21671,7 @@ var require_big = __commonJS({
         }
         return x;
       }
+      __name(parse, "parse");
       function rnd(x, dp, rm, more) {
         var u, xc = x.c, i = x.e + dp + 1;
         if (rm === 1) {
@@ -21208,11 +21709,13 @@ var require_big = __commonJS({
         }
         return x;
       }
+      __name(rnd, "rnd");
       function throwErr(message) {
         var err = new Error(message);
         err.name = "BigError";
         throw err;
       }
+      __name(throwErr, "throwErr");
       P.abs = function() {
         var x = new this.constructor(this);
         x.s = 1;
@@ -21621,6 +22124,7 @@ var require_satoshi_bitcoin = __commonJS({
     function toNumber(notNum) {
       return Number(notNum);
     }
+    __name(toNumber, "toNumber");
     module2.exports = {
       /**
        * Convert Satoshi to Bitcoin
@@ -21727,6 +22231,7 @@ var require_object_inspect = __commonJS({
       }
       return $replace.call(str, sepRegex, "$&_");
     }
+    __name(addNumericSeparator, "addNumericSeparator");
     var utilInspect = require_util_inspect();
     var inspectCustom = utilInspect.custom;
     var inspectSymbol = isSymbol(inspectCustom) ? inspectCustom : null;
@@ -21740,7 +22245,7 @@ var require_object_inspect = __commonJS({
       "double": /(["\\])/g,
       single: /(['\\])/g
     };
-    module2.exports = function inspect_(obj, options, depth, seen) {
+    module2.exports = /* @__PURE__ */ __name(function inspect_(obj, options, depth, seen) {
       var opts = options || {};
       if (has(opts, "quoteStyle") && !has(quotes, opts.quoteStyle)) {
         throw new TypeError('option "quoteStyle" must be "single" or "double"');
@@ -21811,6 +22316,7 @@ var require_object_inspect = __commonJS({
         }
         return inspect_(value, opts, depth + 1, seen);
       }
+      __name(inspect, "inspect");
       if (typeof obj === "function" && !isRegExp2(obj)) {
         var name = nameOf(obj);
         var keys = arrObjKeys(obj, inspect);
@@ -21921,39 +22427,49 @@ var require_object_inspect = __commonJS({
         return tag + "{ " + $join.call(ys, ", ") + " }";
       }
       return String(obj);
-    };
+    }, "inspect_");
     function wrapQuotes(s, defaultStyle, opts) {
       var style = opts.quoteStyle || defaultStyle;
       var quoteChar = quotes[style];
       return quoteChar + s + quoteChar;
     }
+    __name(wrapQuotes, "wrapQuotes");
     function quote(s) {
       return $replace.call(String(s), /"/g, "&quot;");
     }
+    __name(quote, "quote");
     function canTrustToString(obj) {
       return !toStringTag2 || !(typeof obj === "object" && (toStringTag2 in obj || typeof obj[toStringTag2] !== "undefined"));
     }
+    __name(canTrustToString, "canTrustToString");
     function isArray2(obj) {
       return toStr(obj) === "[object Array]" && canTrustToString(obj);
     }
+    __name(isArray2, "isArray");
     function isDate2(obj) {
       return toStr(obj) === "[object Date]" && canTrustToString(obj);
     }
+    __name(isDate2, "isDate");
     function isRegExp2(obj) {
       return toStr(obj) === "[object RegExp]" && canTrustToString(obj);
     }
+    __name(isRegExp2, "isRegExp");
     function isError(obj) {
       return toStr(obj) === "[object Error]" && canTrustToString(obj);
     }
+    __name(isError, "isError");
     function isString2(obj) {
       return toStr(obj) === "[object String]" && canTrustToString(obj);
     }
+    __name(isString2, "isString");
     function isNumber2(obj) {
       return toStr(obj) === "[object Number]" && canTrustToString(obj);
     }
+    __name(isNumber2, "isNumber");
     function isBoolean2(obj) {
       return toStr(obj) === "[object Boolean]" && canTrustToString(obj);
     }
+    __name(isBoolean2, "isBoolean");
     function isSymbol(obj) {
       if (hasShammedSymbols) {
         return obj && typeof obj === "object" && obj instanceof Symbol;
@@ -21971,6 +22487,7 @@ var require_object_inspect = __commonJS({
       }
       return false;
     }
+    __name(isSymbol, "isSymbol");
     function isBigInt(obj) {
       if (!obj || typeof obj !== "object" || !bigIntValueOf) {
         return false;
@@ -21982,15 +22499,18 @@ var require_object_inspect = __commonJS({
       }
       return false;
     }
+    __name(isBigInt, "isBigInt");
     var hasOwn = Object.prototype.hasOwnProperty || function(key) {
       return key in this;
     };
     function has(obj, key) {
       return hasOwn.call(obj, key);
     }
+    __name(has, "has");
     function toStr(obj) {
       return objectToString.call(obj);
     }
+    __name(toStr, "toStr");
     function nameOf(f) {
       if (f.name) {
         return f.name;
@@ -22001,6 +22521,7 @@ var require_object_inspect = __commonJS({
       }
       return null;
     }
+    __name(nameOf, "nameOf");
     function indexOf(xs, x) {
       if (xs.indexOf) {
         return xs.indexOf(x);
@@ -22012,6 +22533,7 @@ var require_object_inspect = __commonJS({
       }
       return -1;
     }
+    __name(indexOf, "indexOf");
     function isMap(x) {
       if (!mapSize || !x || typeof x !== "object") {
         return false;
@@ -22028,6 +22550,7 @@ var require_object_inspect = __commonJS({
       }
       return false;
     }
+    __name(isMap, "isMap");
     function isWeakMap(x) {
       if (!weakMapHas || !x || typeof x !== "object") {
         return false;
@@ -22044,6 +22567,7 @@ var require_object_inspect = __commonJS({
       }
       return false;
     }
+    __name(isWeakMap, "isWeakMap");
     function isWeakRef(x) {
       if (!weakRefDeref || !x || typeof x !== "object") {
         return false;
@@ -22055,6 +22579,7 @@ var require_object_inspect = __commonJS({
       }
       return false;
     }
+    __name(isWeakRef, "isWeakRef");
     function isSet2(x) {
       if (!setSize || !x || typeof x !== "object") {
         return false;
@@ -22071,6 +22596,7 @@ var require_object_inspect = __commonJS({
       }
       return false;
     }
+    __name(isSet2, "isSet");
     function isWeakSet(x) {
       if (!weakSetHas || !x || typeof x !== "object") {
         return false;
@@ -22087,6 +22613,7 @@ var require_object_inspect = __commonJS({
       }
       return false;
     }
+    __name(isWeakSet, "isWeakSet");
     function isElement(x) {
       if (!x || typeof x !== "object") {
         return false;
@@ -22096,6 +22623,7 @@ var require_object_inspect = __commonJS({
       }
       return typeof x.nodeName === "string" && typeof x.getAttribute === "function";
     }
+    __name(isElement, "isElement");
     function inspectString(str, opts) {
       if (str.length > opts.maxStringLength) {
         var remaining = str.length - opts.maxStringLength;
@@ -22107,6 +22635,7 @@ var require_object_inspect = __commonJS({
       var s = $replace.call($replace.call(str, quoteRE, "\\$1"), /[\x00-\x1f]/g, lowbyte);
       return wrapQuotes(s, "single", opts);
     }
+    __name(inspectString, "inspectString");
     function lowbyte(c) {
       var n = c.charCodeAt(0);
       var x = {
@@ -22121,16 +22650,20 @@ var require_object_inspect = __commonJS({
       }
       return "\\x" + (n < 16 ? "0" : "") + $toUpperCase.call(n.toString(16));
     }
+    __name(lowbyte, "lowbyte");
     function markBoxed(str) {
       return "Object(" + str + ")";
     }
+    __name(markBoxed, "markBoxed");
     function weakCollectionOf(type) {
       return type + " { ? }";
     }
+    __name(weakCollectionOf, "weakCollectionOf");
     function collectionOf(type, size, entries, indent) {
       var joinedEntries = indent ? indentedJoin(entries, indent) : $join.call(entries, ", ");
       return type + " (" + size + ") {" + joinedEntries + "}";
     }
+    __name(collectionOf, "collectionOf");
     function singleLineValues(xs) {
       for (var i = 0; i < xs.length; i++) {
         if (indexOf(xs[i], "\n") >= 0) {
@@ -22139,6 +22672,7 @@ var require_object_inspect = __commonJS({
       }
       return true;
     }
+    __name(singleLineValues, "singleLineValues");
     function getIndent(opts, depth) {
       var baseIndent;
       if (opts.indent === "	") {
@@ -22153,6 +22687,7 @@ var require_object_inspect = __commonJS({
         prev: $join.call(Array(depth + 1), baseIndent)
       };
     }
+    __name(getIndent, "getIndent");
     function indentedJoin(xs, indent) {
       if (xs.length === 0) {
         return "";
@@ -22160,6 +22695,7 @@ var require_object_inspect = __commonJS({
       var lineJoiner = "\n" + indent.prev + indent.base;
       return lineJoiner + $join.call(xs, "," + lineJoiner) + "\n" + indent.prev;
     }
+    __name(indentedJoin, "indentedJoin");
     function arrObjKeys(obj, inspect) {
       var isArr = isArray2(obj);
       var xs = [];
@@ -22201,6 +22737,7 @@ var require_object_inspect = __commonJS({
       }
       return xs;
     }
+    __name(arrObjKeys, "arrObjKeys");
   }
 });
 
@@ -22210,7 +22747,7 @@ var require_side_channel_list = __commonJS({
     "use strict";
     var inspect = require_object_inspect();
     var $TypeError = require_type();
-    var listGetNode = function(list, key, isDelete) {
+    var listGetNode = /* @__PURE__ */ __name(function(list, key, isDelete) {
       var prev = list;
       var curr;
       for (; (curr = prev.next) != null; prev = curr) {
@@ -22224,15 +22761,15 @@ var require_side_channel_list = __commonJS({
           return curr;
         }
       }
-    };
-    var listGet = function(objects, key) {
+    }, "listGetNode");
+    var listGet = /* @__PURE__ */ __name(function(objects, key) {
       if (!objects) {
         return void 0;
       }
       var node = listGetNode(objects, key);
       return node && node.value;
-    };
-    var listSet = function(objects, key, value) {
+    }, "listGet");
+    var listSet = /* @__PURE__ */ __name(function(objects, key, value) {
       var node = listGetNode(objects, key);
       if (node) {
         node.value = value;
@@ -22245,19 +22782,19 @@ var require_side_channel_list = __commonJS({
           value
         };
       }
-    };
-    var listHas = function(objects, key) {
+    }, "listSet");
+    var listHas = /* @__PURE__ */ __name(function(objects, key) {
       if (!objects) {
         return false;
       }
       return !!listGetNode(objects, key);
-    };
-    var listDelete = function(objects, key) {
+    }, "listHas");
+    var listDelete = /* @__PURE__ */ __name(function(objects, key) {
       if (objects) {
         return listGetNode(objects, key, true);
       }
-    };
-    module2.exports = function getSideChannelList() {
+    }, "listDelete");
+    module2.exports = /* @__PURE__ */ __name(function getSideChannelList() {
       var $o;
       var channel = {
         assert: function(key) {
@@ -22293,7 +22830,7 @@ var require_side_channel_list = __commonJS({
         }
       };
       return channel;
-    };
+    }, "getSideChannelList");
   }
 });
 
@@ -22304,7 +22841,7 @@ var require_call_bound = __commonJS({
     var GetIntrinsic = require_get_intrinsic();
     var callBindBasic = require_call_bind_apply_helpers();
     var $indexOf = callBindBasic([GetIntrinsic("%String.prototype.indexOf%")]);
-    module2.exports = function callBoundIntrinsic(name, allowMissing) {
+    module2.exports = /* @__PURE__ */ __name(function callBoundIntrinsic(name, allowMissing) {
       var intrinsic = (
         /** @type {(this: unknown, ...args: unknown[]) => unknown} */
         GetIntrinsic(name, !!allowMissing)
@@ -22316,7 +22853,7 @@ var require_call_bound = __commonJS({
         );
       }
       return intrinsic;
-    };
+    }, "callBoundIntrinsic");
   }
 });
 
@@ -22335,7 +22872,7 @@ var require_side_channel_map = __commonJS({
     var $mapDelete = callBound("Map.prototype.delete", true);
     var $mapSize = callBound("Map.prototype.size", true);
     module2.exports = !!$Map && /** @type {Exclude<import('.'), false>} */
-    function getSideChannelMap() {
+    /* @__PURE__ */ __name(function getSideChannelMap() {
       var $m;
       var channel = {
         assert: function(key) {
@@ -22372,7 +22909,7 @@ var require_side_channel_map = __commonJS({
         }
       };
       return channel;
-    };
+    }, "getSideChannelMap");
   }
 });
 
@@ -22392,7 +22929,7 @@ var require_side_channel_weakmap = __commonJS({
     var $weakMapDelete = callBound("WeakMap.prototype.delete", true);
     module2.exports = $WeakMap ? (
       /** @type {Exclude<import('.'), false>} */
-      function getSideChannelWeakMap() {
+      /* @__PURE__ */ __name(function getSideChannelWeakMap() {
         var $wm;
         var $m;
         var channel = {
@@ -22444,7 +22981,7 @@ var require_side_channel_weakmap = __commonJS({
           }
         };
         return channel;
-      }
+      }, "getSideChannelWeakMap")
     ) : getSideChannelMap;
   }
 });
@@ -22459,7 +22996,7 @@ var require_side_channel = __commonJS({
     var getSideChannelMap = require_side_channel_map();
     var getSideChannelWeakMap = require_side_channel_weakmap();
     var makeChannel = getSideChannelWeakMap || getSideChannelMap || getSideChannelList;
-    module2.exports = function getSideChannel() {
+    module2.exports = /* @__PURE__ */ __name(function getSideChannel() {
       var $channelData;
       var channel = {
         assert: function(key) {
@@ -22485,7 +23022,7 @@ var require_side_channel = __commonJS({
         }
       };
       return channel;
-    };
+    }, "getSideChannel");
   }
 });
 
@@ -22525,30 +23062,30 @@ var require_utils = __commonJS({
     var has = Object.prototype.hasOwnProperty;
     var isArray2 = Array.isArray;
     var overflowChannel = getSideChannel();
-    var markOverflow = function markOverflow2(obj, maxIndex) {
+    var markOverflow = /* @__PURE__ */ __name(function markOverflow2(obj, maxIndex) {
       overflowChannel.set(obj, maxIndex);
       return obj;
-    };
-    var isOverflow = function isOverflow2(obj) {
+    }, "markOverflow");
+    var isOverflow = /* @__PURE__ */ __name(function isOverflow2(obj) {
       return overflowChannel.has(obj);
-    };
-    var getMaxIndex = function getMaxIndex2(obj) {
+    }, "isOverflow");
+    var getMaxIndex = /* @__PURE__ */ __name(function getMaxIndex2(obj) {
       return overflowChannel.get(obj);
-    };
-    var setMaxIndex = function setMaxIndex2(obj, maxIndex) {
+    }, "getMaxIndex");
+    var setMaxIndex = /* @__PURE__ */ __name(function setMaxIndex2(obj, maxIndex) {
       overflowChannel.set(obj, maxIndex);
-    };
+    }, "setMaxIndex");
     var conflictChannel = getSideChannel();
-    var markConflict = function markConflict2(obj, maxIndex) {
+    var markConflict = /* @__PURE__ */ __name(function markConflict2(obj, maxIndex) {
       conflictChannel.set(obj, maxIndex);
       return obj;
-    };
-    var isConflict = function isConflict2(obj) {
+    }, "markConflict");
+    var isConflict = /* @__PURE__ */ __name(function isConflict2(obj) {
       return conflictChannel.has(obj);
-    };
-    var getConflictIndex = function getConflictIndex2(obj) {
+    }, "isConflict");
+    var getConflictIndex = /* @__PURE__ */ __name(function getConflictIndex2(obj) {
       return conflictChannel.get(obj);
-    };
+    }, "getConflictIndex");
     var hexTable = function() {
       var array = [];
       for (var i = 0; i < 256; ++i) {
@@ -22556,7 +23093,7 @@ var require_utils = __commonJS({
       }
       return array;
     }();
-    var compactQueue = function compactQueue2(queue) {
+    var compactQueue = /* @__PURE__ */ __name(function compactQueue2(queue) {
       while (queue.length > 1) {
         var item = queue.pop();
         var obj = item.obj[item.prop];
@@ -22570,8 +23107,8 @@ var require_utils = __commonJS({
           item.obj[item.prop] = compacted;
         }
       }
-    };
-    var arrayToObject2 = function arrayToObject3(source, options) {
+    }, "compactQueue");
+    var arrayToObject2 = /* @__PURE__ */ __name(function arrayToObject3(source, options) {
       var obj = options && options.plainObjects ? { __proto__: null } : {};
       for (var i = 0; i < source.length; ++i) {
         if (typeof source[i] !== "undefined") {
@@ -22579,8 +23116,8 @@ var require_utils = __commonJS({
         }
       }
       return obj;
-    };
-    var setProperty = function setProperty2(obj, key, value) {
+    }, "arrayToObject");
+    var setProperty = /* @__PURE__ */ __name(function setProperty2(obj, key, value) {
       if (key === "__proto__" && defineProperty) {
         defineProperty(obj, key, {
           configurable: true,
@@ -22591,8 +23128,8 @@ var require_utils = __commonJS({
       } else {
         obj[key] = value;
       }
-    };
-    var maxNumericIndex = function maxNumericIndex2(obj, min) {
+    }, "setProperty");
+    var maxNumericIndex = /* @__PURE__ */ __name(function maxNumericIndex2(obj, min) {
       var max = min;
       var keys = Object.keys(obj);
       for (var i = 0; i < keys.length; ++i) {
@@ -22602,8 +23139,8 @@ var require_utils = __commonJS({
         }
       }
       return max;
-    };
-    var limitedPair = function limitedPair2(first, second, options) {
+    }, "maxNumericIndex");
+    var limitedPair = /* @__PURE__ */ __name(function limitedPair2(first, second, options) {
       var pair = [first, second];
       if (options && typeof options.arrayLimit === "number" && pair.length > options.arrayLimit) {
         if (options.throwOnLimitExceeded) {
@@ -22612,8 +23149,8 @@ var require_utils = __commonJS({
         return markOverflow(arrayToObject2(pair, options), 1);
       }
       return pair;
-    };
-    var merge2 = function merge3(target, source, options) {
+    }, "limitedPair");
+    var merge2 = /* @__PURE__ */ __name(function merge3(target, source, options) {
       if (!source) {
         return target;
       }
@@ -22721,14 +23258,14 @@ var require_utils = __commonJS({
         }
         return acc;
       }, mergeTarget);
-    };
-    var assign = function assignSingleSource(target, source) {
+    }, "merge");
+    var assign = /* @__PURE__ */ __name(function assignSingleSource(target, source) {
       return Object.keys(source).reduce(function(acc, key) {
         setProperty(acc, key, source[key]);
         return acc;
       }, target);
-    };
-    var decode = function(str, defaultDecoder, charset) {
+    }, "assignSingleSource");
+    var decode = /* @__PURE__ */ __name(function(str, defaultDecoder, charset) {
       if (typeof str === "string" && str.indexOf("%") === -1) {
         return str.indexOf("+") === -1 ? str : str.replace(/\+/g, " ");
       }
@@ -22741,12 +23278,12 @@ var require_utils = __commonJS({
       } catch (e) {
         return strWithoutPlus;
       }
-    };
+    }, "decode");
     var hasToPrimitive = typeof Symbol === "function" && typeof Symbol.toPrimitive === "symbol";
     var arrayJoin = Array.prototype.join;
     var arrayToString = Array.prototype.toString;
     var objectToString = Object.prototype.toString;
-    var toCoercible = function toCoercible2(value, joining) {
+    var toCoercible = /* @__PURE__ */ __name(function toCoercible2(value, joining) {
       if (!value || typeof value !== "object" && typeof value !== "function") {
         return value;
       }
@@ -22787,9 +23324,9 @@ var require_utils = __commonJS({
         }
       }
       return objectToString.call(value);
-    };
+    }, "toCoercible");
     var limit = 1024;
-    var encode3 = function encode4(str, defaultEncoder, charset, kind, format) {
+    var encode3 = /* @__PURE__ */ __name(function encode4(str, defaultEncoder, charset, kind, format) {
       if (str.length === 0) {
         return str;
       }
@@ -22840,8 +23377,8 @@ var require_utils = __commonJS({
         out += arr.join("");
       }
       return out;
-    };
-    var compact = function compact2(value) {
+    }, "encode");
+    var compact = /* @__PURE__ */ __name(function compact2(value) {
       var queue = [{ obj: { o: value }, prop: "o" }];
       var refs = getSideChannel();
       for (var i = 0; i < queue.length; ++i) {
@@ -22859,17 +23396,17 @@ var require_utils = __commonJS({
       }
       compactQueue(queue);
       return value;
-    };
-    var isRegExp2 = function isRegExp3(obj) {
+    }, "compact");
+    var isRegExp2 = /* @__PURE__ */ __name(function isRegExp3(obj) {
       return Object.prototype.toString.call(obj) === "[object RegExp]";
-    };
-    var isBuffer2 = function isBuffer3(obj) {
+    }, "isRegExp");
+    var isBuffer2 = /* @__PURE__ */ __name(function isBuffer3(obj) {
       if (!obj || typeof obj !== "object") {
         return false;
       }
       return !!(obj.constructor && typeof obj.constructor.isBuffer === "function" && obj.constructor.isBuffer(obj));
-    };
-    var combine = function combine2(a, b, arrayLimit, plainObjects, throwOnLimitExceeded) {
+    }, "isBuffer");
+    var combine = /* @__PURE__ */ __name(function combine2(a, b, arrayLimit, plainObjects, throwOnLimitExceeded) {
       if (isOverflow(a)) {
         if (throwOnLimitExceeded) {
           throw new RangeError("Array limit exceeded. Only " + arrayLimit + " element" + (arrayLimit === 1 ? "" : "s") + " allowed in an array.");
@@ -22891,8 +23428,8 @@ var require_utils = __commonJS({
         return markOverflow(arrayToObject2(result, { plainObjects }), result.length - 1);
       }
       return result;
-    };
-    var maybeMap = function maybeMap2(val, fn) {
+    }, "combine");
+    var maybeMap = /* @__PURE__ */ __name(function maybeMap2(val, fn) {
       if (isArray2(val)) {
         var mapped = [];
         for (var i = 0; i < val.length; i += 1) {
@@ -22901,7 +23438,7 @@ var require_utils = __commonJS({
         return mapped;
       }
       return fn(val);
-    };
+    }, "maybeMap");
     module2.exports = {
       arrayToObject: arrayToObject2,
       assign,
@@ -22929,22 +23466,22 @@ var require_stringify = __commonJS({
     var formats = require_formats();
     var has = Object.prototype.hasOwnProperty;
     var arrayPrefixGenerators = {
-      brackets: function brackets(prefix) {
+      brackets: /* @__PURE__ */ __name(function brackets(prefix) {
         return prefix + "[]";
-      },
+      }, "brackets"),
       comma: "comma",
-      indices: function indices(prefix, key) {
+      indices: /* @__PURE__ */ __name(function indices(prefix, key) {
         return prefix + "[" + key + "]";
-      },
-      repeat: function repeat(prefix) {
+      }, "indices"),
+      repeat: /* @__PURE__ */ __name(function repeat(prefix) {
         return prefix;
-      }
+      }, "repeat")
     };
     var isArray2 = Array.isArray;
     var push = Array.prototype.push;
-    var pushToArray = function(arr, valueOrArray) {
+    var pushToArray = /* @__PURE__ */ __name(function(arr, valueOrArray) {
       push.apply(arr, isArray2(valueOrArray) ? valueOrArray : [valueOrArray]);
-    };
+    }, "pushToArray");
     var toISO = Date.prototype.toISOString;
     var defaultFormat = formats["default"];
     var defaults2 = {
@@ -22966,17 +23503,17 @@ var require_stringify = __commonJS({
       formatter: formats.formatters[defaultFormat],
       // deprecated
       indices: false,
-      serializeDate: function serializeDate(date) {
+      serializeDate: /* @__PURE__ */ __name(function serializeDate(date) {
         return toISO.call(date);
-      },
+      }, "serializeDate"),
       skipNulls: false,
       strictNullHandling: false
     };
-    var isNonNullishPrimitive = function isNonNullishPrimitive2(v) {
+    var isNonNullishPrimitive = /* @__PURE__ */ __name(function isNonNullishPrimitive2(v) {
       return typeof v === "string" || typeof v === "number" || typeof v === "boolean" || typeof v === "symbol" || typeof v === "bigint";
-    };
+    }, "isNonNullishPrimitive");
     var sentinel = {};
-    var stringify = function stringify2(object, prefix, generateArrayPrefix, commaRoundTrip, allowEmptyArrays, strictNullHandling, skipNulls, encodeDotInKeys, encoder, filter2, sort, allowDots, serializeDate, format, formatter, encodeValuesOnly, charset, sideChannel, depth, currentDepth) {
+    var stringify = /* @__PURE__ */ __name(function stringify2(object, prefix, generateArrayPrefix, commaRoundTrip, allowEmptyArrays, strictNullHandling, skipNulls, encodeDotInKeys, encoder, filter2, sort, allowDots, serializeDate, format, formatter, encodeValuesOnly, charset, sideChannel, depth, currentDepth) {
       var obj = object;
       if (currentDepth > depth) {
         throw new RangeError("Input depth exceeded depth option of " + depth);
@@ -23080,8 +23617,8 @@ var require_stringify = __commonJS({
         ));
       }
       return values;
-    };
-    var normalizeStringifyOptions = function normalizeStringifyOptions2(opts) {
+    }, "stringify");
+    var normalizeStringifyOptions = /* @__PURE__ */ __name(function normalizeStringifyOptions2(opts) {
       if (!opts) {
         return defaults2;
       }
@@ -23144,7 +23681,7 @@ var require_stringify = __commonJS({
         sort: typeof opts.sort === "function" ? opts.sort : null,
         strictNullHandling: typeof opts.strictNullHandling === "boolean" ? opts.strictNullHandling : defaults2.strictNullHandling
       };
-    };
+    }, "normalizeStringifyOptions");
     module2.exports = function(object, opts) {
       var obj = object;
       var options = normalizeStringifyOptions(opts);
@@ -23226,7 +23763,7 @@ var require_parse = __commonJS({
     var has = Object.prototype.hasOwnProperty;
     var isArray2 = Array.isArray;
     var getPrototypeOf2 = Object.getPrototypeOf;
-    var isPlainContainer = function isPlainContainer2(value) {
+    var isPlainContainer = /* @__PURE__ */ __name(function isPlainContainer2(value) {
       if (!value || typeof value !== "object") {
         return false;
       }
@@ -23235,16 +23772,16 @@ var require_parse = __commonJS({
       }
       var proto = getPrototypeOf2(value);
       return proto === Object.prototype || proto === null;
-    };
-    var emptyCopyOf = function emptyCopyOf2(value) {
+    }, "isPlainContainer");
+    var emptyCopyOf = /* @__PURE__ */ __name(function emptyCopyOf2(value) {
       if (isArray2(value)) {
         var arr = [];
         arr.length = value.length;
         return arr;
       }
       return getPrototypeOf2(value) === null ? { __proto__: null } : {};
-    };
-    var copyInput = function copyInput2(input) {
+    }, "emptyCopyOf");
+    var copyInput = /* @__PURE__ */ __name(function copyInput2(input) {
       var copies = getSideChannel();
       var result = {};
       var queue = [{ source: input, target: result }];
@@ -23267,7 +23804,7 @@ var require_parse = __commonJS({
         }
       }
       return result;
-    };
+    }, "copyInput");
     var defaults2 = {
       allowDots: false,
       allowEmptyArrays: false,
@@ -23292,12 +23829,12 @@ var require_parse = __commonJS({
       strictNullHandling: false,
       throwOnLimitExceeded: false
     };
-    var interpretNumericEntities = function(str) {
+    var interpretNumericEntities = /* @__PURE__ */ __name(function(str) {
       return str.replace(/&#(\d+);/g, function($0, numberStr) {
         return String.fromCharCode(parseInt(numberStr, 10));
       });
-    };
-    var parseArrayValue = function(val, options, currentArrayLength) {
+    }, "interpretNumericEntities");
+    var parseArrayValue = /* @__PURE__ */ __name(function(val, options, currentArrayLength) {
       if (val && typeof val === "string" && options.comma && val.indexOf(",") > -1) {
         if (options.throwOnLimitExceeded) {
           var commaCount = 0;
@@ -23316,10 +23853,10 @@ var require_parse = __commonJS({
         throw new RangeError("Array limit exceeded. Only " + options.arrayLimit + " element" + (options.arrayLimit === 1 ? "" : "s") + " allowed in an array.");
       }
       return val;
-    };
+    }, "parseArrayValue");
     var isoSentinel = "utf8=%26%2310003%3B";
     var charsetSentinel = "utf8=%E2%9C%93";
-    var parseValues = function parseQueryStringValues(str, options) {
+    var parseValues = /* @__PURE__ */ __name(function parseQueryStringValues(str, options) {
       var obj = { __proto__: null };
       var cleanStr = options.ignoreQueryPrefix ? str.replace(/^\?/, "") : str;
       cleanStr = cleanStr.replace(/%5B/gi, "[").replace(/%5D/gi, "]");
@@ -23400,8 +23937,8 @@ var require_parse = __commonJS({
         }
       }
       return obj;
-    };
-    var parseObject = function(chain, val, options, valuesParsed) {
+    }, "parseQueryStringValues");
+    var parseObject = /* @__PURE__ */ __name(function(chain, val, options, valuesParsed) {
       var currentArrayLength = 0;
       if (chain.length > 0 && chain[chain.length - 1] === "[]") {
         var parentKey = chain.slice(0, -1).join("");
@@ -23446,8 +23983,8 @@ var require_parse = __commonJS({
         leaf = obj;
       }
       return leaf;
-    };
-    var topLevelDotsToBrackets = function topLevelDotsToBrackets2(key) {
+    }, "parseObject");
+    var topLevelDotsToBrackets = /* @__PURE__ */ __name(function topLevelDotsToBrackets2(key) {
       var result = "";
       var depth = 0;
       for (var i = 0; i < key.length; i += 1) {
@@ -23473,8 +24010,8 @@ var require_parse = __commonJS({
         }
       }
       return result;
-    };
-    var splitKeyIntoSegments = function splitKeyIntoSegments2(originalKey, options) {
+    }, "topLevelDotsToBrackets");
+    var splitKeyIntoSegments = /* @__PURE__ */ __name(function splitKeyIntoSegments2(originalKey, options) {
       var key = options.allowDots ? topLevelDotsToBrackets(originalKey) : originalKey;
       if (options.depth <= 0) {
         if (!options.plainObjects && has.call(Object.prototype, key)) {
@@ -23534,8 +24071,8 @@ var require_parse = __commonJS({
         segments[segments.length] = "[" + key.slice(open) + "]";
       }
       return segments;
-    };
-    var parseKeys = function parseQueryStringKeys(givenKey, val, options, valuesParsed) {
+    }, "splitKeyIntoSegments");
+    var parseKeys = /* @__PURE__ */ __name(function parseQueryStringKeys(givenKey, val, options, valuesParsed) {
       if (!givenKey) {
         return;
       }
@@ -23544,8 +24081,8 @@ var require_parse = __commonJS({
         return;
       }
       return parseObject(keys, val, options, valuesParsed);
-    };
-    var normalizeParseOptions = function normalizeParseOptions2(opts) {
+    }, "parseQueryStringKeys");
+    var normalizeParseOptions = /* @__PURE__ */ __name(function normalizeParseOptions2(opts) {
       if (!opts) {
         return defaults2;
       }
@@ -23595,7 +24132,7 @@ var require_parse = __commonJS({
         strictNullHandling: typeof opts.strictNullHandling === "boolean" ? opts.strictNullHandling : defaults2.strictNullHandling,
         throwOnLimitExceeded: typeof opts.throwOnLimitExceeded === "boolean" ? opts.throwOnLimitExceeded : false
       };
-    };
+    }, "normalizeParseOptions");
     module2.exports = function(str, opts) {
       var options = normalizeParseOptions(opts);
       if (str === "" || str === null || typeof str === "undefined") {
@@ -23652,6 +24189,7 @@ var require_bip21 = __commonJS({
       }
       return { address, options };
     }
+    __name(decode, "decode");
     function encode3(address, options) {
       options = options || {};
       var query = qs.stringify(options);
@@ -23663,6 +24201,7 @@ var require_bip21 = __commonJS({
       }
       return address + (query ? "?" : "") + query;
     }
+    __name(encode3, "encode");
     module2.exports = {
       decode,
       encode: encode3
@@ -23692,6 +24231,7 @@ var require_safe_buffer2 = __commonJS({
         dst[key] = src[key];
       }
     }
+    __name(copyProps, "copyProps");
     if (Buffer4.from && Buffer4.alloc && Buffer4.allocUnsafe && Buffer4.allocUnsafeSlow) {
       module2.exports = buffer;
     } else {
@@ -23701,6 +24241,7 @@ var require_safe_buffer2 = __commonJS({
     function SafeBuffer(arg, encodingOrOffset, length) {
       return Buffer4(arg, encodingOrOffset, length);
     }
+    __name(SafeBuffer, "SafeBuffer");
     copyProps(Buffer4, SafeBuffer);
     SafeBuffer.from = function(arg, encodingOrOffset, length) {
       if (typeof arg === "number") {
@@ -23762,7 +24303,7 @@ var require_utils2 = __commonJS({
       if (progressCallback) {
         let totalOps = p * N * 2;
         let currentOp = 0;
-        tickCallback = function() {
+        tickCallback = /* @__PURE__ */ __name(function() {
           ++currentOp;
           if (currentOp % 1e3 === 0) {
             progressCallback({
@@ -23771,7 +24312,7 @@ var require_utils2 = __commonJS({
               percent: currentOp / totalOps * 100
             });
           }
-        };
+        }, "tickCallback");
       }
       return {
         XY,
@@ -23783,6 +24324,7 @@ var require_utils2 = __commonJS({
         tickCallback
       };
     }
+    __name(checkAndInit, "checkAndInit");
     async function smix(B, Bi, r, N, V, XY, _X, B32, x, tickCallback, promiseInterval) {
       promiseInterval = promiseInterval || DEFAULT_PROMISE_INTERVAL;
       let Xi = 0;
@@ -23811,6 +24353,7 @@ var require_utils2 = __commonJS({
       }
       XY.copy(B, Bi, Xi, Xi + Yi);
     }
+    __name(smix, "smix");
     function smixSync(B, Bi, r, N, V, XY, _X, B32, x, tickCallback) {
       let Xi = 0;
       let Yi = 128 * r;
@@ -23832,6 +24375,7 @@ var require_utils2 = __commonJS({
       }
       XY.copy(B, Bi, Xi, Xi + Yi);
     }
+    __name(smixSync, "smixSync");
     function blockmix_salsa8(BY, Bi, Yi, r, _X, B32, x) {
       let i;
       arraycopy(BY, Bi + (2 * r - 1) * 64, _X, 0, 64);
@@ -23847,9 +24391,11 @@ var require_utils2 = __commonJS({
         arraycopy(BY, Yi + (i * 2 + 1) * 64, BY, Bi + (i + r) * 64, 64);
       }
     }
+    __name(blockmix_salsa8, "blockmix_salsa8");
     function R(a, b) {
       return a << b | a >>> 32 - b;
     }
+    __name(R, "R");
     function salsa20_8(B, B32, x) {
       let i;
       for (i = 0; i < 16; i++) {
@@ -23903,11 +24449,13 @@ var require_utils2 = __commonJS({
         B[bi + 3] = B32[i] >> 24 & 255;
       }
     }
+    __name(salsa20_8, "salsa20_8");
     function blockxor(S, Si, D, Di, len) {
       for (let i = 0; i < len; i++) {
         D[Di + i] ^= S[Si + i];
       }
     }
+    __name(blockxor, "blockxor");
     function arraycopy(src, srcPos, dest, destPos, length) {
       if (Buffer.isBuffer(src) && Buffer.isBuffer(dest)) {
         src.copy(dest, destPos, srcPos, srcPos + length);
@@ -23917,6 +24465,7 @@ var require_utils2 = __commonJS({
         }
       }
     }
+    __name(arraycopy, "arraycopy");
     module2.exports = {
       checkAndInit,
       smix,
@@ -23948,6 +24497,7 @@ var require_scryptSync = __commonJS({
       }
       return crypto4.pbkdf2Sync(key, B, 1, dkLen, "sha256");
     }
+    __name(scrypt, "scrypt");
     module2.exports = scrypt;
   }
 });
@@ -23975,6 +24525,7 @@ var require_scrypt = __commonJS({
       }
       return crypto4.pbkdf2Sync(key, B, 1, dkLen, "sha256");
     }
+    __name(scrypt, "scrypt");
     module2.exports = scrypt;
   }
 });
@@ -23991,13 +24542,13 @@ var require_lib4 = __commonJS({
 // node_modules/buffer-xor/inplace.js
 var require_inplace = __commonJS({
   "node_modules/buffer-xor/inplace.js"(exports2, module2) {
-    module2.exports = function xorInplace(a, b) {
+    module2.exports = /* @__PURE__ */ __name(function xorInplace(a, b) {
       var length = Math.min(a.length, b.length);
       for (var i = 0; i < length; ++i) {
         a[i] = a[i] ^ b[i];
       }
       return a.slice(0, length);
-    };
+    }, "xorInplace");
   }
 });
 
@@ -24032,11 +24583,13 @@ var require_bip38 = __commonJS({
         createHash("sha256").update(buffer).digest()
       ).digest();
     }
+    __name(hash160, "hash160");
     function hash256(buffer) {
       return createHash("sha256").update(
         createHash("sha256").update(buffer).digest()
       ).digest();
     }
+    __name(hash256, "hash256");
     function getAddress2(d, compressed) {
       var Q = curve2.G.multiply(d).getEncoded(compressed);
       var hash = hash160(Q);
@@ -24045,6 +24598,7 @@ var require_bip38 = __commonJS({
       hash.copy(payload, 1);
       return bs58check.encode(payload);
     }
+    __name(getAddress2, "getAddress");
     function prepareEncryptRaw(buffer, compressed, passphrase, scryptParams) {
       if (buffer.length !== 32)
         throw new Error("Invalid private key length");
@@ -24063,6 +24617,7 @@ var require_bip38 = __commonJS({
         p
       };
     }
+    __name(prepareEncryptRaw, "prepareEncryptRaw");
     function finishEncryptRaw(buffer, compressed, salt, scryptBuf) {
       var derivedHalf1 = scryptBuf.slice(0, 32);
       var derivedHalf2 = scryptBuf.slice(32, 64);
@@ -24079,6 +24634,7 @@ var require_bip38 = __commonJS({
       cipherText.copy(result, 7);
       return result;
     }
+    __name(finishEncryptRaw, "finishEncryptRaw");
     async function encryptRawAsync(buffer, compressed, passphrase, progressCallback, scryptParams, promiseInterval) {
       scryptParams = scryptParams || SCRYPT_PARAMS;
       const {
@@ -24091,6 +24647,7 @@ var require_bip38 = __commonJS({
       var scryptBuf = await scrypt.async(secret, salt, N, r, p, 64, progressCallback, promiseInterval);
       return finishEncryptRaw(buffer, compressed, salt, scryptBuf);
     }
+    __name(encryptRawAsync, "encryptRawAsync");
     function encryptRaw(buffer, compressed, passphrase, progressCallback, scryptParams) {
       scryptParams = scryptParams || SCRYPT_PARAMS;
       const {
@@ -24103,12 +24660,15 @@ var require_bip38 = __commonJS({
       var scryptBuf = scrypt(secret, salt, N, r, p, 64, progressCallback);
       return finishEncryptRaw(buffer, compressed, salt, scryptBuf);
     }
+    __name(encryptRaw, "encryptRaw");
     async function encryptAsync(buffer, compressed, passphrase, progressCallback, scryptParams, promiseInterval) {
       return bs58check.encode(await encryptRawAsync(buffer, compressed, passphrase, progressCallback, scryptParams, promiseInterval));
     }
+    __name(encryptAsync, "encryptAsync");
     function encrypt(buffer, compressed, passphrase, progressCallback, scryptParams) {
       return bs58check.encode(encryptRaw(buffer, compressed, passphrase, progressCallback, scryptParams));
     }
+    __name(encrypt, "encrypt");
     function prepareDecryptRaw(buffer, progressCallback, scryptParams) {
       if (buffer.length !== 39)
         throw new Error("Invalid BIP38 data length");
@@ -24135,6 +24695,7 @@ var require_bip38 = __commonJS({
         p
       };
     }
+    __name(prepareDecryptRaw, "prepareDecryptRaw");
     function finishDecryptRaw(buffer, salt, compressed, scryptBuf) {
       var derivedHalf1 = scryptBuf.slice(0, 32);
       var derivedHalf2 = scryptBuf.slice(32, 64);
@@ -24153,6 +24714,7 @@ var require_bip38 = __commonJS({
         compressed
       };
     }
+    __name(finishDecryptRaw, "finishDecryptRaw");
     async function decryptRawAsync(buffer, passphrase, progressCallback, scryptParams, promiseInterval) {
       scryptParams = scryptParams || SCRYPT_PARAMS;
       const {
@@ -24168,6 +24730,7 @@ var require_bip38 = __commonJS({
       var scryptBuf = await scrypt.async(passphrase.normalize("NFC"), salt, N, r, p, 64, progressCallback, promiseInterval);
       return finishDecryptRaw(buffer, salt, compressed, scryptBuf);
     }
+    __name(decryptRawAsync, "decryptRawAsync");
     function decryptRaw(buffer, passphrase, progressCallback, scryptParams) {
       scryptParams = scryptParams || SCRYPT_PARAMS;
       const {
@@ -24183,12 +24746,15 @@ var require_bip38 = __commonJS({
       var scryptBuf = scrypt(passphrase.normalize("NFC"), salt, N, r, p, 64, progressCallback);
       return finishDecryptRaw(buffer, salt, compressed, scryptBuf);
     }
+    __name(decryptRaw, "decryptRaw");
     async function decryptAsync(string, passphrase, progressCallback, scryptParams, promiseInterval) {
       return decryptRawAsync(bs58check.decode(string), passphrase, progressCallback, scryptParams, promiseInterval);
     }
+    __name(decryptAsync, "decryptAsync");
     function decrypt(string, passphrase, progressCallback, scryptParams) {
       return decryptRaw(bs58check.decode(string), passphrase, progressCallback, scryptParams);
     }
+    __name(decrypt, "decrypt");
     function prepareDecryptECMult(buffer, passphrase, progressCallback, scryptParams) {
       var flag = buffer.readUInt8(1);
       var compressed = (flag & 32) !== 0;
@@ -24220,6 +24786,7 @@ var require_bip38 = __commonJS({
         p
       };
     }
+    __name(prepareDecryptECMult, "prepareDecryptECMult");
     function getPassIntAndPoint(preFactor, ownerEntropy, hasLotSeq) {
       var passFactor;
       if (hasLotSeq) {
@@ -24234,6 +24801,7 @@ var require_bip38 = __commonJS({
         passPoint: curve2.G.multiply(passInt).getEncoded(true)
       };
     }
+    __name(getPassIntAndPoint, "getPassIntAndPoint");
     function finishDecryptECMult(seedBPass, encryptedPart1, encryptedPart2, passInt, compressed) {
       var derivedHalf1 = seedBPass.slice(0, 32);
       var derivedHalf2 = seedBPass.slice(32, 64);
@@ -24256,6 +24824,7 @@ var require_bip38 = __commonJS({
         compressed
       };
     }
+    __name(finishDecryptECMult, "finishDecryptECMult");
     async function decryptECMultAsync(buffer, passphrase, progressCallback, scryptParams, promiseInterval) {
       buffer = buffer.slice(1);
       passphrase = Buffer4.from(passphrase.normalize("NFC"), "utf8");
@@ -24280,6 +24849,7 @@ var require_bip38 = __commonJS({
       var seedBPass = await scrypt.async(passPoint, Buffer4.concat([addressHash, ownerEntropy]), 1024, 1, 1, 64, void 0, promiseInterval);
       return finishDecryptECMult(seedBPass, encryptedPart1, encryptedPart2, passInt, compressed);
     }
+    __name(decryptECMultAsync, "decryptECMultAsync");
     function decryptECMult(buffer, passphrase, progressCallback, scryptParams) {
       buffer = buffer.slice(1);
       passphrase = Buffer4.from(passphrase.normalize("NFC"), "utf8");
@@ -24304,6 +24874,7 @@ var require_bip38 = __commonJS({
       var seedBPass = scrypt(passPoint, Buffer4.concat([addressHash, ownerEntropy]), 1024, 1, 1, 64);
       return finishDecryptECMult(seedBPass, encryptedPart1, encryptedPart2, passInt, compressed);
     }
+    __name(decryptECMult, "decryptECMult");
     function verify2(string) {
       var decoded = bs58check.decodeUnsafe(string);
       if (!decoded)
@@ -24325,6 +24896,7 @@ var require_bip38 = __commonJS({
       }
       return true;
     }
+    __name(verify2, "verify");
     module2.exports = {
       decrypt,
       decryptECMult,
@@ -24364,6 +24936,7 @@ var require_bc_bip68 = __commonJS({
         blocks: sequence & SEQUENCE_LOCKTIME_MASK
       };
     }
+    __name(decode, "decode");
     function encode3(blockSeconds) {
       const blocks2 = blockSeconds.blocks;
       const seconds = blockSeconds.seconds;
@@ -24386,6 +24959,7 @@ var require_bc_bip68 = __commonJS({
         throw new TypeError("Expected Number blocks <= " + BLOCKS_MAX);
       return blocks2;
     }
+    __name(encode3, "encode");
     module2.exports = { decode, encode: encode3 };
   }
 });
@@ -24438,28 +25012,33 @@ var require_utils3 = __commonJS({
     function isBytes(a) {
       return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array";
     }
+    __name(isBytes, "isBytes");
     function anumber(n) {
       if (!Number.isSafeInteger(n) || n < 0)
         throw new Error("positive integer expected, got " + n);
     }
+    __name(anumber, "anumber");
     function abytes(b, ...lengths) {
       if (!isBytes(b))
         throw new Error("Uint8Array expected");
       if (lengths.length > 0 && !lengths.includes(b.length))
         throw new Error("Uint8Array expected of length " + lengths + ", got length=" + b.length);
     }
+    __name(abytes, "abytes");
     function ahash(h) {
       if (typeof h !== "function" || typeof h.create !== "function")
         throw new Error("Hash should be wrapped by utils.createHasher");
       anumber(h.outputLen);
       anumber(h.blockLen);
     }
+    __name(ahash, "ahash");
     function aexists(instance, checkFinished = true) {
       if (instance.destroyed)
         throw new Error("Hash instance has been destroyed");
       if (checkFinished && instance.finished)
         throw new Error("Hash#digest() has already been called");
     }
+    __name(aexists, "aexists");
     function aoutput(out, instance) {
       abytes(out);
       const min = instance.outputLen;
@@ -24467,30 +25046,38 @@ var require_utils3 = __commonJS({
         throw new Error("digestInto() expects output buffer of length at least " + min);
       }
     }
+    __name(aoutput, "aoutput");
     function u8(arr) {
       return new Uint8Array(arr.buffer, arr.byteOffset, arr.byteLength);
     }
+    __name(u8, "u8");
     function u32(arr) {
       return new Uint32Array(arr.buffer, arr.byteOffset, Math.floor(arr.byteLength / 4));
     }
+    __name(u32, "u32");
     function clean(...arrays) {
       for (let i = 0; i < arrays.length; i++) {
         arrays[i].fill(0);
       }
     }
+    __name(clean, "clean");
     function createView(arr) {
       return new DataView(arr.buffer, arr.byteOffset, arr.byteLength);
     }
+    __name(createView, "createView");
     function rotr(word, shift) {
       return word << 32 - shift | word >>> shift;
     }
+    __name(rotr, "rotr");
     function rotl(word, shift) {
       return word << shift | word >>> 32 - shift >>> 0;
     }
+    __name(rotl, "rotl");
     exports2.isLE = (() => new Uint8Array(new Uint32Array([287454020]).buffer)[0] === 68)();
     function byteSwap(word) {
       return word << 24 & 4278190080 | word << 8 & 16711680 | word >>> 8 & 65280 | word >>> 24 & 255;
     }
+    __name(byteSwap, "byteSwap");
     exports2.swap8IfBE = exports2.isLE ? (n) => n : (n) => byteSwap(n);
     exports2.byteSwapIfBE = exports2.swap8IfBE;
     function byteSwap32(arr) {
@@ -24499,6 +25086,7 @@ var require_utils3 = __commonJS({
       }
       return arr;
     }
+    __name(byteSwap32, "byteSwap32");
     exports2.swap32IfBE = exports2.isLE ? (u) => u : byteSwap32;
     var hasHexBuiltin = /* @__PURE__ */ (() => (
       // @ts-ignore
@@ -24515,6 +25103,7 @@ var require_utils3 = __commonJS({
       }
       return hex;
     }
+    __name(bytesToHex, "bytesToHex");
     var asciis = { _0: 48, _9: 57, A: 65, F: 70, a: 97, f: 102 };
     function asciiToBase16(ch) {
       if (ch >= asciis._0 && ch <= asciis._9)
@@ -24525,6 +25114,7 @@ var require_utils3 = __commonJS({
         return ch - (asciis.a - 10);
       return;
     }
+    __name(asciiToBase16, "asciiToBase16");
     function hexToBytes(hex) {
       if (typeof hex !== "string")
         throw new Error("hex string expected, got " + typeof hex);
@@ -24546,8 +25136,9 @@ var require_utils3 = __commonJS({
       }
       return array;
     }
-    var nextTick = async () => {
-    };
+    __name(hexToBytes, "hexToBytes");
+    var nextTick = /* @__PURE__ */ __name(async () => {
+    }, "nextTick");
     exports2.nextTick = nextTick;
     async function asyncLoop(iters, tick, cb) {
       let ts = Date.now();
@@ -24560,26 +25151,31 @@ var require_utils3 = __commonJS({
         ts += diff;
       }
     }
+    __name(asyncLoop, "asyncLoop");
     function utf8ToBytes(str) {
       if (typeof str !== "string")
         throw new Error("string expected");
       return new Uint8Array(new TextEncoder().encode(str));
     }
+    __name(utf8ToBytes, "utf8ToBytes");
     function bytesToUtf8(bytes) {
       return new TextDecoder().decode(bytes);
     }
+    __name(bytesToUtf8, "bytesToUtf8");
     function toBytes(data) {
       if (typeof data === "string")
         data = utf8ToBytes(data);
       abytes(data);
       return data;
     }
+    __name(toBytes, "toBytes");
     function kdfInputToBytes(data) {
       if (typeof data === "string")
         data = utf8ToBytes(data);
       abytes(data);
       return data;
     }
+    __name(kdfInputToBytes, "kdfInputToBytes");
     function concatBytes(...arrays) {
       let sum = 0;
       for (let i = 0; i < arrays.length; i++) {
@@ -24595,39 +25191,47 @@ var require_utils3 = __commonJS({
       }
       return res;
     }
+    __name(concatBytes, "concatBytes");
     function checkOpts(defaults2, opts) {
       if (opts !== void 0 && {}.toString.call(opts) !== "[object Object]")
         throw new Error("options should be object or undefined");
       const merged = Object.assign(defaults2, opts);
       return merged;
     }
+    __name(checkOpts, "checkOpts");
     var Hash = class {
+      static {
+        __name(this, "Hash");
+      }
     };
     exports2.Hash = Hash;
     function createHasher(hashCons) {
-      const hashC = (msg) => hashCons().update(toBytes(msg)).digest();
+      const hashC = /* @__PURE__ */ __name((msg) => hashCons().update(toBytes(msg)).digest(), "hashC");
       const tmp = hashCons();
       hashC.outputLen = tmp.outputLen;
       hashC.blockLen = tmp.blockLen;
       hashC.create = () => hashCons();
       return hashC;
     }
+    __name(createHasher, "createHasher");
     function createOptHasher(hashCons) {
-      const hashC = (msg, opts) => hashCons(opts).update(toBytes(msg)).digest();
+      const hashC = /* @__PURE__ */ __name((msg, opts) => hashCons(opts).update(toBytes(msg)).digest(), "hashC");
       const tmp = hashCons({});
       hashC.outputLen = tmp.outputLen;
       hashC.blockLen = tmp.blockLen;
       hashC.create = (opts) => hashCons(opts);
       return hashC;
     }
+    __name(createOptHasher, "createOptHasher");
     function createXOFer(hashCons) {
-      const hashC = (msg, opts) => hashCons(opts).update(toBytes(msg)).digest();
+      const hashC = /* @__PURE__ */ __name((msg, opts) => hashCons(opts).update(toBytes(msg)).digest(), "hashC");
       const tmp = hashCons({});
       hashC.outputLen = tmp.outputLen;
       hashC.blockLen = tmp.blockLen;
       hashC.create = (opts) => hashCons(opts);
       return hashC;
     }
+    __name(createXOFer, "createXOFer");
     exports2.wrapConstructor = createHasher;
     exports2.wrapConstructorWithOpts = createOptHasher;
     exports2.wrapXOFConstructorWithOpts = createXOFer;
@@ -24640,6 +25244,7 @@ var require_utils3 = __commonJS({
       }
       throw new Error("crypto.getRandomValues must be defined");
     }
+    __name(randomBytes3, "randomBytes");
   }
 });
 
@@ -24665,13 +25270,19 @@ var require_md = __commonJS({
       view.setUint32(byteOffset + h, wh, isLE);
       view.setUint32(byteOffset + l, wl, isLE);
     }
+    __name(setBigUint64, "setBigUint64");
     function Chi(a, b, c) {
       return a & b ^ ~a & c;
     }
+    __name(Chi, "Chi");
     function Maj(a, b, c) {
       return a & b ^ a & c ^ b & c;
     }
+    __name(Maj, "Maj");
     var HashMD = class extends utils_ts_1.Hash {
+      static {
+        __name(this, "HashMD");
+      }
       constructor(blockLen, outputLen, padOffset, isLE) {
         super();
         this.finished = false;
@@ -24837,6 +25448,7 @@ var require_u64 = __commonJS({
         return { h: Number(n & U32_MASK64), l: Number(n >> _32n & U32_MASK64) };
       return { h: Number(n >> _32n & U32_MASK64) | 0, l: Number(n & U32_MASK64) | 0 };
     }
+    __name(fromBig, "fromBig");
     function split(lst, le = false) {
       const len = lst.length;
       let Ah = new Uint32Array(len);
@@ -24847,47 +25459,49 @@ var require_u64 = __commonJS({
       }
       return [Ah, Al];
     }
-    var toBig = (h, l) => BigInt(h >>> 0) << _32n | BigInt(l >>> 0);
+    __name(split, "split");
+    var toBig = /* @__PURE__ */ __name((h, l) => BigInt(h >>> 0) << _32n | BigInt(l >>> 0), "toBig");
     exports2.toBig = toBig;
-    var shrSH = (h, _l, s) => h >>> s;
+    var shrSH = /* @__PURE__ */ __name((h, _l, s) => h >>> s, "shrSH");
     exports2.shrSH = shrSH;
-    var shrSL = (h, l, s) => h << 32 - s | l >>> s;
+    var shrSL = /* @__PURE__ */ __name((h, l, s) => h << 32 - s | l >>> s, "shrSL");
     exports2.shrSL = shrSL;
-    var rotrSH = (h, l, s) => h >>> s | l << 32 - s;
+    var rotrSH = /* @__PURE__ */ __name((h, l, s) => h >>> s | l << 32 - s, "rotrSH");
     exports2.rotrSH = rotrSH;
-    var rotrSL = (h, l, s) => h << 32 - s | l >>> s;
+    var rotrSL = /* @__PURE__ */ __name((h, l, s) => h << 32 - s | l >>> s, "rotrSL");
     exports2.rotrSL = rotrSL;
-    var rotrBH = (h, l, s) => h << 64 - s | l >>> s - 32;
+    var rotrBH = /* @__PURE__ */ __name((h, l, s) => h << 64 - s | l >>> s - 32, "rotrBH");
     exports2.rotrBH = rotrBH;
-    var rotrBL = (h, l, s) => h >>> s - 32 | l << 64 - s;
+    var rotrBL = /* @__PURE__ */ __name((h, l, s) => h >>> s - 32 | l << 64 - s, "rotrBL");
     exports2.rotrBL = rotrBL;
-    var rotr32H = (_h, l) => l;
+    var rotr32H = /* @__PURE__ */ __name((_h, l) => l, "rotr32H");
     exports2.rotr32H = rotr32H;
-    var rotr32L = (h, _l) => h;
+    var rotr32L = /* @__PURE__ */ __name((h, _l) => h, "rotr32L");
     exports2.rotr32L = rotr32L;
-    var rotlSH = (h, l, s) => h << s | l >>> 32 - s;
+    var rotlSH = /* @__PURE__ */ __name((h, l, s) => h << s | l >>> 32 - s, "rotlSH");
     exports2.rotlSH = rotlSH;
-    var rotlSL = (h, l, s) => l << s | h >>> 32 - s;
+    var rotlSL = /* @__PURE__ */ __name((h, l, s) => l << s | h >>> 32 - s, "rotlSL");
     exports2.rotlSL = rotlSL;
-    var rotlBH = (h, l, s) => l << s - 32 | h >>> 64 - s;
+    var rotlBH = /* @__PURE__ */ __name((h, l, s) => l << s - 32 | h >>> 64 - s, "rotlBH");
     exports2.rotlBH = rotlBH;
-    var rotlBL = (h, l, s) => h << s - 32 | l >>> 64 - s;
+    var rotlBL = /* @__PURE__ */ __name((h, l, s) => h << s - 32 | l >>> 64 - s, "rotlBL");
     exports2.rotlBL = rotlBL;
     function add(Ah, Al, Bh, Bl) {
       const l = (Al >>> 0) + (Bl >>> 0);
       return { h: Ah + Bh + (l / 2 ** 32 | 0) | 0, l: l | 0 };
     }
-    var add3L = (Al, Bl, Cl) => (Al >>> 0) + (Bl >>> 0) + (Cl >>> 0);
+    __name(add, "add");
+    var add3L = /* @__PURE__ */ __name((Al, Bl, Cl) => (Al >>> 0) + (Bl >>> 0) + (Cl >>> 0), "add3L");
     exports2.add3L = add3L;
-    var add3H = (low, Ah, Bh, Ch) => Ah + Bh + Ch + (low / 2 ** 32 | 0) | 0;
+    var add3H = /* @__PURE__ */ __name((low, Ah, Bh, Ch) => Ah + Bh + Ch + (low / 2 ** 32 | 0) | 0, "add3H");
     exports2.add3H = add3H;
-    var add4L = (Al, Bl, Cl, Dl) => (Al >>> 0) + (Bl >>> 0) + (Cl >>> 0) + (Dl >>> 0);
+    var add4L = /* @__PURE__ */ __name((Al, Bl, Cl, Dl) => (Al >>> 0) + (Bl >>> 0) + (Cl >>> 0) + (Dl >>> 0), "add4L");
     exports2.add4L = add4L;
-    var add4H = (low, Ah, Bh, Ch, Dh) => Ah + Bh + Ch + Dh + (low / 2 ** 32 | 0) | 0;
+    var add4H = /* @__PURE__ */ __name((low, Ah, Bh, Ch, Dh) => Ah + Bh + Ch + Dh + (low / 2 ** 32 | 0) | 0, "add4H");
     exports2.add4H = add4H;
-    var add5L = (Al, Bl, Cl, Dl, El) => (Al >>> 0) + (Bl >>> 0) + (Cl >>> 0) + (Dl >>> 0) + (El >>> 0);
+    var add5L = /* @__PURE__ */ __name((Al, Bl, Cl, Dl, El) => (Al >>> 0) + (Bl >>> 0) + (Cl >>> 0) + (Dl >>> 0) + (El >>> 0), "add5L");
     exports2.add5L = add5L;
-    var add5H = (low, Ah, Bh, Ch, Dh, Eh) => Ah + Bh + Ch + Dh + Eh + (low / 2 ** 32 | 0) | 0;
+    var add5H = /* @__PURE__ */ __name((low, Ah, Bh, Ch, Dh, Eh) => Ah + Bh + Ch + Dh + Eh + (low / 2 ** 32 | 0) | 0, "add5H");
     exports2.add5H = add5H;
     var u64 = {
       fromBig,
@@ -24994,6 +25608,9 @@ var require_sha2 = __commonJS({
     ]);
     var SHA256_W = /* @__PURE__ */ new Uint32Array(64);
     var SHA256 = class extends _md_ts_1.HashMD {
+      static {
+        __name(this, "SHA256");
+      }
       constructor(outputLen = 32) {
         super(64, outputLen, 8, false);
         this.A = _md_ts_1.SHA256_IV[0] | 0;
@@ -25065,6 +25682,9 @@ var require_sha2 = __commonJS({
     };
     exports2.SHA256 = SHA256;
     var SHA224 = class extends SHA256 {
+      static {
+        __name(this, "SHA224");
+      }
       constructor() {
         super(28);
         this.A = _md_ts_1.SHA224_IV[0] | 0;
@@ -25165,6 +25785,9 @@ var require_sha2 = __commonJS({
     var SHA512_W_H = /* @__PURE__ */ new Uint32Array(80);
     var SHA512_W_L = /* @__PURE__ */ new Uint32Array(80);
     var SHA512 = class extends _md_ts_1.HashMD {
+      static {
+        __name(this, "SHA512");
+      }
       constructor(outputLen = 64) {
         super(128, outputLen, 16, false);
         this.Ah = _md_ts_1.SHA512_IV[0] | 0;
@@ -25277,6 +25900,9 @@ var require_sha2 = __commonJS({
     };
     exports2.SHA512 = SHA512;
     var SHA384 = class extends SHA512 {
+      static {
+        __name(this, "SHA384");
+      }
       constructor() {
         super(48);
         this.Ah = _md_ts_1.SHA384_IV[0] | 0;
@@ -25335,6 +25961,9 @@ var require_sha2 = __commonJS({
       2177182882
     ]);
     var SHA512_224 = class extends SHA512 {
+      static {
+        __name(this, "SHA512_224");
+      }
       constructor() {
         super(28);
         this.Ah = T224_IV[0] | 0;
@@ -25357,6 +25986,9 @@ var require_sha2 = __commonJS({
     };
     exports2.SHA512_224 = SHA512_224;
     var SHA512_256 = class extends SHA512 {
+      static {
+        __name(this, "SHA512_256");
+      }
       constructor() {
         super(32);
         this.Ah = T256_IV[0] | 0;
@@ -25427,6 +26059,9 @@ var require_hmac = __commonJS({
     exports2.hmac = exports2.HMAC = void 0;
     var utils_ts_1 = require_utils3();
     var HMAC = class extends utils_ts_1.Hash {
+      static {
+        __name(this, "HMAC");
+      }
       constructor(hash, _key) {
         super();
         this.finished = false;
@@ -25491,7 +26126,7 @@ var require_hmac = __commonJS({
       }
     };
     exports2.HMAC = HMAC;
-    var hmac = (hash, key, message) => new HMAC(hash, key).update(message).digest();
+    var hmac = /* @__PURE__ */ __name((hash, key, message) => new HMAC(hash, key).update(message).digest(), "hmac");
     exports2.hmac = hmac;
     exports2.hmac.create = (hash, key) => new HMAC(hash, key);
   }
@@ -25522,6 +26157,7 @@ var require_pbkdf2 = __commonJS({
       const PRFSalt = PRF._cloneInto().update(salt);
       return { c, dkLen, asyncTick, DK, PRF, PRFSalt };
     }
+    __name(pbkdf2Init, "pbkdf2Init");
     function pbkdf2Output(PRF, PRFSalt, DK, prfW, u) {
       PRF.destroy();
       PRFSalt.destroy();
@@ -25530,6 +26166,7 @@ var require_pbkdf2 = __commonJS({
       (0, utils_ts_1.clean)(u);
       return DK;
     }
+    __name(pbkdf2Output, "pbkdf2Output");
     function pbkdf2(hash, password, salt, opts) {
       const { c, dkLen, DK, PRF, PRFSalt } = pbkdf2Init(hash, password, salt, opts);
       let prfW;
@@ -25549,6 +26186,7 @@ var require_pbkdf2 = __commonJS({
       }
       return pbkdf2Output(PRF, PRFSalt, DK, prfW, u);
     }
+    __name(pbkdf2, "pbkdf2");
     async function pbkdf2Async(hash, password, salt, opts) {
       const { c, dkLen, asyncTick, DK, PRF, PRFSalt } = pbkdf2Init(hash, password, salt, opts);
       let prfW;
@@ -25568,6 +26206,7 @@ var require_pbkdf2 = __commonJS({
       }
       return pbkdf2Output(PRF, PRFSalt, DK, prfW, u);
     }
+    __name(pbkdf2Async, "pbkdf2Async");
   }
 });
 
@@ -46213,27 +46852,33 @@ var require_src5 = __commonJS({
     function normalize(str) {
       return (str || "").normalize("NFKD");
     }
+    __name(normalize, "normalize");
     function lpad(str, padString, length) {
       while (str.length < length) {
         str = padString + str;
       }
       return str;
     }
+    __name(lpad, "lpad");
     function binaryToByte(bin) {
       return parseInt(bin, 2);
     }
+    __name(binaryToByte, "binaryToByte");
     function bytesToBinary(bytes) {
       return bytes.map((x) => lpad(x.toString(2), "0", 8)).join("");
     }
+    __name(bytesToBinary, "bytesToBinary");
     function deriveChecksumBits(entropyBuffer) {
       const ENT = entropyBuffer.length * 8;
       const CS = ENT / 32;
       const hash = sha256_1.sha256(Uint8Array.from(entropyBuffer));
       return bytesToBinary(Array.from(hash)).slice(0, CS);
     }
+    __name(deriveChecksumBits, "deriveChecksumBits");
     function salt(password) {
       return "mnemonic" + (password || "");
     }
+    __name(salt, "salt");
     function mnemonicToSeedSync(mnemonic, password) {
       const mnemonicBuffer = Uint8Array.from(Buffer.from(normalize(mnemonic), "utf8"));
       const saltBuffer = Uint8Array.from(Buffer.from(salt(normalize(password)), "utf8"));
@@ -46243,6 +46888,7 @@ var require_src5 = __commonJS({
       });
       return Buffer.from(res);
     }
+    __name(mnemonicToSeedSync, "mnemonicToSeedSync");
     exports2.mnemonicToSeedSync = mnemonicToSeedSync;
     function mnemonicToSeed(mnemonic, password) {
       const mnemonicBuffer = Uint8Array.from(Buffer.from(normalize(mnemonic), "utf8"));
@@ -46252,6 +46898,7 @@ var require_src5 = __commonJS({
         dkLen: 64
       }).then((res) => Buffer.from(res));
     }
+    __name(mnemonicToSeed, "mnemonicToSeed");
     exports2.mnemonicToSeed = mnemonicToSeed;
     function mnemonicToEntropy(mnemonic, wordlist) {
       wordlist = wordlist || DEFAULT_WORDLIST;
@@ -46289,6 +46936,7 @@ var require_src5 = __commonJS({
       }
       return entropy.toString("hex");
     }
+    __name(mnemonicToEntropy, "mnemonicToEntropy");
     exports2.mnemonicToEntropy = mnemonicToEntropy;
     function entropyToMnemonic(entropy, wordlist) {
       if (!Buffer.isBuffer(entropy)) {
@@ -46317,6 +46965,7 @@ var require_src5 = __commonJS({
       });
       return wordlist[0] === "\u3042\u3044\u3053\u304F\u3057\u3093" ? words.join("\u3000") : words.join(" ");
     }
+    __name(entropyToMnemonic, "entropyToMnemonic");
     exports2.entropyToMnemonic = entropyToMnemonic;
     function generateMnemonic(strength, rng, wordlist) {
       strength = strength || 128;
@@ -46326,6 +46975,7 @@ var require_src5 = __commonJS({
       rng = rng || ((size) => Buffer.from(utils_1.randomBytes(size)));
       return entropyToMnemonic(rng(strength / 8), wordlist);
     }
+    __name(generateMnemonic, "generateMnemonic");
     exports2.generateMnemonic = generateMnemonic;
     function validateMnemonic(mnemonic, wordlist) {
       try {
@@ -46335,6 +46985,7 @@ var require_src5 = __commonJS({
       }
       return true;
     }
+    __name(validateMnemonic, "validateMnemonic");
     exports2.validateMnemonic = validateMnemonic;
     function setDefaultWordlist(language) {
       const result = _wordlists_1.wordlists[language];
@@ -46344,6 +46995,7 @@ var require_src5 = __commonJS({
         throw new Error('Could not find wordlist for language "' + language + '"');
       }
     }
+    __name(setDefaultWordlist, "setDefaultWordlist");
     exports2.setDefaultWordlist = setDefaultWordlist;
     function getDefaultWordlist() {
       if (!DEFAULT_WORDLIST) {
@@ -46356,6 +47008,7 @@ var require_src5 = __commonJS({
         return _wordlists_1.wordlists[lang].every((word, index) => word === DEFAULT_WORDLIST[index]);
       })[0];
     }
+    __name(getDefaultWordlist, "getDefaultWordlist");
     exports2.getDefaultWordlist = getDefaultWordlist;
     var _wordlists_2 = require_wordlists();
     exports2.wordlists = _wordlists_2.wordlists;
@@ -46365,7 +47018,7 @@ var require_src5 = __commonJS({
 // node_modules/@chris.troutner/bip32-utils/discovery.js
 var require_discovery = __commonJS({
   "node_modules/@chris.troutner/bip32-utils/discovery.js"(exports2, module2) {
-    module2.exports = function discovery(chain, gapLimit, queryCb, done) {
+    module2.exports = /* @__PURE__ */ __name(function discovery(chain, gapLimit, queryCb, done) {
       let gap = 0;
       let checked = 0;
       function cycle() {
@@ -46398,8 +47051,9 @@ var require_discovery = __commonJS({
           cycle();
         });
       }
+      __name(cycle, "cycle");
       cycle();
-    };
+    }, "discovery");
   }
 });
 
@@ -46410,6 +47064,7 @@ var require_account = __commonJS({
     function Account(chains) {
       this.chains = chains;
     }
+    __name(Account, "Account");
     Account.fromJSON = function(json, network, addressFunction) {
     };
     Account.prototype.clone = function() {
@@ -46490,6 +47145,7 @@ var require_chain = __commonJS({
     function DEFAULT_ADDRESS_FUNCTION(node) {
       return node.getAddress();
     }
+    __name(DEFAULT_ADDRESS_FUNCTION, "DEFAULT_ADDRESS_FUNCTION");
     function Chain(parent, k, addressFunction) {
       k = k || 0;
       this.__parent = parent;
@@ -46498,6 +47154,7 @@ var require_chain = __commonJS({
       this.k = k;
       this.map = {};
     }
+    __name(Chain, "Chain");
     Chain.prototype.__initialize = function() {
       const address = this.addressFunction(this.__parent.derive(this.k));
       this.map[address] = this.k;
@@ -46573,12 +47230,14 @@ var require_validation2 = __commonJS({
       this.message = error.message = message;
       this.stack = error.stack;
     }
+    __name(ValidationError, "ValidationError");
     ValidationError.prototype = Object.create(Error.prototype);
     function validate(condition, message) {
       if (!condition) {
         throw new ValidationError(message);
       }
     }
+    __name(validate, "validate");
     module2.exports = {
       ValidationError,
       validate
@@ -46636,6 +47295,7 @@ var require_base322 = __commonJS({
       }
       return base32;
     }
+    __name(encode3, "encode");
     function decode(string) {
       validate(typeof string === "string", "Invalid base32-encoded string: " + string + ".");
       var data = new Uint8Array(string.length);
@@ -46646,6 +47306,7 @@ var require_base322 = __commonJS({
       }
       return data;
     }
+    __name(decode, "decode");
     module2.exports = {
       encode: encode3,
       decode
@@ -46667,25 +47328,30 @@ var require_BigInteger2 = __commonJS({
           return +radix === 10 && !alphabet ? parseValue(v) : parseBase(v, radix, alphabet, caseSensitive);
         return parseValue(v);
       }
+      __name(Integer, "Integer");
       function BigInteger2(value, sign2) {
         this.value = value;
         this.sign = sign2;
         this.isSmall = false;
       }
+      __name(BigInteger2, "BigInteger");
       BigInteger2.prototype = Object.create(Integer.prototype);
       function SmallInteger(value) {
         this.value = value;
         this.sign = value < 0;
         this.isSmall = true;
       }
+      __name(SmallInteger, "SmallInteger");
       SmallInteger.prototype = Object.create(Integer.prototype);
       function NativeBigInt(value) {
         this.value = value;
       }
+      __name(NativeBigInt, "NativeBigInt");
       NativeBigInt.prototype = Object.create(Integer.prototype);
       function isPrecise(n) {
         return -MAX_INT < n && n < MAX_INT;
       }
+      __name(isPrecise, "isPrecise");
       function smallToArray(n) {
         if (n < 1e7)
           return [n];
@@ -46693,6 +47359,7 @@ var require_BigInteger2 = __commonJS({
           return [n % 1e7, Math.floor(n / 1e7)];
         return [n % 1e7, Math.floor(n / 1e7) % 1e7, Math.floor(n / 1e14)];
       }
+      __name(smallToArray, "smallToArray");
       function arrayToSmall(arr) {
         trim2(arr);
         var length = arr.length;
@@ -46710,12 +47377,14 @@ var require_BigInteger2 = __commonJS({
         }
         return arr;
       }
+      __name(arrayToSmall, "arrayToSmall");
       function trim2(v) {
         var i2 = v.length;
         while (v[--i2] === 0)
           ;
         v.length = i2 + 1;
       }
+      __name(trim2, "trim");
       function createArray(length) {
         var x = new Array(length);
         var i2 = -1;
@@ -46724,11 +47393,13 @@ var require_BigInteger2 = __commonJS({
         }
         return x;
       }
+      __name(createArray, "createArray");
       function truncate(n) {
         if (n > 0)
           return Math.floor(n);
         return Math.ceil(n);
       }
+      __name(truncate, "truncate");
       function add(a, b) {
         var l_a = a.length, l_b = b.length, r = new Array(l_a), carry = 0, base = BASE2, sum, i2;
         for (i2 = 0; i2 < l_b; i2++) {
@@ -46745,11 +47416,13 @@ var require_BigInteger2 = __commonJS({
           r.push(carry);
         return r;
       }
+      __name(add, "add");
       function addAny(a, b) {
         if (a.length >= b.length)
           return add(a, b);
         return add(b, a);
       }
+      __name(addAny, "addAny");
       function addSmall(a, carry) {
         var l = a.length, r = new Array(l), base = BASE2, sum, i2;
         for (i2 = 0; i2 < l; i2++) {
@@ -46764,6 +47437,7 @@ var require_BigInteger2 = __commonJS({
         }
         return r;
       }
+      __name(addSmall, "addSmall");
       BigInteger2.prototype.add = function(v) {
         var n = parseValue(v);
         if (this.sign !== n.sign) {
@@ -46822,6 +47496,7 @@ var require_BigInteger2 = __commonJS({
         trim2(r);
         return r;
       }
+      __name(subtract, "subtract");
       function subtractAny(a, b, sign2) {
         var value;
         if (compareAbs(a, b) >= 0) {
@@ -46838,6 +47513,7 @@ var require_BigInteger2 = __commonJS({
         }
         return new BigInteger2(value, sign2);
       }
+      __name(subtractAny, "subtractAny");
       function subtractSmall(a, b, sign2) {
         var l = a.length, r = new Array(l), carry = -b, base = BASE2, i2, difference;
         for (i2 = 0; i2 < l; i2++) {
@@ -46854,6 +47530,7 @@ var require_BigInteger2 = __commonJS({
         }
         return new BigInteger2(r, sign2);
       }
+      __name(subtractSmall, "subtractSmall");
       BigInteger2.prototype.subtract = function(v) {
         var n = parseValue(v);
         if (this.sign !== n.sign) {
@@ -46918,6 +47595,7 @@ var require_BigInteger2 = __commonJS({
         trim2(r);
         return r;
       }
+      __name(multiplyLong, "multiplyLong");
       function multiplySmall(a, b) {
         var l = a.length, r = new Array(l), base = BASE2, carry = 0, product, i2;
         for (i2 = 0; i2 < l; i2++) {
@@ -46931,12 +47609,14 @@ var require_BigInteger2 = __commonJS({
         }
         return r;
       }
+      __name(multiplySmall, "multiplySmall");
       function shiftLeft(x, n) {
         var r = [];
         while (n-- > 0)
           r.push(0);
         return r.concat(x);
       }
+      __name(shiftLeft, "shiftLeft");
       function multiplyKaratsuba(x, y) {
         var n = Math.max(x.length, y.length);
         if (n <= 30)
@@ -46948,9 +47628,11 @@ var require_BigInteger2 = __commonJS({
         trim2(product);
         return product;
       }
+      __name(multiplyKaratsuba, "multiplyKaratsuba");
       function useKaratsuba(l1, l2) {
         return -0.012 * l1 - 0.012 * l2 + 15e-6 * l1 * l2 > 0;
       }
+      __name(useKaratsuba, "useKaratsuba");
       BigInteger2.prototype.multiply = function(v) {
         var n = parseValue(v), a = this.value, b = n.value, sign2 = this.sign !== n.sign, abs;
         if (n.isSmall) {
@@ -46977,6 +47659,7 @@ var require_BigInteger2 = __commonJS({
         }
         return new BigInteger2(multiplyLong(b, smallToArray(a)), sign2);
       }
+      __name(multiplySmallAndArray, "multiplySmallAndArray");
       SmallInteger.prototype._multiplyBySmall = function(a) {
         if (isPrecise(a.value * this.value)) {
           return new SmallInteger(a.value * this.value);
@@ -47016,6 +47699,7 @@ var require_BigInteger2 = __commonJS({
         trim2(r);
         return r;
       }
+      __name(square, "square");
       BigInteger2.prototype.square = function() {
         return new BigInteger2(square(this.value), false);
       };
@@ -47075,6 +47759,7 @@ var require_BigInteger2 = __commonJS({
         remainder = divModSmall(remainder, lambda)[0];
         return [arrayToSmall(result), arrayToSmall(remainder)];
       }
+      __name(divMod1, "divMod1");
       function divMod2(a, b) {
         var a_l = a.length, b_l = b.length, result = [], part = [], base = BASE2, guess, xlen, highx, highy, check;
         while (a_l) {
@@ -47103,6 +47788,7 @@ var require_BigInteger2 = __commonJS({
         result.reverse();
         return [arrayToSmall(result), arrayToSmall(part)];
       }
+      __name(divMod2, "divMod2");
       function divModSmall(value, lambda) {
         var length = value.length, quotient = createArray(length), base = BASE2, i2, q, remainder, divisor;
         remainder = 0;
@@ -47114,6 +47800,7 @@ var require_BigInteger2 = __commonJS({
         }
         return [quotient, remainder | 0];
       }
+      __name(divModSmall, "divModSmall");
       function divModAny(self2, v) {
         var value, n = parseValue(v);
         if (supportsNativeBigInt) {
@@ -47175,6 +47862,7 @@ var require_BigInteger2 = __commonJS({
           mod = new BigInteger2(mod, mSign);
         return [quotient, mod];
       }
+      __name(divModAny, "divModAny");
       BigInteger2.prototype.divmod = function(v) {
         var result = divModAny(this, v);
         return {
@@ -47290,6 +47978,7 @@ var require_BigInteger2 = __commonJS({
         }
         return 0;
       }
+      __name(compareAbs, "compareAbs");
       BigInteger2.prototype.compareAbs = function(v) {
         var n = parseValue(v), a = this.value, b = n.value;
         if (n.isSmall)
@@ -47453,6 +48142,7 @@ var require_BigInteger2 = __commonJS({
         if (n.lesser(49))
           return true;
       }
+      __name(isBasicPrime, "isBasicPrime");
       function millerRabinTest(n, a) {
         var nPrev = n.prev(), b = nPrev, r = 0, d, t, i2, x;
         while (b.isEven())
@@ -47475,6 +48165,7 @@ var require_BigInteger2 = __commonJS({
           }
         return true;
       }
+      __name(millerRabinTest, "millerRabinTest");
       BigInteger2.prototype.isPrime = function(strict) {
         var isPrime = isBasicPrime(this);
         if (isPrime !== undefined2)
@@ -47564,6 +48255,7 @@ var require_BigInteger2 = __commonJS({
       function shift_isSmall(n) {
         return Math.abs(n) <= BASE2;
       }
+      __name(shift_isSmall, "shift_isSmall");
       BigInteger2.prototype.shiftLeft = function(v) {
         var n = parseValue(v).toJSNumber();
         if (!shift_isSmall(n)) {
@@ -47629,6 +48321,7 @@ var require_BigInteger2 = __commonJS({
         }
         return sum;
       }
+      __name(bitwise, "bitwise");
       BigInteger2.prototype.not = function() {
         return this.negate().prev();
       };
@@ -47656,6 +48349,7 @@ var require_BigInteger2 = __commonJS({
         var v = n.value, x = typeof v === "number" ? v | LOBMASK_I : typeof v === "bigint" ? v | BigInt(LOBMASK_I) : v[0] + v[1] * BASE2 | LOBMASK_BI;
         return x & -x;
       }
+      __name(roughLOB, "roughLOB");
       function integerLogarithm(value, base) {
         if (base.compareTo(value) <= 0) {
           var tmp = integerLogarithm(value, base.square(base));
@@ -47666,6 +48360,7 @@ var require_BigInteger2 = __commonJS({
         }
         return { p: bigInt(1), e: 0 };
       }
+      __name(integerLogarithm, "integerLogarithm");
       BigInteger2.prototype.bitLength = function() {
         var n = this;
         if (n.compareTo(bigInt(0)) < 0) {
@@ -47682,11 +48377,13 @@ var require_BigInteger2 = __commonJS({
         b = parseValue(b);
         return a.greater(b) ? a : b;
       }
+      __name(max, "max");
       function min(a, b) {
         a = parseValue(a);
         b = parseValue(b);
         return a.lesser(b) ? a : b;
       }
+      __name(min, "min");
       function gcd(a, b) {
         a = parseValue(a).abs();
         b = parseValue(b).abs();
@@ -47719,11 +48416,13 @@ var require_BigInteger2 = __commonJS({
         } while (!b.isZero());
         return c.isUnit() ? a : a.multiply(c);
       }
+      __name(gcd, "gcd");
       function lcm(a, b) {
         a = parseValue(a).abs();
         b = parseValue(b).abs();
         return a.divide(gcd(a, b)).multiply(b);
       }
+      __name(lcm, "lcm");
       function randBetween(a, b, rng) {
         a = parseValue(a);
         b = parseValue(b);
@@ -47743,7 +48442,8 @@ var require_BigInteger2 = __commonJS({
         }
         return low.add(Integer.fromArray(result, BASE2, false));
       }
-      var parseBase = function(text, base, alphabet, caseSensitive) {
+      __name(randBetween, "randBetween");
+      var parseBase = /* @__PURE__ */ __name(function(text, base, alphabet, caseSensitive) {
         alphabet = alphabet || DEFAULT_ALPHABET;
         text = String(text);
         if (!caseSensitive) {
@@ -47786,7 +48486,7 @@ var require_BigInteger2 = __commonJS({
             throw new Error(c + " is not a valid character");
         }
         return parseBaseFromArray(digits, base, isNegative);
-      };
+      }, "parseBase");
       function parseBaseFromArray(digits, base, isNegative) {
         var val = Integer[0], pow = Integer[1], i2;
         for (i2 = digits.length - 1; i2 >= 0; i2--) {
@@ -47795,6 +48495,7 @@ var require_BigInteger2 = __commonJS({
         }
         return isNegative ? val.negate() : val;
       }
+      __name(parseBaseFromArray, "parseBaseFromArray");
       function stringify(digit, alphabet) {
         alphabet = alphabet || DEFAULT_ALPHABET;
         if (digit < alphabet.length) {
@@ -47802,6 +48503,7 @@ var require_BigInteger2 = __commonJS({
         }
         return "<" + digit + ">";
       }
+      __name(stringify, "stringify");
       function toBase(n, base) {
         base = bigInt(base);
         if (base.isZero()) {
@@ -47855,12 +48557,14 @@ var require_BigInteger2 = __commonJS({
         out.push(left.toJSNumber());
         return { value: out.reverse(), isNegative: neg };
       }
+      __name(toBase, "toBase");
       function toBaseString(n, base, alphabet) {
         var arr = toBase(n, base);
         return (arr.isNegative ? "-" : "") + arr.value.map(function(x) {
           return stringify(x, alphabet);
         }).join("");
       }
+      __name(toBaseString, "toBaseString");
       BigInteger2.prototype.toArray = function(radix) {
         return toBase(this, radix);
       };
@@ -47953,6 +48657,7 @@ var require_BigInteger2 = __commonJS({
         trim2(r);
         return new BigInteger2(r, sign2);
       }
+      __name(parseStringValue, "parseStringValue");
       function parseNumberValue(v) {
         if (supportsNativeBigInt) {
           return new NativeBigInt(BigInt(v));
@@ -47964,6 +48669,7 @@ var require_BigInteger2 = __commonJS({
         }
         return parseStringValue(v.toString());
       }
+      __name(parseNumberValue, "parseNumberValue");
       function parseValue(v) {
         if (typeof v === "number") {
           return parseNumberValue(v);
@@ -47976,6 +48682,7 @@ var require_BigInteger2 = __commonJS({
         }
         return v;
       }
+      __name(parseValue, "parseValue");
       for (var i = 0; i < 1e3; i++) {
         Integer[i] = parseValue(i);
         if (i > 0)
@@ -48067,6 +48774,7 @@ var require_cashaddr2 = __commonJS({
       var payload = concat(payloadData, checksumToUint5Array(polymod(checksumData)));
       return prefix + ":" + base32.encode(payload);
     }
+    __name(encode3, "encode");
     function decode(address) {
       validate(typeof address === "string" && hasSingleCase(address), "Invalid address: " + address + ".");
       var pieces = address.toLowerCase().split(":");
@@ -48085,11 +48793,13 @@ var require_cashaddr2 = __commonJS({
         hash
       };
     }
+    __name(decode, "decode");
     var ValidationError = validation.ValidationError;
     var VALID_PREFIXES = ["bitcoincash", "bchtest", "bchreg", "simpleledger", "slptest", "slpreg"];
     function isValidPrefix(prefix) {
       return hasSingleCase(prefix) && VALID_PREFIXES.indexOf(prefix.toLowerCase()) !== -1;
     }
+    __name(isValidPrefix, "isValidPrefix");
     function prefixToUint5Array(prefix) {
       var result = new Uint8Array(prefix.length);
       for (var i = 0; i < prefix.length; ++i) {
@@ -48097,6 +48807,7 @@ var require_cashaddr2 = __commonJS({
       }
       return result;
     }
+    __name(prefixToUint5Array, "prefixToUint5Array");
     function checksumToUint5Array(checksum) {
       var result = new Uint8Array(8);
       for (var i = 0; i < 8; ++i) {
@@ -48105,6 +48816,7 @@ var require_cashaddr2 = __commonJS({
       }
       return result;
     }
+    __name(checksumToUint5Array, "checksumToUint5Array");
     function getTypeBits(type) {
       switch (type) {
         case "P2PKH":
@@ -48115,6 +48827,7 @@ var require_cashaddr2 = __commonJS({
           throw new ValidationError("Invalid type: " + type + ".");
       }
     }
+    __name(getTypeBits, "getTypeBits");
     function getType(versionByte) {
       switch (versionByte & 120) {
         case 0:
@@ -48125,6 +48838,7 @@ var require_cashaddr2 = __commonJS({
           throw new ValidationError("Invalid address type in version byte: " + versionByte + ".");
       }
     }
+    __name(getType, "getType");
     function getHashSizeBits(hash) {
       switch (hash.length * 8) {
         case 160:
@@ -48147,6 +48861,7 @@ var require_cashaddr2 = __commonJS({
           throw new ValidationError("Invalid hash size: " + hash.length + ".");
       }
     }
+    __name(getHashSizeBits, "getHashSizeBits");
     function getHashSize(versionByte) {
       switch (versionByte & 7) {
         case 0:
@@ -48167,18 +48882,22 @@ var require_cashaddr2 = __commonJS({
           return 512;
       }
     }
+    __name(getHashSize, "getHashSize");
     function toUint5Array(data) {
       return convertBits(data, 8, 5);
     }
+    __name(toUint5Array, "toUint5Array");
     function fromUint5Array(data) {
       return convertBits(data, 5, 8, true);
     }
+    __name(fromUint5Array, "fromUint5Array");
     function concat(a, b) {
       var ab = new Uint8Array(a.length + b.length);
       ab.set(a);
       ab.set(b, a.length);
       return ab;
     }
+    __name(concat, "concat");
     function polymod(data) {
       var GENERATOR = [656907472481, 522768456162, 1044723512260, 748107326120, 130178868336];
       var checksum = bigInt(1);
@@ -48194,14 +48913,17 @@ var require_cashaddr2 = __commonJS({
       }
       return checksum.xor(1);
     }
+    __name(polymod, "polymod");
     function validChecksum(prefix, payload) {
       var prefixData = concat(prefixToUint5Array(prefix), new Uint8Array(1));
       var checksumData = concat(prefixData, payload);
       return polymod(checksumData).equals(0);
     }
+    __name(validChecksum, "validChecksum");
     function hasSingleCase(string) {
       return string === string.toLowerCase() || string === string.toUpperCase();
     }
+    __name(hasSingleCase, "hasSingleCase");
     module2.exports = {
       encode: encode3,
       decode,
@@ -48234,15 +48956,19 @@ var require_bchaddr = __commonJS({
         return false;
       }
     }
+    __name(isValidAddress, "isValidAddress");
     function detectAddressFormat(address) {
       return decodeAddress(address).format;
     }
+    __name(detectAddressFormat, "detectAddressFormat");
     function detectAddressNetwork(address) {
       return decodeAddress(address).network;
     }
+    __name(detectAddressNetwork, "detectAddressNetwork");
     function detectAddressType(address) {
       return decodeAddress(address).type;
     }
+    __name(detectAddressType, "detectAddressType");
     function toLegacyAddress(address) {
       var decoded = decodeAddress(address);
       if (decoded.format === Format.Legacy) {
@@ -48250,6 +48976,7 @@ var require_bchaddr = __commonJS({
       }
       return encodeAsLegacy(decoded);
     }
+    __name(toLegacyAddress, "toLegacyAddress");
     function toBitpayAddress(address) {
       var decoded = decodeAddress(address);
       if (decoded.format === Format.Bitpay) {
@@ -48257,30 +48984,37 @@ var require_bchaddr = __commonJS({
       }
       return encodeAsBitpay(decoded);
     }
+    __name(toBitpayAddress, "toBitpayAddress");
     function toCashAddress(address) {
       var decoded = decodeAddress(address);
       return encodeAsCashaddr(decoded);
     }
+    __name(toCashAddress, "toCashAddress");
     function toSlpAddress(address) {
       var decoded = decodeAddress(address);
       return encodeAsSlpaddr(decoded);
     }
+    __name(toSlpAddress, "toSlpAddress");
     function toMainnetAddress(address) {
       var decoded = decodeAddress(address);
       return encodeAsMainnetaddr(decoded);
     }
+    __name(toMainnetAddress, "toMainnetAddress");
     function toTestnetAddress(address) {
       var decoded = decodeAddress(address);
       return encodeAsTestnetaddr(decoded);
     }
+    __name(toTestnetAddress, "toTestnetAddress");
     function toRegtestAddress(address) {
       var decoded = decodeAddress(address);
       return encodeAsRegtestaddr(decoded);
     }
+    __name(toRegtestAddress, "toRegtestAddress");
     function toSlpRegtestAddress(address) {
       var decoded = decodeAddress(address);
       return encodeAsSlpRegtestaddr(decoded);
     }
+    __name(toSlpRegtestAddress, "toSlpRegtestAddress");
     var VERSION_BYTE = {};
     VERSION_BYTE[Format.Legacy] = {};
     VERSION_BYTE[Format.Legacy][Network.Mainnet] = {};
@@ -48311,6 +49045,7 @@ var require_bchaddr = __commonJS({
       }
       throw new InvalidAddressError();
     }
+    __name(decodeAddress, "decodeAddress");
     var BASE_58_CHECK_PAYLOAD_LENGTH = 21;
     function decodeBase58Address(address) {
       try {
@@ -48368,6 +49103,7 @@ var require_bchaddr = __commonJS({
       }
       throw new InvalidAddressError();
     }
+    __name(decodeBase58Address, "decodeBase58Address");
     function decodeCashAddress(address) {
       if (address.indexOf(":") !== -1) {
         try {
@@ -48386,6 +49122,7 @@ var require_bchaddr = __commonJS({
       }
       throw new InvalidAddressError();
     }
+    __name(decodeCashAddress, "decodeCashAddress");
     function decodeCashAddressWithPrefix(address) {
       try {
         var decoded = cashaddr2.decode(address);
@@ -48413,6 +49150,7 @@ var require_bchaddr = __commonJS({
       }
       throw new InvalidAddressError();
     }
+    __name(decodeCashAddressWithPrefix, "decodeCashAddressWithPrefix");
     function decodeSlpAddress(address) {
       if (address.indexOf(":") !== -1) {
         try {
@@ -48431,6 +49169,7 @@ var require_bchaddr = __commonJS({
       }
       throw new InvalidAddressError();
     }
+    __name(decodeSlpAddress, "decodeSlpAddress");
     function decodeSlpAddressWithPrefix(address) {
       try {
         var decoded = cashaddr2.decode(address);
@@ -48457,6 +49196,7 @@ var require_bchaddr = __commonJS({
       }
       throw new InvalidAddressError();
     }
+    __name(decodeSlpAddressWithPrefix, "decodeSlpAddressWithPrefix");
     function encodeAsLegacy(decoded) {
       var versionByte = VERSION_BYTE[Format.Legacy][decoded.network][decoded.type];
       var buffer = Buffer.alloc(1 + decoded.hash.length);
@@ -48464,6 +49204,7 @@ var require_bchaddr = __commonJS({
       buffer.set(decoded.hash, 1);
       return bs58check.encode(buffer);
     }
+    __name(encodeAsLegacy, "encodeAsLegacy");
     function encodeAsBitpay(decoded) {
       var versionByte = VERSION_BYTE[Format.Bitpay][decoded.network][decoded.type];
       var buffer = Buffer.alloc(1 + decoded.hash.length);
@@ -48471,18 +49212,21 @@ var require_bchaddr = __commonJS({
       buffer.set(decoded.hash, 1);
       return bs58check.encode(buffer);
     }
+    __name(encodeAsBitpay, "encodeAsBitpay");
     function encodeAsCashaddr(decoded) {
       var prefix = decoded.network === Network.Mainnet ? "bitcoincash" : "bchtest";
       var type = decoded.type === Type.P2PKH ? "P2PKH" : "P2SH";
       var hash = Uint8Array.from(decoded.hash);
       return cashaddr2.encode(prefix, type, hash);
     }
+    __name(encodeAsCashaddr, "encodeAsCashaddr");
     function encodeAsSlpaddr(decoded) {
       var prefix = decoded.network === Network.Mainnet ? "simpleledger" : "slptest";
       var type = decoded.type === Type.P2PKH ? "P2PKH" : "P2SH";
       var hash = Uint8Array.from(decoded.hash);
       return cashaddr2.encode(prefix, type, hash);
     }
+    __name(encodeAsSlpaddr, "encodeAsSlpaddr");
     function encodeAsMainnetaddr(decoded) {
       var prefix = "bitcoincash";
       var type = decoded.type === Type.P2PKH ? "P2PKH" : "P2SH";
@@ -48492,6 +49236,7 @@ var require_bchaddr = __commonJS({
       }
       return cashaddr2.encode(prefix, type, hash);
     }
+    __name(encodeAsMainnetaddr, "encodeAsMainnetaddr");
     function encodeAsTestnetaddr(decoded) {
       var prefix = "bchtest";
       var type = decoded.type === Type.P2PKH ? "P2PKH" : "P2SH";
@@ -48501,6 +49246,7 @@ var require_bchaddr = __commonJS({
       }
       return cashaddr2.encode(prefix, type, hash);
     }
+    __name(encodeAsTestnetaddr, "encodeAsTestnetaddr");
     function encodeAsRegtestaddr(decoded) {
       var prefix = "bchreg";
       var type = decoded.type === Type.P2PKH ? "P2PKH" : "P2SH";
@@ -48510,42 +49256,53 @@ var require_bchaddr = __commonJS({
       }
       return cashaddr2.encode(prefix, type, hash);
     }
+    __name(encodeAsRegtestaddr, "encodeAsRegtestaddr");
     function encodeAsSlpRegtestaddr(decoded) {
       var prefix = "slpreg";
       var type = decoded.type === Type.P2PKH ? "P2PKH" : "P2SH";
       var hash = Uint8Array.from(decoded.hash);
       return cashaddr2.encode(prefix, type, hash);
     }
+    __name(encodeAsSlpRegtestaddr, "encodeAsSlpRegtestaddr");
     function isLegacyAddress(address) {
       return detectAddressFormat(address) === Format.Legacy;
     }
+    __name(isLegacyAddress, "isLegacyAddress");
     function isBitpayAddress(address) {
       return detectAddressFormat(address) === Format.Bitpay;
     }
+    __name(isBitpayAddress, "isBitpayAddress");
     function isCashAddress(address) {
       return detectAddressFormat(address) === Format.Cashaddr;
     }
+    __name(isCashAddress, "isCashAddress");
     function isSlpAddress(address) {
       return detectAddressFormat(address) === Format.Slpaddr;
     }
+    __name(isSlpAddress, "isSlpAddress");
     function isMainnetAddress(address) {
       return detectAddressNetwork(address) === Network.Mainnet;
     }
+    __name(isMainnetAddress, "isMainnetAddress");
     function isTestnetAddress(address) {
       return detectAddressNetwork(address) === Network.Testnet;
     }
+    __name(isTestnetAddress, "isTestnetAddress");
     function isP2PKHAddress(address) {
       return detectAddressType(address) === Type.P2PKH;
     }
+    __name(isP2PKHAddress, "isP2PKHAddress");
     function isP2SHAddress(address) {
       return detectAddressType(address) === Type.P2SH;
     }
+    __name(isP2SHAddress, "isP2SHAddress");
     function InvalidAddressError() {
       var error = new Error();
       this.name = error.name = "InvalidAddressError";
       this.message = error.message = "Received an invalid Bitcoin Cash address as input.";
       this.stack = error.stack;
     }
+    __name(InvalidAddressError, "InvalidAddressError");
     InvalidAddressError.prototype = Object.create(Error.prototype);
     module2.exports = {
       Format,
@@ -48604,35 +49361,41 @@ var require_check = __commonJS({
         throw new Error(name + idxStr + " must be " + len + " bytes long");
       }
     }
+    __name(checkBuffer, "checkBuffer");
     function checkArray(name, arr) {
       if (!arr || !arr.length) {
         throw new Error(name + " must be an array with one or more elements");
       }
     }
+    __name(checkArray, "checkArray");
     function checkPubKeyArr(pubKeys) {
       checkArray("pubKeys", pubKeys);
       for (let i = 0; i < pubKeys.length; i++) {
         checkBuffer("pubKey", pubKeys[i], 32, i);
       }
     }
+    __name(checkPubKeyArr, "checkPubKeyArr");
     function checkMessageArr(messages) {
       checkArray("messages", messages);
       for (let i = 0; i < messages.length; i++) {
         checkBuffer("message", messages[i], 32, i);
       }
     }
+    __name(checkMessageArr, "checkMessageArr");
     function checkSignatureArr(signatures) {
       checkArray("signatures", signatures);
       for (let i = 0; i < signatures.length; i++) {
         checkBuffer("signature", signatures[i], 64, i);
       }
     }
+    __name(checkSignatureArr, "checkSignatureArr");
     function checkNonceArr(nonces) {
       checkArray("nonces", nonces);
       for (let i = 0; i < nonces.length; i++) {
         checkBuffer("nonce", nonces[i], 32, i);
       }
     }
+    __name(checkNonceArr, "checkNonceArr");
     function checkPrivateKey(privateKey, idx) {
       const idxStr = idx !== void 0 ? "[" + idx + "]" : "";
       if (!BigInteger2.isBigInteger(privateKey) && !(typeof privateKey == "string")) {
@@ -48647,15 +49410,18 @@ var require_check = __commonJS({
       }
       checkRange("privateKey", privateKey);
     }
+    __name(checkPrivateKey, "checkPrivateKey");
     function checkSignParams(privateKey, message) {
       checkPrivateKey(privateKey);
       checkBuffer("message", message, 32);
     }
+    __name(checkSignParams, "checkSignParams");
     function checkVerifyParams(pubKey, message, signature) {
       checkBuffer("pubKey", pubKey, 32);
       checkBuffer("message", message, 32);
       checkBuffer("signature", signature, 64);
     }
+    __name(checkVerifyParams, "checkVerifyParams");
     function checkBatchVerifyParams(pubKeys, messages, signatures) {
       checkPubKeyArr(pubKeys);
       checkMessageArr(messages);
@@ -48664,17 +49430,20 @@ var require_check = __commonJS({
         throw new Error("all parameters must be an array with the same length");
       }
     }
+    __name(checkBatchVerifyParams, "checkBatchVerifyParams");
     function checkSessionParams(sessionId, privateKey, message, pubKeyCombined, ell) {
       checkSignParams(privateKey, message);
       checkBuffer("sessionId", sessionId, 32);
       checkBuffer("pubKeyCombined", pubKeyCombined, 32);
       checkBuffer("ell", ell, 32);
     }
+    __name(checkSessionParams, "checkSessionParams");
     function checkRange(name, scalar) {
       if (scalar.compareTo(one) < 0 || scalar.compareTo(n.subtract(one)) > 0) {
         throw new Error(name + " must be an integer in the range 1..n-1");
       }
     }
+    __name(checkRange, "checkRange");
     function checkSignatureInput(r, s) {
       if (r.compareTo(p) >= 0) {
         throw new Error("r is larger than or equal to field size");
@@ -48683,6 +49452,7 @@ var require_check = __commonJS({
         throw new Error("s is larger than or equal to curve order");
       }
     }
+    __name(checkSignatureInput, "checkSignatureInput");
     function checkPointExists(pubKeyEven, P) {
       if (P.curve.isInfinity(P)) {
         throw new Error("point is at infinity");
@@ -48692,11 +49462,13 @@ var require_check = __commonJS({
         throw new Error("point does not exist");
       }
     }
+    __name(checkPointExists, "checkPointExists");
     function checkAux(aux) {
       if (aux.length !== 32) {
         throw new Error("aux must be 32 bytes");
       }
     }
+    __name(checkAux, "checkAux");
     module2.exports = {
       checkSessionParams,
       checkSignParams,
@@ -48815,12 +49587,12 @@ var require_sha2562 = __commonJS({
           return typeof obj === "object" && obj.buffer && obj.buffer.constructor === ArrayBuffer;
         };
       }
-      var createOutputMethod = function(outputType, is2242) {
+      var createOutputMethod = /* @__PURE__ */ __name(function(outputType, is2242) {
         return function(message) {
           return new Sha256(is2242, true).update(message)[outputType]();
         };
-      };
-      var createMethod = function(is2242) {
+      }, "createOutputMethod");
+      var createMethod = /* @__PURE__ */ __name(function(is2242) {
         var method2 = createOutputMethod("hex", is2242);
         if (NODE_JS) {
           method2 = nodeWrap(method2, is2242);
@@ -48836,12 +49608,12 @@ var require_sha2562 = __commonJS({
           method2[type] = createOutputMethod(type, is2242);
         }
         return method2;
-      };
-      var nodeWrap = function(method, is224) {
+      }, "createMethod");
+      var nodeWrap = /* @__PURE__ */ __name(function(method, is224) {
         var crypto = eval("require('crypto')");
         var Buffer = eval("require('buffer').Buffer");
         var algorithm = is224 ? "sha224" : "sha256";
-        var nodeMethod = function(message) {
+        var nodeMethod = /* @__PURE__ */ __name(function(message) {
           if (typeof message === "string") {
             return crypto.createHash(algorithm).update(message, "utf8").digest("hex");
           } else {
@@ -48856,15 +49628,15 @@ var require_sha2562 = __commonJS({
           } else {
             return method(message);
           }
-        };
+        }, "nodeMethod");
         return nodeMethod;
-      };
-      var createHmacOutputMethod = function(outputType, is2242) {
+      }, "nodeWrap");
+      var createHmacOutputMethod = /* @__PURE__ */ __name(function(outputType, is2242) {
         return function(key, message) {
           return new HmacSha256(key, is2242, true).update(message)[outputType]();
         };
-      };
-      var createHmacMethod = function(is2242) {
+      }, "createHmacOutputMethod");
+      var createHmacMethod = /* @__PURE__ */ __name(function(is2242) {
         var method2 = createHmacOutputMethod("hex", is2242);
         method2.create = function(key) {
           return new HmacSha256(key, is2242);
@@ -48877,7 +49649,7 @@ var require_sha2562 = __commonJS({
           method2[type] = createHmacOutputMethod(type, is2242);
         }
         return method2;
-      };
+      }, "createHmacMethod");
       function Sha256(is2242, sharedMemory) {
         if (sharedMemory) {
           blocks[0] = blocks[16] = blocks[1] = blocks[2] = blocks[3] = blocks[4] = blocks[5] = blocks[6] = blocks[7] = blocks[8] = blocks[9] = blocks[10] = blocks[11] = blocks[12] = blocks[13] = blocks[14] = blocks[15] = 0;
@@ -48909,6 +49681,7 @@ var require_sha2562 = __commonJS({
         this.first = true;
         this.is224 = is2242;
       }
+      __name(Sha256, "Sha256");
       Sha256.prototype.update = function(message) {
         if (this.finalized) {
           return;
@@ -49190,6 +49963,7 @@ var require_sha2562 = __commonJS({
         this.inner = true;
         this.sharedMemory = sharedMemory;
       }
+      __name(HmacSha256, "HmacSha256");
       HmacSha256.prototype = new Sha256();
       HmacSha256.prototype.finalize = function() {
         Sha256.prototype.finalize.call(this);
@@ -49231,12 +50005,15 @@ var require_convert2 = __commonJS({
     function bufferToInt(buffer) {
       return BigInteger2.fromBuffer(buffer);
     }
+    __name(bufferToInt, "bufferToInt");
     function intToBuffer(bigInteger) {
       return bigInteger.toBuffer(32);
     }
+    __name(intToBuffer, "intToBuffer");
     function hash(buffer) {
       return Buffer4.from(sha256.create().update(buffer).array());
     }
+    __name(hash, "hash");
     module2.exports = {
       bufferToInt,
       intToBuffer,
@@ -49271,28 +50048,34 @@ var require_math = __commonJS({
       const i = convert.bufferToInt(h);
       return i.mod(n);
     }
+    __name(deterministicGetK0, "deterministicGetK0");
     function isEven(pubKey) {
       return pubKey.affineY.mod(two).equals(zero);
     }
+    __name(isEven, "isEven");
     function getEvenKey(pubKey, privateKey) {
       if (isEven(pubKey)) {
         return privateKey.clone();
       }
       return n.subtract(privateKey);
     }
+    __name(getEvenKey, "getEvenKey");
     function getE(Rx, Px, m) {
       const hash = taggedHash("BIP0340/challenge", concat([Rx, Px, m]));
       return convert.bufferToInt(hash).mod(n);
     }
+    __name(getE, "getE");
     function getR(s, e, P) {
       const sG = G2.multiply(s);
       const eP = P.multiply(e);
       return sG.add(eP.negate());
     }
+    __name(getR, "getR");
     function taggedHash(tag, msg) {
       const tagHash = convert.hash(tag);
       return convert.hash(concat([tagHash, tagHash, Buffer4.from(msg)]));
     }
+    __name(taggedHash, "taggedHash");
     function liftX(Px) {
       const x = convert.bufferToInt(Px);
       const c = x.pow(three).add(seven).mod(p);
@@ -49307,6 +50090,7 @@ var require_math = __commonJS({
       check.checkPointExists(true, P);
       return P;
     }
+    __name(liftX, "liftX");
     function randomA() {
       let a = null;
       for (; ; ) {
@@ -49318,6 +50102,7 @@ var require_math = __commonJS({
         }
       }
     }
+    __name(randomA, "randomA");
     module2.exports = {
       deterministicGetK0,
       isEven,
@@ -49370,6 +50155,7 @@ var require_schnorr2 = __commonJS({
       const e = math.getE(Rx, Px, message);
       return concat([Rx, convert.intToBuffer(k.add(e.multiply(d)).mod(n))]);
     }
+    __name(sign2, "sign");
     function verify2(pubKey, message, signature) {
       check.checkVerifyParams(pubKey, message, signature);
       const P = math.liftX(pubKey);
@@ -49383,6 +50169,7 @@ var require_schnorr2 = __commonJS({
         throw new Error("signature verification failed");
       }
     }
+    __name(verify2, "verify");
     function batchVerify(pubKeys, messages, signatures) {
       check.checkBatchVerifyParams(pubKeys, messages, signatures);
       let leftSide = zero;
@@ -49410,6 +50197,7 @@ var require_schnorr2 = __commonJS({
         throw new Error("signature verification failed");
       }
     }
+    __name(batchVerify, "batchVerify");
     module2.exports = {
       sign: sign2,
       verify: verify2,
@@ -49435,12 +50223,14 @@ var require_mu_sig = __commonJS({
       check.checkPubKeyArr(pubKeys);
       return convert.hash(concat(pubKeys));
     }
+    __name(computeEll, "computeEll");
     function computeCoefficient(ell, idx) {
       const idxBuf = Buffer4.alloc(4);
       idxBuf.writeUInt32LE(idx);
       const data = concat([MUSIG_TAG, MUSIG_TAG, ell, idxBuf]);
       return convert.bufferToInt(convert.hash(data)).mod(n);
     }
+    __name(computeCoefficient, "computeCoefficient");
     function pubKeyCombine(pubKeys, pubKeyHash) {
       const ell = pubKeyHash || computeEll(pubKeys);
       let X = null;
@@ -49456,6 +50246,7 @@ var require_mu_sig = __commonJS({
       }
       return X;
     }
+    __name(pubKeyCombine, "pubKeyCombine");
     function sessionInitialize(sessionId, privateKey, message, pubKeyCombined, pkParity, ell, idx) {
       check.checkSessionParams(sessionId, privateKey, message, pubKeyCombined, ell);
       const session = {
@@ -49481,6 +50272,7 @@ var require_mu_sig = __commonJS({
       session.commitment = convert.hash(session.nonce);
       return session;
     }
+    __name(sessionInitialize, "sessionInitialize");
     function sessionNonceCombine(session, nonces) {
       check.checkNonceArr(nonces);
       let R = math.liftX(nonces[0]);
@@ -49490,6 +50282,7 @@ var require_mu_sig = __commonJS({
       session.combinedNonceParity = math.isEven(R);
       return convert.intToBuffer(R.affineX);
     }
+    __name(sessionNonceCombine, "sessionNonceCombine");
     function partialSign(session, message, nonceCombined, pubKeyCombined) {
       const e = math.getE(nonceCombined, pubKeyCombined, message);
       const sk = session.secretKey;
@@ -49499,6 +50292,7 @@ var require_mu_sig = __commonJS({
       }
       return sk.multiply(e).add(k).mod(n);
     }
+    __name(partialSign, "partialSign");
     function partialSigVerify(session, partialSig, nonceCombined, idx, pubKey, nonce) {
       let e = math.getE(nonceCombined, session.pubKeyCombined, session.message);
       const coefficient = computeCoefficient(session.ell, idx);
@@ -49516,6 +50310,7 @@ var require_mu_sig = __commonJS({
         throw new Error("partial signature verification failed");
       }
     }
+    __name(partialSigVerify, "partialSigVerify");
     function partialSigCombine(nonceCombined, partialSigs) {
       const R = math.liftX(nonceCombined);
       check.checkArray("partialSigs", partialSigs);
@@ -49526,6 +50321,7 @@ var require_mu_sig = __commonJS({
       }
       return concat([Rx, convert.intToBuffer(s)]);
     }
+    __name(partialSigCombine, "partialSigCombine");
     module2.exports = {
       computeEll,
       computeCoefficient,
@@ -49559,6 +50355,7 @@ var require_taproot = __commonJS({
       const Q = P.add(G2.multiply(tweak));
       return convert.intToBuffer(Q.affineX);
     }
+    __name(taprootConstruct, "taprootConstruct");
     module2.exports = {
       taprootConstruct
     };
@@ -49723,6 +50520,7 @@ var require_bignumber = __commonJS({
             x.c = [x.e = 0];
           }
         }
+        __name(BigNumber3, "BigNumber");
         BigNumber3.clone = clone2;
         BigNumber3.ROUND_UP = 0;
         BigNumber3.ROUND_DOWN = 1;
@@ -49974,6 +50772,7 @@ var require_bignumber = __commonJS({
             }
             return arr.reverse();
           }
+          __name(toBaseOut, "toBaseOut");
           return function(str, baseIn, baseOut, sign2, callerIsToString) {
             var alphabet, d, e, k, r, x, xc, y, i = str.indexOf("."), dp = DECIMAL_PLACES, rm = ROUNDING_MODE;
             if (i >= 0) {
@@ -50050,6 +50849,7 @@ var require_bignumber = __commonJS({
               x = [carry].concat(x);
             return x;
           }
+          __name(multiply, "multiply");
           function compare3(a, b, aL, bL) {
             var i, cmp;
             if (aL != bL) {
@@ -50064,6 +50864,7 @@ var require_bignumber = __commonJS({
             }
             return cmp;
           }
+          __name(compare3, "compare");
           function subtract(a, b, aL, base) {
             var i = 0;
             for (; aL--; ) {
@@ -50074,6 +50875,7 @@ var require_bignumber = __commonJS({
             for (; !a[0] && a.length > 1; a.splice(0, 1))
               ;
           }
+          __name(subtract, "subtract");
           return function(x, y, dp, rm, base) {
             var cmp, e, i, more, n, prod, prodL, q, qc, rem, remL, rem0, xi, xL, yc0, yL, yz, s = x.s == y.s ? 1 : -1, xc = x.c, yc = y.c;
             if (!xc || !xc[0] || !yc || !yc[0]) {
@@ -50230,6 +51032,7 @@ var require_bignumber = __commonJS({
           }
           return n.s < 0 && c0 ? "-" + str : str;
         }
+        __name(format, "format");
         function maxOrMin(args, n) {
           var k, y, i = 1, x = new BigNumber3(args[0]);
           for (; i < args.length; i++) {
@@ -50240,6 +51043,7 @@ var require_bignumber = __commonJS({
           }
           return x;
         }
+        __name(maxOrMin, "maxOrMin");
         function normalise(n, c, e) {
           var i = 1, j = c.length;
           for (; !c[--j]; c.pop())
@@ -50256,6 +51060,7 @@ var require_bignumber = __commonJS({
           }
           return n;
         }
+        __name(normalise, "normalise");
         parseNumeric = /* @__PURE__ */ function() {
           var basePrefix = /^(-?)0([xbo])(?=\w[\w.]*$)/i, dotAfter = /^([^.]+)\.$/, dotBefore = /^\.([^.]+)$/, isInfinityOrNaN = /^-?(Infinity|NaN)$/, whitespaceOrPlus = /^\s*\+(?=[\w.])|^\s+|\s+$/g;
           return function(x, str, isNum, b) {
@@ -50377,6 +51182,7 @@ var require_bignumber = __commonJS({
           }
           return x;
         }
+        __name(round, "round");
         function valueOf(n) {
           var str, e = n.e;
           if (e === null)
@@ -50385,6 +51191,7 @@ var require_bignumber = __commonJS({
           str = e <= TO_EXP_NEG || e >= TO_EXP_POS ? toExponential2(str, e) : toFixedPoint2(str, e, "0");
           return n.s < 0 ? "-" + str : str;
         }
+        __name(valueOf, "valueOf");
         P.absoluteValue = P.abs = function() {
           var x = new BigNumber3(this);
           if (x.s < 0)
@@ -50972,10 +51779,12 @@ var require_bignumber = __commonJS({
           BigNumber3.set(configObject);
         return BigNumber3;
       }
+      __name(clone2, "clone");
       function bitFloor2(n) {
         var i = n | 0;
         return n > 0 || n === i ? i : i - 1;
       }
+      __name(bitFloor2, "bitFloor");
       function coeffToString2(a) {
         var s, z, i = 1, j = a.length, r = a[0] + "";
         for (; i < j; ) {
@@ -50989,6 +51798,7 @@ var require_bignumber = __commonJS({
           ;
         return r.slice(0, j + 1 || 1);
       }
+      __name(coeffToString2, "coeffToString");
       function compare2(x, y) {
         var a, b, xc = x.c, yc = y.c, i = x.s, j = y.s, k = x.e, l = y.e;
         if (!i || !j)
@@ -51011,18 +51821,22 @@ var require_bignumber = __commonJS({
             return xc[i] > yc[i] ^ a ? 1 : -1;
         return k == l ? 0 : k > l ^ a ? 1 : -1;
       }
+      __name(compare2, "compare");
       function intCheck2(n, min, max, name) {
         if (n < min || n > max || n !== mathfloor2(n)) {
           throw Error(bignumberError2 + (name || "Argument") + (typeof n == "number" ? n < min || n > max ? " out of range: " : " not an integer: " : " not a primitive number: ") + String(n));
         }
       }
+      __name(intCheck2, "intCheck");
       function isOdd2(n) {
         var k = n.c.length - 1;
         return bitFloor2(n.e / LOG_BASE2) == k && n.c[k] % 2 != 0;
       }
+      __name(isOdd2, "isOdd");
       function toExponential2(str, e) {
         return (str.length > 1 ? str.charAt(0) + "." + str.slice(1) : str) + (e < 0 ? "e" : "e+") + e;
       }
+      __name(toExponential2, "toExponential");
       function toFixedPoint2(str, e, z) {
         var len, zs;
         if (e < 0) {
@@ -51041,6 +51855,7 @@ var require_bignumber = __commonJS({
         }
         return str;
       }
+      __name(toFixedPoint2, "toFixedPoint");
       BigNumber2 = clone2();
       BigNumber2["default"] = BigNumber2.BigNumber = BigNumber2;
       if (typeof define == "function" && define.amd) {
@@ -51293,38 +52108,38 @@ var require_dist3 = __commonJS({
       const OP_PUSHDATA1 = 76;
       const OP_PUSHDATA2 = 77;
       const OP_PUSHDATA4 = 78;
-      const PARSE_CHECK = (v, str) => {
+      const PARSE_CHECK = /* @__PURE__ */ __name((v, str) => {
         if (v) {
           throw Error(str);
         }
-      };
-      const extractU8 = () => {
+      }, "PARSE_CHECK");
+      const extractU8 = /* @__PURE__ */ __name(() => {
         const r = itObj.readUInt8(it);
         it += 1;
         return new bignumber_js_1.default(r);
-      };
-      const extractU16 = () => {
+      }, "extractU8");
+      const extractU16 = /* @__PURE__ */ __name(() => {
         const r = itObj.readUInt16LE(it);
         it += 2;
         return new bignumber_js_1.default(r);
-      };
-      const extractU32 = () => {
+      }, "extractU16");
+      const extractU32 = /* @__PURE__ */ __name(() => {
         const r = itObj.readUInt32LE(it);
         it += 4;
         return new bignumber_js_1.default(r);
-      };
-      const extractU64 = () => {
+      }, "extractU32");
+      const extractU64 = /* @__PURE__ */ __name(() => {
         const r1 = itObj.readUInt32LE(it);
         it += 4;
         const r2 = itObj.readUInt32LE(it);
         it += 4;
         return new bignumber_js_1.default(r2).multipliedBy(Math.pow(2, 32)).plus(r1);
-      };
+      }, "extractU64");
       PARSE_CHECK(itObj.length === 0, "scriptpubkey cannot be empty");
       PARSE_CHECK(itObj[it] !== OP_RETURN, "scriptpubkey not op_return");
       PARSE_CHECK(itObj.length < 10, "scriptpubkey too small");
       ++it;
-      const extractPushdata = () => {
+      const extractPushdata = /* @__PURE__ */ __name(() => {
         if (it === itObj.length) {
           return -1;
         }
@@ -51356,8 +52171,8 @@ var require_dist3 = __commonJS({
         }
         --it;
         return -1;
-      };
-      const bufferToBN = () => {
+      }, "extractPushdata");
+      const bufferToBN = /* @__PURE__ */ __name(() => {
         if (itObj.length === 1)
           return extractU8();
         if (itObj.length === 2)
@@ -51367,8 +52182,8 @@ var require_dist3 = __commonJS({
         if (itObj.length === 8)
           return extractU64();
         throw new Error("extraction of number from buffer failed");
-      };
-      const checkValidTokenId = (tokenId) => tokenId.length === 32;
+      }, "bufferToBN");
+      const checkValidTokenId = /* @__PURE__ */ __name((tokenId) => tokenId.length === 32, "checkValidTokenId");
       const chunks = [];
       for (let len = extractPushdata(); len >= 0; len = extractPushdata()) {
         const buf = itObj.slice(it, it + len);
@@ -51384,12 +52199,12 @@ var require_dist3 = __commonJS({
       PARSE_CHECK(it !== itObj.length, "trailing data");
       PARSE_CHECK(chunks.length === 0, "chunks empty");
       let cit = 0;
-      const CHECK_NEXT = () => {
+      const CHECK_NEXT = /* @__PURE__ */ __name(() => {
         ++cit;
         PARSE_CHECK(cit === chunks.length, "parsing ended early");
         it = 0;
         itObj = chunks[cit];
-      };
+      }, "CHECK_NEXT");
       CHECK_NEXT();
       const tokenTypeBuf = itObj.reverse();
       PARSE_CHECK(tokenTypeBuf.length !== 1 && tokenTypeBuf.length !== 2, "token_type string length must be 1 or 2");
@@ -51546,7 +52361,7 @@ var require_core = __commonJS({
           } catch (err) {
           }
         }
-        var cryptoSecureRandomInt = function() {
+        var cryptoSecureRandomInt = /* @__PURE__ */ __name(function() {
           if (crypto4) {
             if (typeof crypto4.getRandomValues === "function") {
               try {
@@ -51562,10 +52377,11 @@ var require_core = __commonJS({
             }
           }
           throw new Error("Native crypto module could not be used to get secure random number.");
-        };
+        }, "cryptoSecureRandomInt");
         var create2 = Object.create || /* @__PURE__ */ function() {
           function F() {
           }
+          __name(F, "F");
           return function(obj) {
             var subtype;
             F.prototype = obj;
@@ -52533,6 +53349,7 @@ var require_enc_utf16 = __commonJS({
         function swapEndian(word) {
           return word << 8 & 4278255360 | word >>> 8 & 16711935;
         }
+        __name(swapEndian, "swapEndian");
       })();
       return CryptoJS.enc.Utf16;
     });
@@ -52641,6 +53458,7 @@ var require_enc_base64 = __commonJS({
           }
           return WordArray.create(words, nBytes);
         }
+        __name(parseLoop, "parseLoop");
       })();
       return CryptoJS.enc.Base64;
     });
@@ -52760,6 +53578,7 @@ var require_enc_base64url = __commonJS({
           }
           return WordArray.create(words, nBytes);
         }
+        __name(parseLoop, "parseLoop");
       })();
       return CryptoJS.enc.Base64url;
     });
@@ -52925,18 +53744,22 @@ var require_md5 = __commonJS({
           var n = a + (b & c | ~b & d) + x + t;
           return (n << s | n >>> 32 - s) + b;
         }
+        __name(FF, "FF");
         function GG(a, b, c, d, x, s, t) {
           var n = a + (b & d | c & ~d) + x + t;
           return (n << s | n >>> 32 - s) + b;
         }
+        __name(GG, "GG");
         function HH(a, b, c, d, x, s, t) {
           var n = a + (b ^ c ^ d) + x + t;
           return (n << s | n >>> 32 - s) + b;
         }
+        __name(HH, "HH");
         function II(a, b, c, d, x, s, t) {
           var n = a + (c ^ (b | ~d)) + x + t;
           return (n << s | n >>> 32 - s) + b;
         }
+        __name(II, "II");
         C.MD5 = Hasher._createHelper(MD5);
         C.HmacMD5 = Hasher._createHmacHelper(MD5);
       })(Math);
@@ -53066,9 +53889,11 @@ var require_sha2563 = __commonJS({
             }
             return true;
           }
+          __name(isPrime, "isPrime");
           function getFractionalBits(n2) {
             return (n2 - (n2 | 0)) * 4294967296 | 0;
           }
+          __name(getFractionalBits, "getFractionalBits");
           var n = 2;
           var nPrime = 0;
           while (nPrime < 64) {
@@ -53225,6 +54050,7 @@ var require_sha5122 = __commonJS({
         function X64Word_create() {
           return X64Word.create.apply(X64Word, arguments);
         }
+        __name(X64Word_create, "X64Word_create");
         var K2 = [
           X64Word_create(1116352408, 3609767458),
           X64Word_create(1899447441, 602891725),
@@ -54180,21 +55006,27 @@ var require_ripemd160 = __commonJS({
         function f1(x, y, z) {
           return x ^ y ^ z;
         }
+        __name(f1, "f1");
         function f2(x, y, z) {
           return x & y | ~x & z;
         }
+        __name(f2, "f2");
         function f3(x, y, z) {
           return (x | ~y) ^ z;
         }
+        __name(f3, "f3");
         function f4(x, y, z) {
           return x & z | y & ~z;
         }
+        __name(f4, "f4");
         function f5(x, y, z) {
           return x ^ (y | ~z);
         }
+        __name(f5, "f5");
         function rotl(x, n) {
           return x << n | x >>> 32 - n;
         }
+        __name(rotl, "rotl");
         C.RIPEMD160 = Hasher._createHelper(RIPEMD160);
         C.HmacRIPEMD160 = Hasher._createHmacHelper(RIPEMD160);
       })(Math);
@@ -54653,6 +55485,7 @@ var require_cipher_core = __commonJS({
                 return SerializableCipher;
               }
             }
+            __name(selectCipherStrategy, "selectCipherStrategy");
             return function(cipher) {
               return {
                 encrypt: function(message, key, cfg) {
@@ -54773,6 +55606,7 @@ var require_cipher_core = __commonJS({
               words[offset + i] ^= block[i];
             }
           }
+          __name(xorBlock, "xorBlock");
           return CBC2;
         }();
         var C_pad = C.pad = {};
@@ -55188,6 +56022,7 @@ var require_mode_cfb = __commonJS({
             words[offset + i] ^= keystream[i];
           }
         }
+        __name(generateKeystreamAndEncrypt, "generateKeystreamAndEncrypt");
         return CFB;
       }();
       return CryptoJS.mode.CFB;
@@ -55278,12 +56113,14 @@ var require_mode_ctr_gladman = __commonJS({
           }
           return word;
         }
+        __name(incWord, "incWord");
         function incCounter(counter) {
           if ((counter[0] = incWord(counter[0])) === 0) {
             counter[1] = incWord(counter[1]);
           }
           return counter;
         }
+        __name(incCounter, "incCounter");
         var Encryptor = CTRGladman.Encryptor = CTRGladman.extend({
           processBlock: function(words, offset) {
             var cipher = this._cipher;
@@ -56477,11 +57314,13 @@ var require_tripledes = __commonJS({
           this._rBlock ^= t;
           this._lBlock ^= t << offset;
         }
+        __name(exchangeLR, "exchangeLR");
         function exchangeRL(offset, mask) {
           var t = (this._rBlock >>> offset ^ this._lBlock) & mask;
           this._lBlock ^= t;
           this._rBlock ^= t << offset;
         }
+        __name(exchangeRL, "exchangeRL");
         C.DES = BlockCipher._createHelper(DES);
         var TripleDES = C_algo.TripleDES = BlockCipher.extend({
           _doReset: function() {
@@ -56577,6 +57416,7 @@ var require_rc4 = __commonJS({
           this._j = j;
           return keystreamWord;
         }
+        __name(generateKeystreamWord, "generateKeystreamWord");
         C.RC4 = StreamCipher._createHelper(RC4);
         var RC4Drop = C_algo.RC4Drop = RC4.extend({
           /**
@@ -56723,6 +57563,7 @@ var require_rabbit = __commonJS({
           X[6] = G2[6] + (G2[5] << 16 | G2[5] >>> 16) + (G2[4] << 16 | G2[4] >>> 16) | 0;
           X[7] = G2[7] + (G2[6] << 8 | G2[6] >>> 24) + G2[5] | 0;
         }
+        __name(nextState, "nextState");
         C.Rabbit = StreamCipher._createHelper(Rabbit);
       })();
       return CryptoJS.Rabbit;
@@ -56849,6 +57690,7 @@ var require_rabbit_legacy = __commonJS({
           X[6] = G2[6] + (G2[5] << 16 | G2[5] >>> 16) + (G2[4] << 16 | G2[4] >>> 16) | 0;
           X[7] = G2[7] + (G2[6] << 8 | G2[6] >>> 24) + G2[5] | 0;
         }
+        __name(nextState, "nextState");
         C.RabbitLegacy = StreamCipher._createHelper(RabbitLegacy);
       })();
       return CryptoJS.RabbitLegacy;
@@ -57942,6 +58784,7 @@ var require_blowfish = __commonJS({
           y = y + ctx.sbox[3][d];
           return y;
         }
+        __name(F, "F");
         function BlowFish_Encrypt(ctx, left, right) {
           let Xl = left;
           let Xr = right;
@@ -57960,6 +58803,7 @@ var require_blowfish = __commonJS({
           Xl = Xl ^ ctx.pbox[N + 1];
           return { left: Xl, right: Xr };
         }
+        __name(BlowFish_Encrypt, "BlowFish_Encrypt");
         function BlowFish_Decrypt(ctx, left, right) {
           let Xl = left;
           let Xr = right;
@@ -57978,6 +58822,7 @@ var require_blowfish = __commonJS({
           Xl = Xl ^ ctx.pbox[0];
           return { left: Xl, right: Xr };
         }
+        __name(BlowFish_Decrypt, "BlowFish_Decrypt");
         function BlowFishInit(ctx, key, keysize) {
           for (let Row = 0; Row < 4; Row++) {
             ctx.sbox[Row] = [];
@@ -58014,6 +58859,7 @@ var require_blowfish = __commonJS({
           }
           return true;
         }
+        __name(BlowFishInit, "BlowFishInit");
         var Blowfish = C_algo.Blowfish = BlockCipher.extend({
           _doReset: function() {
             if (this._keyPriorReset === this._key) {
@@ -58070,6 +58916,7 @@ var require_eventemitter3 = __commonJS({
     var prefix = "~";
     function Events() {
     }
+    __name(Events, "Events");
     if (Object.create) {
       Events.prototype = /* @__PURE__ */ Object.create(null);
       if (!new Events().__proto__)
@@ -58080,6 +58927,7 @@ var require_eventemitter3 = __commonJS({
       this.context = context;
       this.once = once || false;
     }
+    __name(EE, "EE");
     function addListener(emitter, event, fn, context, once) {
       if (typeof fn !== "function") {
         throw new TypeError("The listener must be a function");
@@ -58093,17 +58941,20 @@ var require_eventemitter3 = __commonJS({
         emitter._events[evt] = [emitter._events[evt], listener];
       return emitter;
     }
+    __name(addListener, "addListener");
     function clearEvent(emitter, evt) {
       if (--emitter._eventsCount === 0)
         emitter._events = new Events();
       else
         delete emitter._events[evt];
     }
+    __name(clearEvent, "clearEvent");
     function EventEmitter3() {
       this._events = new Events();
       this._eventsCount = 0;
     }
-    EventEmitter3.prototype.eventNames = function eventNames() {
+    __name(EventEmitter3, "EventEmitter");
+    EventEmitter3.prototype.eventNames = /* @__PURE__ */ __name(function eventNames() {
       var names = [], events, name;
       if (this._eventsCount === 0)
         return names;
@@ -58115,8 +58966,8 @@ var require_eventemitter3 = __commonJS({
         return names.concat(Object.getOwnPropertySymbols(events));
       }
       return names;
-    };
-    EventEmitter3.prototype.listeners = function listeners(event) {
+    }, "eventNames");
+    EventEmitter3.prototype.listeners = /* @__PURE__ */ __name(function listeners(event) {
       var evt = prefix ? prefix + event : event, handlers = this._events[evt];
       if (!handlers)
         return [];
@@ -58126,16 +58977,16 @@ var require_eventemitter3 = __commonJS({
         ee[i] = handlers[i].fn;
       }
       return ee;
-    };
-    EventEmitter3.prototype.listenerCount = function listenerCount(event) {
+    }, "listeners");
+    EventEmitter3.prototype.listenerCount = /* @__PURE__ */ __name(function listenerCount(event) {
       var evt = prefix ? prefix + event : event, listeners = this._events[evt];
       if (!listeners)
         return 0;
       if (listeners.fn)
         return 1;
       return listeners.length;
-    };
-    EventEmitter3.prototype.emit = function emit(event, a1, a2, a3, a4, a5) {
+    }, "listenerCount");
+    EventEmitter3.prototype.emit = /* @__PURE__ */ __name(function emit(event, a1, a2, a3, a4, a5) {
       var evt = prefix ? prefix + event : event;
       if (!this._events[evt])
         return false;
@@ -58189,14 +59040,14 @@ var require_eventemitter3 = __commonJS({
         }
       }
       return true;
-    };
-    EventEmitter3.prototype.on = function on(event, fn, context) {
+    }, "emit");
+    EventEmitter3.prototype.on = /* @__PURE__ */ __name(function on(event, fn, context) {
       return addListener(this, event, fn, context, false);
-    };
-    EventEmitter3.prototype.once = function once(event, fn, context) {
+    }, "on");
+    EventEmitter3.prototype.once = /* @__PURE__ */ __name(function once(event, fn, context) {
       return addListener(this, event, fn, context, true);
-    };
-    EventEmitter3.prototype.removeListener = function removeListener(event, fn, context, once) {
+    }, "once");
+    EventEmitter3.prototype.removeListener = /* @__PURE__ */ __name(function removeListener(event, fn, context, once) {
       var evt = prefix ? prefix + event : event;
       if (!this._events[evt])
         return this;
@@ -58221,8 +59072,8 @@ var require_eventemitter3 = __commonJS({
           clearEvent(this, evt);
       }
       return this;
-    };
-    EventEmitter3.prototype.removeAllListeners = function removeAllListeners(event) {
+    }, "removeListener");
+    EventEmitter3.prototype.removeAllListeners = /* @__PURE__ */ __name(function removeAllListeners(event) {
       var evt;
       if (event) {
         evt = prefix ? prefix + event : event;
@@ -58233,7 +59084,7 @@ var require_eventemitter3 = __commonJS({
         this._eventsCount = 0;
       }
       return this;
-    };
+    }, "removeAllListeners");
     EventEmitter3.prototype.off = EventEmitter3.prototype.removeListener;
     EventEmitter3.prototype.addListener = EventEmitter3.prototype.on;
     EventEmitter3.prefixed = prefix;
@@ -58267,6 +59118,7 @@ var require_retry_operation = __commonJS({
         this._cachedTimeouts = this._timeouts.slice(0);
       }
     }
+    __name(RetryOperation, "RetryOperation");
     module2.exports = RetryOperation;
     RetryOperation.prototype.reset = function() {
       this._attempts = 1;
@@ -58442,7 +59294,7 @@ var require_retry = __commonJS({
       for (var i = 0; i < methods.length; i++) {
         var method2 = methods[i];
         var original = obj[method2];
-        obj[method2] = function retryWrapper(original2) {
+        obj[method2] = (/* @__PURE__ */ __name(function retryWrapper(original2) {
           var op = exports2.operation(options);
           var args = Array.prototype.slice.call(arguments, 1);
           var callback = args.pop();
@@ -58458,7 +59310,7 @@ var require_retry = __commonJS({
           op.attempt(function() {
             original2.apply(obj, args);
           });
-        }.bind(obj, original);
+        }, "retryWrapper")).bind(obj, original);
         obj[method2].options = options;
       }
     };
@@ -58481,19 +59333,20 @@ module.exports = __toCommonJS(minimal_slp_wallet_exports);
 
 // node_modules/axios/lib/helpers/bind.js
 function bind(fn, thisArg) {
-  return function wrap() {
+  return /* @__PURE__ */ __name(function wrap() {
     return fn.apply(thisArg, arguments);
-  };
+  }, "wrap");
 }
+__name(bind, "bind");
 
 // node_modules/axios/lib/utils.js
 var { toString } = Object.prototype;
 var { getPrototypeOf } = Object;
 var { iterator, toStringTag } = Symbol;
 var hasOwnProperty = (({ hasOwnProperty: hasOwnProperty2 }) => (obj, prop) => hasOwnProperty2.call(obj, prop))(Object.prototype);
-var isUnsafeObjectKey = (prop) => typeof prop === "string" && (prop === "__proto__" || prop === "constructor" || prop === "prototype");
-var isPrototypeBoundary = (obj, prototype2, source) => obj === Object.prototype || !source && prototype2 === null;
-var isSafeAndFullyMutable = (obj) => {
+var isUnsafeObjectKey = /* @__PURE__ */ __name((prop) => typeof prop === "string" && (prop === "__proto__" || prop === "constructor" || prop === "prototype"), "isUnsafeObjectKey");
+var isPrototypeBoundary = /* @__PURE__ */ __name((obj, prototype2, source) => obj === Object.prototype || !source && prototype2 === null, "isPrototypeBoundary");
+var isSafeAndFullyMutable = /* @__PURE__ */ __name((obj) => {
   if (!Object.isExtensible(obj)) {
     return false;
   }
@@ -58508,8 +59361,8 @@ var isSafeAndFullyMutable = (obj) => {
     const descriptor = Object.getOwnPropertyDescriptor(obj, prop);
     return !!descriptor && descriptor.configurable && descriptor.writable === true;
   });
-};
-var hasOwnInPrototypeChain = (thing, prop) => {
+}, "isSafeAndFullyMutable");
+var hasOwnInPrototypeChain = /* @__PURE__ */ __name((thing, prop) => {
   let obj = thing;
   const seen = [];
   while (obj != null) {
@@ -58527,9 +59380,9 @@ var hasOwnInPrototypeChain = (thing, prop) => {
     obj = prototype2;
   }
   return false;
-};
-var getSafeProp = (obj, prop) => obj != null && hasOwnInPrototypeChain(obj, prop) ? obj[prop] : void 0;
-var toSafeFlatObject = (thing) => {
+}, "hasOwnInPrototypeChain");
+var getSafeProp = /* @__PURE__ */ __name((obj, prop) => obj != null && hasOwnInPrototypeChain(obj, prop) ? obj[prop] : void 0, "getSafeProp");
+var toSafeFlatObject = /* @__PURE__ */ __name((thing) => {
   if (thing == null || typeof thing !== "object" && typeof thing !== "function") {
     return thing;
   }
@@ -58566,21 +59419,22 @@ var toSafeFlatObject = (thing) => {
     current = prototype2;
   }
   return result;
-};
+}, "toSafeFlatObject");
 var kindOf = /* @__PURE__ */ ((cache) => (thing) => {
   const str = toString.call(thing);
   return cache[str] || (cache[str] = str.slice(8, -1).toLowerCase());
 })(/* @__PURE__ */ Object.create(null));
-var kindOfTest = (type) => {
+var kindOfTest = /* @__PURE__ */ __name((type) => {
   type = type.toLowerCase();
   return (thing) => kindOf(thing) === type;
-};
-var typeOfTest = (type) => (thing) => typeof thing === type;
+}, "kindOfTest");
+var typeOfTest = /* @__PURE__ */ __name((type) => (thing) => typeof thing === type, "typeOfTest");
 var { isArray } = Array;
 var isUndefined = typeOfTest("undefined");
 function isBuffer(val) {
   return val !== null && !isUndefined(val) && val.constructor !== null && !isUndefined(val.constructor) && isFunction(val.constructor.isBuffer) && val.constructor.isBuffer(val);
 }
+__name(isBuffer, "isBuffer");
 var isArrayBuffer = kindOfTest("ArrayBuffer");
 function isArrayBufferView(val) {
   let result;
@@ -58591,12 +59445,13 @@ function isArrayBufferView(val) {
   }
   return result;
 }
+__name(isArrayBufferView, "isArrayBufferView");
 var isString = typeOfTest("string");
 var isFunction = typeOfTest("function");
 var isNumber = typeOfTest("number");
-var isObject = (thing) => thing !== null && typeof thing === "object";
-var isBoolean = (thing) => thing === true || thing === false;
-var isPlainObject = (val) => {
+var isObject = /* @__PURE__ */ __name((thing) => thing !== null && typeof thing === "object", "isObject");
+var isBoolean = /* @__PURE__ */ __name((thing) => thing === true || thing === false, "isBoolean");
+var isPlainObject = /* @__PURE__ */ __name((val) => {
   if (!isObject(val)) {
     return false;
   }
@@ -58605,8 +59460,8 @@ var isPlainObject = (val) => {
   // evidence the value is tagged/iterable, while ignoring members reachable
   // only through shared or terminal prototype boundaries.
   !hasOwnInPrototypeChain(val, toStringTag) && !hasOwnInPrototypeChain(val, iterator);
-};
-var isEmptyObject = (val) => {
+}, "isPlainObject");
+var isEmptyObject = /* @__PURE__ */ __name((val) => {
   if (!isObject(val) || isBuffer(val)) {
     return false;
   }
@@ -58615,17 +59470,17 @@ var isEmptyObject = (val) => {
   } catch (e) {
     return false;
   }
-};
+}, "isEmptyObject");
 var isDate = kindOfTest("Date");
 var isFile = kindOfTest("File");
-var isReactNativeBlob = (value) => {
+var isReactNativeBlob = /* @__PURE__ */ __name((value) => {
   return !!(value && typeof value.uri !== "undefined");
-};
-var isReactNative = (formData) => formData && typeof formData.getParts !== "undefined";
+}, "isReactNativeBlob");
+var isReactNative = /* @__PURE__ */ __name((formData) => formData && typeof formData.getParts !== "undefined", "isReactNative");
 var isBlob = kindOfTest("Blob");
 var isFileList = kindOfTest("FileList");
 var isSet = kindOfTest("Set");
-var isStream = (val) => isObject(val) && isFunction(val.pipe);
+var isStream = /* @__PURE__ */ __name((val) => isObject(val) && isFunction(val.pipe), "isStream");
 function getGlobal() {
   if (typeof globalThis !== "undefined")
     return globalThis;
@@ -58637,9 +59492,10 @@ function getGlobal() {
     return global;
   return {};
 }
+__name(getGlobal, "getGlobal");
 var G = getGlobal();
 var FormDataCtor = typeof G.FormData !== "undefined" ? G.FormData : void 0;
-var isFormData = (thing) => {
+var isFormData = /* @__PURE__ */ __name((thing) => {
   if (!thing)
     return false;
   if (FormDataCtor && thing instanceof FormDataCtor)
@@ -58652,7 +59508,7 @@ var isFormData = (thing) => {
   const kind = kindOf(thing);
   return kind === "formdata" || // detect form-data instance
   kind === "object" && isFunction(thing.toString) && thing.toString() === "[object FormData]";
-};
+}, "isFormData");
 var isURLSearchParams = kindOfTest("URLSearchParams");
 var [isReadableStream, isRequest, isResponse, isHeaders] = [
   "ReadableStream",
@@ -58660,9 +59516,9 @@ var [isReadableStream, isRequest, isResponse, isHeaders] = [
   "Response",
   "Headers"
 ].map(kindOfTest);
-var trim = (str) => {
+var trim = /* @__PURE__ */ __name((str) => {
   return str.trim ? str.trim() : str.replace(/^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g, "");
-};
+}, "trim");
 function forEach(obj, fn, { allOwnKeys = false } = {}) {
   if (obj === null || typeof obj === "undefined") {
     return;
@@ -58689,6 +59545,7 @@ function forEach(obj, fn, { allOwnKeys = false } = {}) {
     }
   }
 }
+__name(forEach, "forEach");
 function findKey(obj, key) {
   if (isBuffer(obj)) {
     return null;
@@ -58705,16 +59562,17 @@ function findKey(obj, key) {
   }
   return null;
 }
+__name(findKey, "findKey");
 var _global = (() => {
   if (typeof globalThis !== "undefined")
     return globalThis;
   return typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : global;
 })();
-var isContextDefined = (context) => !isUndefined(context) && context !== _global;
+var isContextDefined = /* @__PURE__ */ __name((context) => !isUndefined(context) && context !== _global, "isContextDefined");
 function merge(...objs) {
   const { caseless, skipUndefined } = isContextDefined(this) && this || {};
   const result = {};
-  const assignValue = (val, key) => {
+  const assignValue = /* @__PURE__ */ __name((val, key) => {
     if (key === "__proto__" || key === "constructor" || key === "prototype") {
       return;
     }
@@ -58729,7 +59587,7 @@ function merge(...objs) {
     } else if (!skipUndefined || !isUndefined(val)) {
       result[targetKey] = val;
     }
-  };
+  }, "assignValue");
   for (let i = 0, l = objs.length; i < l; i++) {
     const source = objs[i];
     if (!source || isBuffer(source)) {
@@ -58749,7 +59607,8 @@ function merge(...objs) {
   }
   return result;
 }
-var extend = (a, b, thisArg, { allOwnKeys } = {}) => {
+__name(merge, "merge");
+var extend = /* @__PURE__ */ __name((a, b, thisArg, { allOwnKeys } = {}) => {
   forEach(
     b,
     (val, key) => {
@@ -58776,14 +59635,14 @@ var extend = (a, b, thisArg, { allOwnKeys } = {}) => {
     { allOwnKeys }
   );
   return a;
-};
-var stripBOM = (content) => {
+}, "extend");
+var stripBOM = /* @__PURE__ */ __name((content) => {
   if (content.charCodeAt(0) === 65279) {
     content = content.slice(1);
   }
   return content;
-};
-var inherits = (constructor, superConstructor, props, descriptors) => {
+}, "stripBOM");
+var inherits = /* @__PURE__ */ __name((constructor, superConstructor, props, descriptors) => {
   constructor.prototype = Object.create(superConstructor.prototype, descriptors);
   Object.defineProperty(constructor.prototype, "constructor", {
     __proto__: null,
@@ -58797,8 +59656,8 @@ var inherits = (constructor, superConstructor, props, descriptors) => {
     value: superConstructor.prototype
   });
   props && Object.assign(constructor.prototype, props);
-};
-var toFlatObject = (sourceObj, destObj, filter2, propFilter) => {
+}, "inherits");
+var toFlatObject = /* @__PURE__ */ __name((sourceObj, destObj, filter2, propFilter) => {
   let props;
   let i;
   let prop;
@@ -58819,8 +59678,8 @@ var toFlatObject = (sourceObj, destObj, filter2, propFilter) => {
     sourceObj = filter2 !== false && getPrototypeOf(sourceObj);
   } while (sourceObj && (!filter2 || filter2(sourceObj, destObj)) && sourceObj !== Object.prototype);
   return destObj;
-};
-var endsWith = (str, searchString, position) => {
+}, "toFlatObject");
+var endsWith = /* @__PURE__ */ __name((str, searchString, position) => {
   str = String(str);
   if (position === void 0 || position > str.length) {
     position = str.length;
@@ -58828,8 +59687,8 @@ var endsWith = (str, searchString, position) => {
   position -= searchString.length;
   const lastIndex = str.indexOf(searchString, position);
   return lastIndex !== -1 && lastIndex === position;
-};
-var toArray = (thing) => {
+}, "endsWith");
+var toArray = /* @__PURE__ */ __name((thing) => {
   if (!thing)
     return null;
   if (isArray(thing))
@@ -58842,13 +59701,13 @@ var toArray = (thing) => {
     arr[i] = thing[i];
   }
   return arr;
-};
+}, "toArray");
 var isTypedArray = /* @__PURE__ */ ((TypedArray) => {
   return (thing) => {
     return TypedArray && thing instanceof TypedArray;
   };
 })(typeof Uint8Array !== "undefined" && getPrototypeOf(Uint8Array));
-var forEachEntry = (obj, fn) => {
+var forEachEntry = /* @__PURE__ */ __name((obj, fn) => {
   const generator = obj && obj[iterator];
   const _iterator = generator.call(obj);
   let result;
@@ -58856,24 +59715,24 @@ var forEachEntry = (obj, fn) => {
     const pair = result.value;
     fn.call(obj, pair[0], pair[1]);
   }
-};
-var matchAll = (regExp, str) => {
+}, "forEachEntry");
+var matchAll = /* @__PURE__ */ __name((regExp, str) => {
   let matches;
   const arr = [];
   while ((matches = regExp.exec(str)) !== null) {
     arr.push(matches);
   }
   return arr;
-};
+}, "matchAll");
 var isHTMLForm = kindOfTest("HTMLFormElement");
-var toCamelCase = (str) => {
-  return str.toLowerCase().replace(/[-_\s]([a-z\d])(\w*)/g, function replacer(m, p1, p2) {
+var toCamelCase = /* @__PURE__ */ __name((str) => {
+  return str.toLowerCase().replace(/[-_\s]([a-z\d])(\w*)/g, /* @__PURE__ */ __name(function replacer(m, p1, p2) {
     return p1.toUpperCase() + p2;
-  });
-};
+  }, "replacer"));
+}, "toCamelCase");
 var { propertyIsEnumerable } = Object.prototype;
 var isRegExp = kindOfTest("RegExp");
-var reduceDescriptors = (obj, reducer) => {
+var reduceDescriptors = /* @__PURE__ */ __name((obj, reducer) => {
   const descriptors = Object.getOwnPropertyDescriptors(obj);
   const reducedDescriptors = {};
   forEach(descriptors, (descriptor, name) => {
@@ -58883,8 +59742,8 @@ var reduceDescriptors = (obj, reducer) => {
     }
   });
   Object.defineProperties(obj, reducedDescriptors);
-};
-var freezeMethods = (obj) => {
+}, "reduceDescriptors");
+var freezeMethods = /* @__PURE__ */ __name((obj) => {
   reduceDescriptors(obj, (descriptor, name) => {
     if (isFunction(obj) && ["arguments", "caller", "callee"].includes(name)) {
       return false;
@@ -58903,28 +59762,29 @@ var freezeMethods = (obj) => {
       };
     }
   });
-};
-var toObjectSet = (arrayOrString, delimiter) => {
+}, "freezeMethods");
+var toObjectSet = /* @__PURE__ */ __name((arrayOrString, delimiter) => {
   const obj = {};
-  const define2 = (arr) => {
+  const define2 = /* @__PURE__ */ __name((arr) => {
     arr.forEach((value) => {
       obj[value] = true;
     });
-  };
+  }, "define");
   isArray(arrayOrString) ? define2(arrayOrString) : define2(String(arrayOrString).split(delimiter));
   return obj;
-};
-var noop = () => {
-};
-var toFiniteNumber = (value, defaultValue) => {
+}, "toObjectSet");
+var noop = /* @__PURE__ */ __name(() => {
+}, "noop");
+var toFiniteNumber = /* @__PURE__ */ __name((value, defaultValue) => {
   return value != null && Number.isFinite(value = +value) ? value : defaultValue;
-};
+}, "toFiniteNumber");
 function isSpecCompliantForm(thing) {
   return !!(thing && isFunction(thing.append) && thing[toStringTag] === "FormData" && thing[iterator]);
 }
-var toJSONObject = (obj) => {
+__name(isSpecCompliantForm, "isSpecCompliantForm");
+var toJSONObject = /* @__PURE__ */ __name((obj) => {
   const visited = /* @__PURE__ */ new WeakSet();
-  const visit = (source) => {
+  const visit = /* @__PURE__ */ __name((source) => {
     if (isObject(source)) {
       if (visited.has(source)) {
         return;
@@ -58953,11 +59813,11 @@ var toJSONObject = (obj) => {
       }
     }
     return source;
-  };
+  }, "visit");
   return visit(obj);
-};
+}, "toJSONObject");
 var isAsyncFn = kindOfTest("AsyncFunction");
-var isThenable = (thing) => thing && (isObject(thing) || isFunction(thing)) && isFunction(thing.then) && isFunction(thing.catch);
+var isThenable = /* @__PURE__ */ __name((thing) => thing && (isObject(thing) || isFunction(thing)) && isFunction(thing.then) && isFunction(thing.catch), "isThenable");
 var _setImmediate = ((setImmediateSupported, postMessageSupported) => {
   if (setImmediateSupported) {
     return setImmediate;
@@ -58979,8 +59839,8 @@ var _setImmediate = ((setImmediateSupported, postMessageSupported) => {
   })(`axios@${Math.random()}`, []) : (cb) => setTimeout(cb);
 })(typeof setImmediate === "function", isFunction(_global.postMessage));
 var asap = typeof queueMicrotask !== "undefined" ? queueMicrotask.bind(_global) : typeof process !== "undefined" && process.nextTick || _setImmediate;
-var isIterable = (thing) => thing != null && isFunction(thing[iterator]);
-var isSafeIterable = (thing) => thing != null && hasOwnInPrototypeChain(thing, iterator) && isIterable(thing);
+var isIterable = /* @__PURE__ */ __name((thing) => thing != null && isFunction(thing[iterator]), "isIterable");
+var isSafeIterable = /* @__PURE__ */ __name((thing) => thing != null && hasOwnInPrototypeChain(thing, iterator) && isIterable(thing), "isSafeIterable");
 var utils_default = {
   isArray,
   isArrayBuffer,
@@ -59068,12 +59928,12 @@ var ignoreDuplicateOf = utils_default.toObjectSet([
   "retry-after",
   "user-agent"
 ]);
-var parseHeaders_default = (rawHeaders) => {
+var parseHeaders_default = /* @__PURE__ */ __name((rawHeaders) => {
   const parsed = {};
   let key;
   let val;
   let i;
-  rawHeaders && rawHeaders.split("\n").forEach(function parser(line) {
+  rawHeaders && rawHeaders.split("\n").forEach(/* @__PURE__ */ __name(function parser(line) {
     i = line.indexOf(":");
     key = line.substring(0, i).trim().toLowerCase();
     val = line.substring(i + 1).trim();
@@ -59090,9 +59950,9 @@ var parseHeaders_default = (rawHeaders) => {
     } else {
       parsed[key] = hasKey ? parsed[key] + ", " + val : val;
     }
-  });
+  }, "parser"));
   return parsed;
-};
+}, "default");
 
 // node_modules/axios/lib/helpers/sanitizeHeaderValue.js
 function trimSPorHTAB(str) {
@@ -59114,6 +59974,7 @@ function trimSPorHTAB(str) {
   }
   return start === 0 && end === str.length ? str : str.slice(start, end);
 }
+__name(trimSPorHTAB, "trimSPorHTAB");
 var INVALID_UNICODE_HEADER_VALUE_CHARS = new RegExp("[\\u0000-\\u0008\\u000a-\\u001f\\u007f]+", "g");
 var INVALID_BYTE_STRING_HEADER_VALUE_CHARS = new RegExp("[^\\u0009\\u0020-\\u007e\\u0080-\\u00ff]+", "g");
 function sanitizeValue(value, invalidChars) {
@@ -59122,8 +59983,9 @@ function sanitizeValue(value, invalidChars) {
   }
   return trimSPorHTAB(String(value).replace(invalidChars, ""));
 }
-var sanitizeHeaderValue = (value) => sanitizeValue(value, INVALID_UNICODE_HEADER_VALUE_CHARS);
-var sanitizeByteStringHeaderValue = (value) => sanitizeValue(value, INVALID_BYTE_STRING_HEADER_VALUE_CHARS);
+__name(sanitizeValue, "sanitizeValue");
+var sanitizeHeaderValue = /* @__PURE__ */ __name((value) => sanitizeValue(value, INVALID_UNICODE_HEADER_VALUE_CHARS), "sanitizeHeaderValue");
+var sanitizeByteStringHeaderValue = /* @__PURE__ */ __name((value) => sanitizeValue(value, INVALID_BYTE_STRING_HEADER_VALUE_CHARS), "sanitizeByteStringHeaderValue");
 function toByteStringHeaderObject(headers) {
   const byteStringHeaders = /* @__PURE__ */ Object.create(null);
   utils_default.forEach(headers.toJSON(), (value, header) => {
@@ -59131,18 +59993,21 @@ function toByteStringHeaderObject(headers) {
   });
   return byteStringHeaders;
 }
+__name(toByteStringHeaderObject, "toByteStringHeaderObject");
 
 // node_modules/axios/lib/core/AxiosHeaders.js
 var $internals = Symbol("internals");
 function normalizeHeader(header) {
   return header && String(header).trim().toLowerCase();
 }
+__name(normalizeHeader, "normalizeHeader");
 function normalizeValue(value) {
   if (value === false || value == null) {
     return value;
   }
   return utils_default.isArray(value) ? value.map(normalizeValue) : sanitizeHeaderValue(String(value));
 }
+__name(normalizeValue, "normalizeValue");
 function parseTokens(str) {
   const tokens = /* @__PURE__ */ Object.create(null);
   const tokensRE = /([^\s,;=]+)\s*(?:=\s*([^,;]+))?/g;
@@ -59152,6 +60017,7 @@ function parseTokens(str) {
   }
   return tokens;
 }
+__name(parseTokens, "parseTokens");
 var parameterNameRE = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/;
 function trimOWS(value) {
   let start = 0;
@@ -59172,6 +60038,7 @@ function trimOWS(value) {
   }
   return start === 0 && end === value.length ? value : value.slice(start, end);
 }
+__name(trimOWS, "trimOWS");
 function decodeQuotedString(value) {
   const last = value.length - 1;
   if (last < 1 || value.charCodeAt(0) !== 34 || value.charCodeAt(last) !== 34) {
@@ -59193,6 +60060,7 @@ function decodeQuotedString(value) {
   }
   return decoded;
 }
+__name(decodeQuotedString, "decodeQuotedString");
 function parseParameters(value) {
   const parameters = /* @__PURE__ */ Object.create(null);
   const str = String(value);
@@ -59216,6 +60084,7 @@ function parseParameters(value) {
     const parameterValue = trimOWS(part.slice(equals + 1));
     parameters[normalizedName] = decodeQuotedString(parameterValue);
   }
+  __name(parseParameter, "parseParameter");
   for (let i = 0; i < str.length; i++) {
     const code = str.charCodeAt(i);
     if (quoted) {
@@ -59236,7 +60105,8 @@ function parseParameters(value) {
   parseParameter(str.length);
   return parameters;
 }
-var isValidHeaderName = (str) => /^[-_a-zA-Z0-9^`|~,!#$%&'*+.]+$/.test(str.trim());
+__name(parseParameters, "parseParameters");
+var isValidHeaderName = /* @__PURE__ */ __name((str) => /^[-_a-zA-Z0-9^`|~,!#$%&'*+.]+$/.test(str.trim()), "isValidHeaderName");
 function matchHeaderValue(context, value, header, filter2, isHeaderNameFilter) {
   if (utils_default.isFunction(filter2)) {
     return filter2.call(this, value, header);
@@ -59253,11 +60123,13 @@ function matchHeaderValue(context, value, header, filter2, isHeaderNameFilter) {
     return filter2.test(value);
   }
 }
+__name(matchHeaderValue, "matchHeaderValue");
 function formatHeader(header) {
   return header.trim().toLowerCase().replace(/([a-z\d])(\w*)/g, (w, char, str) => {
     return char.toUpperCase() + str;
   });
 }
+__name(formatHeader, "formatHeader");
 function buildAccessors(obj, header) {
   const accessorName = utils_default.toCamelCase(" " + header);
   ["get", "set", "has"].forEach((methodName) => {
@@ -59272,7 +60144,11 @@ function buildAccessors(obj, header) {
     });
   });
 }
+__name(buildAccessors, "buildAccessors");
 var AxiosHeaders = class {
+  static {
+    __name(this, "AxiosHeaders");
+  }
   constructor(headers) {
     headers && this.set(headers);
   }
@@ -59288,7 +60164,8 @@ var AxiosHeaders = class {
         self2[key || _header] = normalizeValue(_value);
       }
     }
-    const setHeaders = (headers, _rewrite) => utils_default.forEach(headers, (_value, _header) => setHeader(_value, _header, _rewrite));
+    __name(setHeader, "setHeader");
+    const setHeaders = /* @__PURE__ */ __name((headers, _rewrite) => utils_default.forEach(headers, (_value, _header) => setHeader(_value, _header, _rewrite)), "setHeaders");
     if (utils_default.isPlainObject(header) || header instanceof this.constructor) {
       setHeaders(header, valueOrRewrite);
     } else if (utils_default.isString(header) && (header = header.trim()) && !isValidHeaderName(header)) {
@@ -59356,6 +60233,7 @@ var AxiosHeaders = class {
         }
       }
     }
+    __name(deleteHeader, "deleteHeader");
     if (utils_default.isArray(header)) {
       header.forEach(deleteHeader);
     } else {
@@ -59442,6 +60320,7 @@ var AxiosHeaders = class {
         accessors[lHeader] = true;
       }
     }
+    __name(defineAccessor, "defineAccessor");
     utils_default.isArray(header) ? header.forEach(defineAccessor) : defineAccessor(header);
     return this;
   }
@@ -59481,10 +60360,11 @@ function hasOwnOrPrototypeToJSON(source) {
   }
   return false;
 }
+__name(hasOwnOrPrototypeToJSON, "hasOwnOrPrototypeToJSON");
 function redactConfig(config, redactKeys) {
   const lowerKeys = new Set(redactKeys.map((k) => String(k).toLowerCase()));
   const seen = [];
-  const visit = (source) => {
+  const visit = /* @__PURE__ */ __name((source) => {
     if (source === null || typeof source !== "object")
       return source;
     if (utils_default.isBuffer(source))
@@ -59519,9 +60399,10 @@ function redactConfig(config, redactKeys) {
     }
     seen.pop();
     return result;
-  };
+  }, "visit");
   return visit(config);
 }
+__name(redactConfig, "redactConfig");
 function stringifySafely(value) {
   try {
     return String(value);
@@ -59529,6 +60410,7 @@ function stringifySafely(value) {
     return "";
   }
 }
+__name(stringifySafely, "stringifySafely");
 function aggregateErrorMessage(error) {
   const message = error.errors.map((entry) => {
     try {
@@ -59539,7 +60421,11 @@ function aggregateErrorMessage(error) {
   }).filter(Boolean).join("; ");
   return message || error.name || "AggregateError";
 }
+__name(aggregateErrorMessage, "aggregateErrorMessage");
 var AxiosError = class _AxiosError extends Error {
+  static {
+    __name(this, "AxiosError");
+  }
   static from(error, code, config, request, response, customProps) {
     let message = error.message;
     if (!message && utils_default.isArray(error.errors) && error.errors.length) {
@@ -59650,32 +60536,36 @@ var DEFAULT_FORM_DATA_MAX_DEPTH = 100;
 function isVisitable(thing) {
   return utils_default.isPlainObject(thing) || utils_default.isArray(thing);
 }
+__name(isVisitable, "isVisitable");
 function removeBrackets(key) {
   return utils_default.endsWith(key, "[]") ? key.slice(0, -2) : key;
 }
+__name(removeBrackets, "removeBrackets");
 function renderKey(path, key, dots) {
   if (!path)
     return key;
-  return path.concat(key).map(function each(token, i) {
+  return path.concat(key).map(/* @__PURE__ */ __name(function each(token, i) {
     token = removeBrackets(token);
     return !dots && i ? "[" + token + "]" : token;
-  }).join(dots ? "." : "");
+  }, "each")).join(dots ? "." : "");
 }
+__name(renderKey, "renderKey");
 function isFlatArray(arr) {
   return utils_default.isArray(arr) && !arr.some(isVisitable);
 }
-var predicates = utils_default.toFlatObject(utils_default, {}, null, function filter(prop) {
+__name(isFlatArray, "isFlatArray");
+var predicates = utils_default.toFlatObject(utils_default, {}, null, /* @__PURE__ */ __name(function filter(prop) {
   return /^is[A-Z]/.test(prop);
-});
+}, "filter"));
 function toFormData(obj, formData, options) {
   if (!utils_default.isObject(obj)) {
     throw new TypeError("target must be an object");
   }
   formData = formData || new (FormData_default || FormData)();
-  const option = (name, fallback) => {
+  const option = /* @__PURE__ */ __name((name, fallback) => {
     const value = utils_default.getSafeProp(options, name);
     return utils_default.isUndefined(value) ? fallback : value;
-  };
+  }, "option");
   const metaTokens = option("metaTokens", true);
   const visitor = option("visitor") || defaultVisitor;
   const dots = option("dots", false);
@@ -59713,6 +60603,7 @@ function toFormData(obj, formData, options) {
     }
     return value;
   }
+  __name(convertValue, "convertValue");
   function throwIfMaxDepthExceeded(depth) {
     if (depth > maxDepth) {
       throw new AxiosError_default(
@@ -59721,12 +60612,13 @@ function toFormData(obj, formData, options) {
       );
     }
   }
+  __name(throwIfMaxDepthExceeded, "throwIfMaxDepthExceeded");
   function stringifyWithDepthLimit(value, depth) {
     if (maxDepth === Infinity) {
       return JSON.stringify(value);
     }
     const ancestors = [];
-    return JSON.stringify(value, function limitDepth(_key, currentValue) {
+    return JSON.stringify(value, /* @__PURE__ */ __name(function limitDepth(_key, currentValue) {
       if (!utils_default.isObject(currentValue)) {
         return currentValue;
       }
@@ -59736,8 +60628,9 @@ function toFormData(obj, formData, options) {
       ancestors.push(currentValue);
       throwIfMaxDepthExceeded(depth + ancestors.length - 1);
       return currentValue;
-    });
+    }, "limitDepth"));
   }
+  __name(stringifyWithDepthLimit, "stringifyWithDepthLimit");
   function defaultVisitor(value, key, path) {
     let arr = value;
     if (utils_default.isReactNative(formData) && utils_default.isReactNativeBlob(value)) {
@@ -59750,13 +60643,13 @@ function toFormData(obj, formData, options) {
         value = stringifyWithDepthLimit(value, 1);
       } else if (utils_default.isArray(value) && isFlatArray(value) || (utils_default.isFileList(value) || utils_default.endsWith(key, "[]")) && (arr = utils_default.toArray(value))) {
         key = removeBrackets(key);
-        arr.forEach(function each(el, index) {
+        arr.forEach(/* @__PURE__ */ __name(function each(el, index) {
           !(utils_default.isUndefined(el) || el === null) && formData.append(
             // eslint-disable-next-line no-nested-ternary
             indexes === true ? renderKey([key], index, dots) : indexes === null ? key : key + "[]",
             convertValue(el)
           );
-        });
+        }, "each"));
         return false;
       }
     }
@@ -59766,6 +60659,7 @@ function toFormData(obj, formData, options) {
     formData.append(renderKey(path, key, dots), convertValue(value));
     return false;
   }
+  __name(defaultVisitor, "defaultVisitor");
   const exposedHelpers = Object.assign(predicates, {
     defaultVisitor,
     convertValue,
@@ -59779,20 +60673,22 @@ function toFormData(obj, formData, options) {
       throw new Error("Circular reference detected in " + path.join("."));
     }
     stack.push(value);
-    utils_default.forEach(value, function each(el, key) {
+    utils_default.forEach(value, /* @__PURE__ */ __name(function each(el, key) {
       const result = !(utils_default.isUndefined(el) || el === null) && visitor.call(formData, el, utils_default.isString(key) ? key.trim() : key, path, exposedHelpers);
       if (result === true) {
         build(el, path ? path.concat(key) : [key], depth + 1);
       }
-    });
+    }, "each"));
     stack.pop();
   }
+  __name(build, "build");
   if (!utils_default.isObject(obj)) {
     throw new TypeError("data must be an object");
   }
   build(obj);
   return formData;
 }
+__name(toFormData, "toFormData");
 var toFormData_default = toFormData;
 
 // node_modules/axios/lib/helpers/AxiosURLSearchParams.js
@@ -59805,30 +60701,33 @@ function encode(str) {
     "~": "%7E",
     "%20": "+"
   };
-  return encodeURIComponent(str).replace(/[!'()~]|%20/g, function replacer(match) {
+  return encodeURIComponent(str).replace(/[!'()~]|%20/g, /* @__PURE__ */ __name(function replacer(match) {
     return charMap[match];
-  });
+  }, "replacer"));
 }
+__name(encode, "encode");
 function AxiosURLSearchParams(params, options) {
   this._pairs = [];
   params && toFormData_default(params, this, options);
 }
+__name(AxiosURLSearchParams, "AxiosURLSearchParams");
 var prototype = AxiosURLSearchParams.prototype;
-prototype.append = function append(name, value) {
+prototype.append = /* @__PURE__ */ __name(function append(name, value) {
   this._pairs.push([name, value]);
-};
-prototype.toString = function toString2(encoder) {
+}, "append");
+prototype.toString = /* @__PURE__ */ __name(function toString2(encoder) {
   const _encode = encoder ? (value) => encoder.call(this, value, encode) : encode;
-  return this._pairs.map(function each(pair) {
+  return this._pairs.map(/* @__PURE__ */ __name(function each(pair) {
     return _encode(pair[0]) + "=" + _encode(pair[1]);
-  }, "").join("&");
-};
+  }, "each"), "").join("&");
+}, "toString");
 var AxiosURLSearchParams_default = AxiosURLSearchParams;
 
 // node_modules/axios/lib/helpers/buildURL.js
 function encode2(val) {
   return encodeURIComponent(val).replace(/%3A/gi, ":").replace(/%24/g, "$").replace(/%2C/gi, ",").replace(/%20/g, "+");
 }
+__name(encode2, "encode");
 function buildURL(url2, params, options) {
   if (!params) {
     return url2;
@@ -59854,12 +60753,14 @@ function buildURL(url2, params, options) {
   }
   return url2;
 }
+__name(buildURL, "buildURL");
 
 // node_modules/axios/lib/core/InterceptorManager.js
 var $internals2 = Symbol("internals");
 function countHandlers(handlers) {
   return handlers ? handlers.length : 0;
 }
+__name(countHandlers, "countHandlers");
 function trimHandlers(handlers) {
   if (!handlers) {
     return;
@@ -59868,6 +60769,7 @@ function trimHandlers(handlers) {
     handlers.pop();
   }
 }
+__name(trimHandlers, "trimHandlers");
 function syncHandlerEntries(manager, internals) {
   const handlers = manager.handlers;
   const length = countHandlers(handlers);
@@ -59878,16 +60780,20 @@ function syncHandlerEntries(manager, internals) {
     if (!length) {
       internals.handlerEntries.clear();
     } else {
-      internals.handlerEntries.forEach(function removeStaleEntry(entry, id) {
+      internals.handlerEntries.forEach(/* @__PURE__ */ __name(function removeStaleEntry(entry, id) {
         if (handlers[entry.index] !== entry.handler) {
           internals.handlerEntries.delete(id);
         }
-      });
+      }, "removeStaleEntry"));
     }
   }
   internals.handlersLength = length;
 }
+__name(syncHandlerEntries, "syncHandlerEntries");
 var InterceptorManager = class {
+  static {
+    __name(this, "InterceptorManager");
+  }
   constructor() {
     this.handlers = [];
     this[$internals2] = {
@@ -59977,11 +60883,11 @@ var InterceptorManager = class {
     syncHandlerEntries(this, internals);
     internals.iterationDepth++;
     try {
-      utils_default.forEach(this.handlers, function forEachHandler(h) {
+      utils_default.forEach(this.handlers, /* @__PURE__ */ __name(function forEachHandler(h) {
         if (h !== null) {
           fn(h);
         }
-      });
+      }, "forEachHandler"));
     } finally {
       if (!--internals.iterationDepth) {
         syncHandlerEntries(this, internals);
@@ -60018,7 +60924,7 @@ var ALPHABET = {
   ALPHA,
   ALPHA_DIGIT: ALPHA + ALPHA.toUpperCase() + DIGIT
 };
-var generateString = (size = 16, alphabet = ALPHABET.ALPHA_DIGIT) => {
+var generateString = /* @__PURE__ */ __name((size = 16, alphabet = ALPHABET.ALPHA_DIGIT) => {
   let str = "";
   const { length } = alphabet;
   const randomValues = new Uint32Array(size);
@@ -60027,7 +60933,7 @@ var generateString = (size = 16, alphabet = ALPHABET.ALPHA_DIGIT) => {
     str += alphabet[randomValues[i] % length];
   }
   return str;
-};
+}, "generateString");
 var node_default = {
   isNode: true,
   classes: {
@@ -60077,6 +60983,7 @@ function toURLEncodedForm(data, options) {
     ...options
   });
 }
+__name(toURLEncodedForm, "toURLEncodedForm");
 
 // node_modules/axios/lib/helpers/formDataToJSON.js
 var MAX_DEPTH = DEFAULT_FORM_DATA_MAX_DEPTH;
@@ -60088,6 +60995,7 @@ function throwIfDepthExceeded(index) {
     );
   }
 }
+__name(throwIfDepthExceeded, "throwIfDepthExceeded");
 function parsePropPath(name) {
   const path = [];
   const pattern = /[^.[\]]+|\[([^.[\]]*)]/g;
@@ -60098,6 +61006,7 @@ function parsePropPath(name) {
   }
   return path;
 }
+__name(parsePropPath, "parsePropPath");
 function arrayToObject(arr) {
   const obj = {};
   const keys = Object.keys(arr);
@@ -60110,6 +61019,7 @@ function arrayToObject(arr) {
   }
   return obj;
 }
+__name(arrayToObject, "arrayToObject");
 function formDataToJSON(formData) {
   function buildPath(path, value, target, index) {
     throwIfDepthExceeded(index);
@@ -60136,6 +61046,7 @@ function formDataToJSON(formData) {
     }
     return !isNumericKey;
   }
+  __name(buildPath, "buildPath");
   if (utils_default.isFormData(formData) && utils_default.isFunction(formData.entries)) {
     const obj = {};
     utils_default.forEachEntry(formData, (name, value) => {
@@ -60145,6 +61056,7 @@ function formDataToJSON(formData) {
   }
   return null;
 }
+__name(formDataToJSON, "formDataToJSON");
 var formDataToJSON_default = formDataToJSON;
 
 // node_modules/axios/lib/core/methodList.js
@@ -60164,7 +61076,7 @@ var methodList = Object.freeze([
 var methodList_default = methodList;
 
 // node_modules/axios/lib/defaults/index.js
-var own = (obj, key) => obj != null && utils_default.hasOwnProp(obj, key) ? obj[key] : void 0;
+var own = /* @__PURE__ */ __name((obj, key) => obj != null && utils_default.hasOwnProp(obj, key) ? obj[key] : void 0, "own");
 function stringifySafely2(rawValue, parser, encoder) {
   if (utils_default.isString(rawValue)) {
     try {
@@ -60178,11 +61090,12 @@ function stringifySafely2(rawValue, parser, encoder) {
   }
   return (encoder || JSON.stringify)(rawValue);
 }
+__name(stringifySafely2, "stringifySafely");
 var defaults = {
   transitional: transitional_default,
   adapter: ["xhr", "http", "fetch"],
   transformRequest: [
-    function transformRequest(data, headers) {
+    /* @__PURE__ */ __name(function transformRequest(data, headers) {
       const contentType = headers.getContentType() || "";
       const hasJSONContentType = contentType.indexOf("application/json") > -1;
       const isObjectPayload = utils_default.isObject(data);
@@ -60224,10 +61137,10 @@ var defaults = {
         return stringifySafely2(data);
       }
       return data;
-    }
+    }, "transformRequest")
   ],
   transformResponse: [
-    function transformResponse(data) {
+    /* @__PURE__ */ __name(function transformResponse(data) {
       const transitional2 = own(this, "transitional") || defaults.transitional;
       const forcedJSONParsing = transitional2 && transitional2.forcedJSONParsing;
       const responseType = own(this, "responseType");
@@ -60250,7 +61163,7 @@ var defaults = {
         }
       }
       return data;
-    }
+    }, "transformResponse")
   ],
   /**
    * A timeout in milliseconds to abort a request. If set to 0 (default) a
@@ -60265,9 +61178,9 @@ var defaults = {
     FormData: platform_default.classes.FormData,
     Blob: platform_default.classes.Blob
   },
-  validateStatus: function validateStatus(status) {
+  validateStatus: /* @__PURE__ */ __name(function validateStatus(status) {
     return status >= 200 && status < 300;
-  },
+  }, "validateStatus"),
   headers: {
     common: {
       Accept: "application/json, text/plain, */*",
@@ -60286,20 +61199,25 @@ function transformData(fns, response) {
   const context = response || config;
   const headers = AxiosHeaders_default.from(context.headers);
   let data = context.data;
-  utils_default.forEach(fns, function transform(fn) {
+  utils_default.forEach(fns, /* @__PURE__ */ __name(function transform(fn) {
     data = fn.call(config, data, headers.normalize(), response ? response.status : void 0);
-  });
+  }, "transform"));
   headers.normalize();
   return data;
 }
+__name(transformData, "transformData");
 
 // node_modules/axios/lib/cancel/isCancel.js
 function isCancel(value) {
   return !!(value && value.__CANCEL__);
 }
+__name(isCancel, "isCancel");
 
 // node_modules/axios/lib/cancel/CanceledError.js
 var CanceledError = class extends AxiosError_default {
+  static {
+    __name(this, "CanceledError");
+  }
   /**
    * A `CanceledError` is an object that is thrown when an operation is canceled.
    *
@@ -60332,6 +61250,7 @@ function settle(resolve, reject, response) {
     ));
   }
 }
+__name(settle, "settle");
 
 // node_modules/axios/lib/helpers/isAbsoluteURL.js
 function isAbsoluteURL(url2) {
@@ -60340,6 +61259,7 @@ function isAbsoluteURL(url2) {
   }
   return /^([a-z][a-z\d+\-.]*:)?\/\//i.test(url2);
 }
+__name(isAbsoluteURL, "isAbsoluteURL");
 
 // node_modules/axios/lib/helpers/combineURLs.js
 function combineURLs(baseURL, relativeURL) {
@@ -60352,6 +61272,7 @@ function combineURLs(baseURL, relativeURL) {
   }
   return baseURL.slice(0, end) + "/" + relativeURL.replace(/^\/+/, "");
 }
+__name(combineURLs, "combineURLs");
 
 // node_modules/axios/lib/helpers/normalizeURLForProtocolCheck.js
 var urlParserControlCharacters = /[\t\n\r]/g;
@@ -60365,6 +61286,7 @@ function normalizeURLForProtocolCheck(url2) {
   }
   return url2.slice(start).replace(urlParserControlCharacters, "");
 }
+__name(normalizeURLForProtocolCheck, "normalizeURLForProtocolCheck");
 
 // node_modules/axios/lib/core/buildFullPath.js
 var malformedHttpProtocol = /^https?:(?!\/\/)/i;
@@ -60376,6 +61298,7 @@ function redactFragment(fragment) {
     return `${separator}${parameterName}${REDACTED}`;
   });
 }
+__name(redactFragment, "redactFragment");
 function redactSensitiveURLParts(url2) {
   const redactedURL = url2.replace(/^(https?:\/{0,2})[^/?#]*@/i, `$1${REDACTED}@`);
   const fragmentIndex = redactedURL.indexOf("#");
@@ -60389,6 +61312,7 @@ function redactSensitiveURLParts(url2) {
   }
   return `${redactedURLWithoutFragment}#${redactFragment(redactedURL.slice(fragmentIndex + 1))}`;
 }
+__name(redactSensitiveURLParts, "redactSensitiveURLParts");
 function assertValidHttpProtocolURL(url2, config) {
   if (typeof url2 === "string") {
     const normalizedURL = normalizeURLForProtocolCheck(url2);
@@ -60401,6 +61325,7 @@ function assertValidHttpProtocolURL(url2, config) {
     }
   }
 }
+__name(assertValidHttpProtocolURL, "assertValidHttpProtocolURL");
 function buildFullPath(baseURL, requestedURL, allowAbsoluteUrls, config) {
   assertValidHttpProtocolURL(requestedURL, config);
   let isRelativeUrl = !isAbsoluteURL(requestedURL);
@@ -60410,6 +61335,7 @@ function buildFullPath(baseURL, requestedURL, allowAbsoluteUrls, config) {
   }
   return requestedURL;
 }
+__name(buildFullPath, "buildFullPath");
 
 // node_modules/proxy-from-env/index.js
 var DEFAULT_PORTS = {
@@ -60427,6 +61353,7 @@ function parseUrl(urlString) {
     return null;
   }
 }
+__name(parseUrl, "parseUrl");
 function getProxyForUrl(url2) {
   var parsedUrl = (typeof url2 === "string" ? parseUrl(url2) : url2) || {};
   var proto = parsedUrl.protocol;
@@ -60447,6 +61374,7 @@ function getProxyForUrl(url2) {
   }
   return proxy;
 }
+__name(getProxyForUrl, "getProxyForUrl");
 function shouldProxy(hostname, port) {
   var NO_PROXY = getEnv("no_proxy").toLowerCase();
   if (!NO_PROXY) {
@@ -60474,9 +61402,11 @@ function shouldProxy(hostname, port) {
     return !hostname.endsWith(parsedProxyHostname);
   });
 }
+__name(shouldProxy, "shouldProxy");
 function getEnv(key) {
   return process.env[key.toLowerCase()] || process.env[key.toUpperCase()] || "";
 }
+__name(getEnv, "getEnv");
 
 // node_modules/axios/lib/adapters/http.js
 var import_https_proxy_agent = __toESM(require_dist(), 1);
@@ -60496,6 +61426,7 @@ function parseProtocol(url2) {
   const match = /^([-+\w]{1,25}):(?:\/\/)?/.exec(url2);
   return match && match[1] || "";
 }
+__name(parseProtocol, "parseProtocol");
 
 // node_modules/axios/lib/helpers/fromDataURI.js
 var DATA_URL_PATTERN = /^([^,;/]+\/[^,;/]+)?((?:;[^,;=]+=[^,;]+)*)(;base64)?,([\s\S]*)$/;
@@ -60532,6 +61463,7 @@ function fromDataURI(uri, asBlob, options) {
   }
   throw new AxiosError_default("Unsupported protocol " + protocol, AxiosError_default.ERR_NOT_SUPPORT);
 }
+__name(fromDataURI, "fromDataURI");
 
 // node_modules/axios/lib/adapters/http.js
 var import_stream4 = __toESM(require("stream"), 1);
@@ -60549,11 +61481,15 @@ function setFormDataHeaders(headers, formHeaders, policy) {
     }
   });
 }
+__name(setFormDataHeaders, "setFormDataHeaders");
 
 // node_modules/axios/lib/helpers/AxiosTransformStream.js
 var import_stream = __toESM(require("stream"), 1);
 var kInternals = Symbol("internals");
 var AxiosTransformStream = class extends import_stream.default.Transform {
+  static {
+    __name(this, "AxiosTransformStream");
+  }
   constructor(options) {
     options = utils_default.toFlatObject(
       options,
@@ -60608,7 +61544,7 @@ var AxiosTransformStream = class extends import_stream.default.Transform {
     const divider = 1e3 / timeWindow;
     const bytesThreshold = maxRate / divider;
     const minChunkSize = internals.minChunkSize !== false ? Math.max(internals.minChunkSize, bytesThreshold * 0.01) : 0;
-    const pushChunk = (_chunk, _callback) => {
+    const pushChunk = /* @__PURE__ */ __name((_chunk, _callback) => {
       const bytes = Buffer.byteLength(_chunk);
       internals.bytesSeen += bytes;
       internals.bytes += bytes;
@@ -60621,8 +61557,8 @@ var AxiosTransformStream = class extends import_stream.default.Transform {
           process.nextTick(_callback);
         };
       }
-    };
-    const transformChunk = (_chunk, _callback) => {
+    }, "pushChunk");
+    const transformChunk = /* @__PURE__ */ __name((_chunk, _callback) => {
       const chunkSize = Buffer.byteLength(_chunk);
       let chunkRemainder = null;
       let maxChunkSize = readableHighWaterMark;
@@ -60658,8 +61594,8 @@ var AxiosTransformStream = class extends import_stream.default.Transform {
           process.nextTick(_callback, null, chunkRemainder);
         } : _callback
       );
-    };
-    transformChunk(chunk, function transformNextChunk(err, _chunk) {
+    }, "transformChunk");
+    transformChunk(chunk, /* @__PURE__ */ __name(function transformNextChunk(err, _chunk) {
       if (err) {
         return callback(err);
       }
@@ -60668,7 +61604,7 @@ var AxiosTransformStream = class extends import_stream.default.Transform {
       } else {
         callback(null);
       }
-    });
+    }, "transformNextChunk"));
   }
 };
 var AxiosTransformStream_default = AxiosTransformStream;
@@ -60682,7 +61618,7 @@ var import_stream2 = require("stream");
 
 // node_modules/axios/lib/helpers/readBlob.js
 var { asyncIterator } = Symbol;
-var readBlob = async function* (blob) {
+var readBlob = /* @__PURE__ */ __name(async function* (blob) {
   if (blob.stream) {
     yield* blob.stream();
   } else if (blob.arrayBuffer) {
@@ -60692,7 +61628,7 @@ var readBlob = async function* (blob) {
   } else {
     yield blob;
   }
-};
+}, "readBlob");
 var readBlob_default = readBlob;
 
 // node_modules/axios/lib/helpers/formDataToStream.js
@@ -60702,6 +61638,9 @@ var CRLF = "\r\n";
 var CRLF_BYTES = textEncoder.encode(CRLF);
 var CRLF_BYTES_COUNT = 2;
 var FormDataPart = class {
+  static {
+    __name(this, "FormDataPart");
+  }
   constructor(name, value) {
     const { escapeName } = this.constructor;
     const isStringValue = utils_default.isString(value);
@@ -60739,7 +61678,7 @@ var FormDataPart = class {
     );
   }
 };
-var formDataToStream = (form, headersHandler, options) => {
+var formDataToStream = /* @__PURE__ */ __name((form, headersHandler, options) => {
   const {
     tag = "form-data-boundary",
     size = 25,
@@ -60777,12 +61716,15 @@ var formDataToStream = (form, headersHandler, options) => {
       yield footerBytes;
     }()
   );
-};
+}, "formDataToStream");
 var formDataToStream_default = formDataToStream;
 
 // node_modules/axios/lib/helpers/ZlibHeaderTransformStream.js
 var import_stream3 = __toESM(require("stream"), 1);
 var ZlibHeaderTransformStream = class extends import_stream3.default.Transform {
+  static {
+    __name(this, "ZlibHeaderTransformStream");
+  }
   __transform(chunk, encoding, callback) {
     this.push(chunk);
     callback();
@@ -60806,6 +61748,9 @@ var ZlibHeaderTransformStream_default = ZlibHeaderTransformStream;
 var import_http2 = __toESM(require("http2"), 1);
 var import_util2 = __toESM(require("util"), 1);
 var Http2Sessions = class {
+  static {
+    __name(this, "Http2Sessions");
+  }
   constructor() {
     this.sessions = /* @__PURE__ */ Object.create(null);
   }
@@ -60830,7 +61775,7 @@ var Http2Sessions = class {
     const session = import_http2.default.connect(authority, options);
     let removed;
     let timer;
-    const removeSession = () => {
+    const removeSession = /* @__PURE__ */ __name(() => {
       if (removed) {
         return;
       }
@@ -60853,7 +61798,7 @@ var Http2Sessions = class {
           return;
         }
       }
-    };
+    }, "removeSession");
     const originalRequestFn = session.request;
     const { sessionTimeout } = options;
     if (sessionTimeout != null) {
@@ -60886,7 +61831,7 @@ var Http2Sessions = class {
 var Http2Sessions_default = Http2Sessions;
 
 // node_modules/axios/lib/helpers/callbackify.js
-var callbackify = (fn, reducer) => {
+var callbackify = /* @__PURE__ */ __name((fn, reducer) => {
   return utils_default.isAsyncFn(fn) ? function(...args) {
     const cb = args.pop();
     fn.apply(this, args).then((value) => {
@@ -60897,27 +61842,27 @@ var callbackify = (fn, reducer) => {
       }
     }, cb);
   } : fn;
-};
+}, "callbackify");
 var callbackify_default = callbackify;
 
 // node_modules/axios/lib/helpers/shouldBypassProxy.js
 var LOOPBACK_HOSTNAMES = /* @__PURE__ */ new Set(["localhost", "0.0.0.0"]);
-var trimTrailingDots = (value) => {
+var trimTrailingDots = /* @__PURE__ */ __name((value) => {
   let end = value.length;
   while (end && value.charCodeAt(end - 1) === 46) {
     end--;
   }
   return end === value.length ? value : value.slice(0, end);
-};
-var isIPv4Loopback = (host) => {
+}, "trimTrailingDots");
+var isIPv4Loopback = /* @__PURE__ */ __name((host) => {
   const parts = host.split(".");
   if (parts.length !== 4)
     return false;
   if (parts[0] !== "127")
     return false;
   return parts.every((p) => /^\d+$/.test(p) && Number(p) >= 0 && Number(p) <= 255);
-};
-var parseIPv4Octet = (text) => {
+}, "isIPv4Loopback");
+var parseIPv4Octet = /* @__PURE__ */ __name((text) => {
   if (/^0[xX][0-9a-fA-F]+$/.test(text)) {
     const n = parseInt(text.slice(2), 16);
     return Number.isFinite(n) ? n : null;
@@ -60934,8 +61879,8 @@ var parseIPv4Octet = (text) => {
     return Number.isFinite(n) ? n : null;
   }
   return null;
-};
-var normalizeIPAddress = (host) => {
+}, "parseIPv4Octet");
+var normalizeIPAddress = /* @__PURE__ */ __name((host) => {
   if (typeof host !== "string" || !host || host.indexOf(":") !== -1) {
     return host;
   }
@@ -60977,9 +61922,9 @@ var normalizeIPAddress = (host) => {
   if (literal.some((n) => n === null || n < 0 || n > 255))
     return host;
   return [...literal, ...tailOctets].join(".");
-};
-var isIPv6ZeroGroup = (group) => /^0{1,4}$/.test(group);
-var isIPv6Unspecified = (host) => {
+}, "normalizeIPAddress");
+var isIPv6ZeroGroup = /* @__PURE__ */ __name((group) => /^0{1,4}$/.test(group), "isIPv6ZeroGroup");
+var isIPv6Unspecified = /* @__PURE__ */ __name((host) => {
   if (host === "::")
     return true;
   const compressionIndex = host.indexOf("::");
@@ -60995,8 +61940,8 @@ var isIPv6Unspecified = (host) => {
   }
   const groups = host.split(":");
   return groups.length === 8 && groups.every(isIPv6ZeroGroup);
-};
-var isIPv6Loopback = (host) => {
+}, "isIPv6Unspecified");
+var isIPv6Loopback = /* @__PURE__ */ __name((host) => {
   if (host === "::1")
     return true;
   const v4MappedDotted = host.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/i);
@@ -61016,8 +61961,8 @@ var isIPv6Loopback = (host) => {
     return /^0*1$/.test(groups[7]);
   }
   return false;
-};
-var isLoopback = (host) => {
+}, "isIPv6Loopback");
+var isLoopback = /* @__PURE__ */ __name((host) => {
   if (!host)
     return false;
   if (LOOPBACK_HOSTNAMES.has(host))
@@ -61027,7 +61972,7 @@ var isLoopback = (host) => {
   if (isIPv6Unspecified(host))
     return true;
   return isIPv6Loopback(host);
-};
+}, "isLoopback");
 var DEFAULT_PORTS2 = {
   http: 80,
   https: 443,
@@ -61035,7 +61980,7 @@ var DEFAULT_PORTS2 = {
   wss: 443,
   ftp: 21
 };
-var parseNoProxyEntry = (entry) => {
+var parseNoProxyEntry = /* @__PURE__ */ __name((entry) => {
   let entryHost = entry;
   let entryPort = 0;
   if (entryHost.charAt(0) === "[") {
@@ -61056,10 +62001,10 @@ var parseNoProxyEntry = (entry) => {
     entryHost = entryHost.slice(0, lastColon);
   }
   return [entryHost, entryPort];
-};
+}, "parseNoProxyEntry");
 var IPV4_MAPPED_DOTTED_RE = /^(?:::|(?:0{1,4}:){1,4}:|(?:0{1,4}:){5})ffff:(\d+\.\d+\.\d+\.\d+)$/i;
 var IPV4_MAPPED_HEX_RE = /^(?:::|(?:0{1,4}:){1,4}:|(?:0{1,4}:){5})ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/i;
-var unmapIPv4MappedIPv6 = (host) => {
+var unmapIPv4MappedIPv6 = /* @__PURE__ */ __name((host) => {
   if (typeof host !== "string" || host.indexOf(":") === -1)
     return host;
   const dotted = host.match(IPV4_MAPPED_DOTTED_RE);
@@ -61072,14 +62017,14 @@ var unmapIPv4MappedIPv6 = (host) => {
     return `${high >> 8}.${high & 255}.${low >> 8}.${low & 255}`;
   }
   return host;
-};
+}, "unmapIPv4MappedIPv6");
 var IPV4_OCTET_RE = /^(?:0|[1-9]\d{0,2})$/;
-var ipv4ToBytes = (host) => {
+var ipv4ToBytes = /* @__PURE__ */ __name((host) => {
   const parts = host.split(".");
   return parts.length === 4 && parts.every((part) => IPV4_OCTET_RE.test(part) && Number(part) <= 255) ? parts.map(Number) : null;
-};
+}, "ipv4ToBytes");
 var IPV6_GROUP_RE = /^[0-9a-f]{1,4}$/i;
-var ipv6ToBytes = (host) => {
+var ipv6ToBytes = /* @__PURE__ */ __name((host) => {
   const halves = host.split("::");
   if (halves.length > 2) {
     return null;
@@ -61100,14 +62045,14 @@ var ipv6ToBytes = (host) => {
     const value = Number.parseInt(group, 16);
     return [value >> 8 & 255, value & 255];
   });
-};
-var ipToBytes = (host) => {
+}, "ipv6ToBytes");
+var ipToBytes = /* @__PURE__ */ __name((host) => {
   if (typeof host !== "string" || !host) {
     return null;
   }
   return host.indexOf(":") !== -1 ? ipv6ToBytes(host) : ipv4ToBytes(host);
-};
-var normalizeNoProxyHost = (hostname) => {
+}, "ipToBytes");
+var normalizeNoProxyHost = /* @__PURE__ */ __name((hostname) => {
   if (!hostname) {
     return hostname;
   }
@@ -61120,8 +62065,8 @@ var normalizeNoProxyHost = (hostname) => {
     return ipv4;
   }
   return unmapIPv4MappedIPv6(trimmed);
-};
-var normalizeCidrBase = (input) => {
+}, "normalizeNoProxyHost");
+var normalizeCidrBase = /* @__PURE__ */ __name((input) => {
   let base = input;
   const startsBracket = base.charAt(0) === "[";
   const endsBracket = base.charAt(base.length - 1) === "]";
@@ -61154,9 +62099,9 @@ var normalizeCidrBase = (input) => {
     }
   }
   return { normalized: unmapIPv4MappedIPv6(base), wasIPv6 };
-};
+}, "normalizeCidrBase");
 var CIDR_ENTRY_RE = /^(.+)\/(0|[1-9]\d{0,2})$/;
-var parseCidrEntry = (entry) => {
+var parseCidrEntry = /* @__PURE__ */ __name((entry) => {
   if (entry.indexOf("/") === -1) {
     return void 0;
   }
@@ -61181,8 +62126,8 @@ var parseCidrEntry = (entry) => {
     return null;
   }
   return { bytes, prefix };
-};
-var isInSubnet = (addressBytes, networkBytes, prefix) => {
+}, "parseCidrEntry");
+var isInSubnet = /* @__PURE__ */ __name((addressBytes, networkBytes, prefix) => {
   const fullBytes = prefix >> 3;
   for (let i = 0; i < fullBytes; i++) {
     if (addressBytes[i] !== networkBytes[i]) {
@@ -61197,7 +62142,7 @@ var isInSubnet = (addressBytes, networkBytes, prefix) => {
     }
   }
   return true;
-};
+}, "isInSubnet");
 function shouldBypassProxy(location) {
   let parsed;
   try {
@@ -61243,6 +62188,7 @@ function shouldBypassProxy(location) {
     return hostname === entryHost || isLoopback(hostname) && isLoopback(entryHost);
   });
 }
+__name(shouldBypassProxy, "shouldBypassProxy");
 
 // node_modules/axios/lib/helpers/speedometer.js
 function speedometer(samplesCount, min) {
@@ -61253,7 +62199,7 @@ function speedometer(samplesCount, min) {
   let tail = 0;
   let firstSampleTS;
   min = min !== void 0 ? min : 1e3;
-  return function push(chunkLength) {
+  return /* @__PURE__ */ __name(function push(chunkLength) {
     const now = Date.now();
     const startedAt = timestamps[tail];
     if (!firstSampleTS) {
@@ -61276,8 +62222,9 @@ function speedometer(samplesCount, min) {
     }
     const passed = startedAt && now - startedAt;
     return passed ? Math.round(bytesCount * 1e3 / passed) : void 0;
-  };
+  }, "push");
 }
+__name(speedometer, "speedometer");
 var speedometer_default = speedometer;
 
 // node_modules/axios/lib/helpers/throttle.js
@@ -61286,7 +62233,7 @@ function throttle(fn, freq) {
   let threshold = 1e3 / freq;
   let lastArgs;
   let timer;
-  const invoke = (args, now = Date.now()) => {
+  const invoke = /* @__PURE__ */ __name((args, now = Date.now()) => {
     timestamp = now;
     lastArgs = null;
     if (timer) {
@@ -61294,8 +62241,8 @@ function throttle(fn, freq) {
       timer = null;
     }
     fn(...args);
-  };
-  const throttled = (...args) => {
+  }, "invoke");
+  const throttled = /* @__PURE__ */ __name((...args) => {
     const now = Date.now();
     const passed = now - timestamp;
     if (passed >= threshold) {
@@ -61309,15 +62256,16 @@ function throttle(fn, freq) {
         }, threshold - passed);
       }
     }
-  };
-  const flush = () => lastArgs && invoke(lastArgs);
-  const flushWith = (...args) => invoke(args);
+  }, "throttled");
+  const flush = /* @__PURE__ */ __name(() => lastArgs && invoke(lastArgs), "flush");
+  const flushWith = /* @__PURE__ */ __name((...args) => invoke(args), "flushWith");
   return [throttled, flush, flushWith];
 }
+__name(throttle, "throttle");
 var throttle_default = throttle;
 
 // node_modules/axios/lib/helpers/progressEventReducer.js
-var progressEventReducer = (listener, isDownloadStream, freq = 3) => {
+var progressEventReducer = /* @__PURE__ */ __name((listener, isDownloadStream, freq = 3) => {
   let bytesNotified = 0;
   const _speedometer = speedometer_default(50, 250);
   return throttle_default((e) => {
@@ -61343,8 +62291,8 @@ var progressEventReducer = (listener, isDownloadStream, freq = 3) => {
     };
     listener(data);
   }, freq);
-};
-var progressEventDecorator = (total, throttled) => {
+}, "progressEventReducer");
+var progressEventDecorator = /* @__PURE__ */ __name((total, throttled) => {
   const lengthComputable = total != null;
   return [
     (loaded) => throttled[0]({
@@ -61354,27 +62302,27 @@ var progressEventDecorator = (total, throttled) => {
     }),
     throttled[1]
   ];
-};
-var asyncDecorator = (fn, scheduler = utils_default.asap) => (...args) => scheduler(() => fn(...args));
+}, "progressEventDecorator");
+var asyncDecorator = /* @__PURE__ */ __name((fn, scheduler = utils_default.asap) => (...args) => scheduler(() => fn(...args)), "asyncDecorator");
 
 // node_modules/axios/lib/helpers/estimateDataURLDecodedBytes.js
-var isHexDigit = (charCode) => charCode >= 48 && charCode <= 57 || charCode >= 65 && charCode <= 70 || charCode >= 97 && charCode <= 102;
-var isPercentEncodedByte = (str, i, len) => i + 2 < len && isHexDigit(str.charCodeAt(i + 1)) && isHexDigit(str.charCodeAt(i + 2));
-var hexValue = (charCode) => charCode <= 57 ? charCode - 48 : (charCode & 223) - 55;
-var isBase64Char = (charCode) => charCode >= 65 && charCode <= 90 || // A-Z
+var isHexDigit = /* @__PURE__ */ __name((charCode) => charCode >= 48 && charCode <= 57 || charCode >= 65 && charCode <= 70 || charCode >= 97 && charCode <= 102, "isHexDigit");
+var isPercentEncodedByte = /* @__PURE__ */ __name((str, i, len) => i + 2 < len && isHexDigit(str.charCodeAt(i + 1)) && isHexDigit(str.charCodeAt(i + 2)), "isPercentEncodedByte");
+var hexValue = /* @__PURE__ */ __name((charCode) => charCode <= 57 ? charCode - 48 : (charCode & 223) - 55, "hexValue");
+var isBase64Char = /* @__PURE__ */ __name((charCode) => charCode >= 65 && charCode <= 90 || // A-Z
 charCode >= 97 && charCode <= 122 || // a-z
 charCode >= 48 && charCode <= 57 || // 0-9
 charCode === 43 || // +
 charCode === 47 || // /
 charCode === 45 || // - (base64url)
-charCode === 95;
-var isBase64Whitespace = (charCode) => charCode === 9 || charCode === 10 || charCode === 12 || charCode === 13 || charCode === 32;
-var base64Bytes = (significant) => {
+charCode === 95, "isBase64Char");
+var isBase64Whitespace = /* @__PURE__ */ __name((charCode) => charCode === 9 || charCode === 10 || charCode === 12 || charCode === 13 || charCode === 32, "isBase64Whitespace");
+var base64Bytes = /* @__PURE__ */ __name((significant) => {
   const groups = Math.floor(significant / 4);
   const remainder = significant % 4;
   return groups * 3 + (remainder === 2 ? 1 : remainder === 3 ? 2 : 0);
-};
-var estimateBase64BufferAllocation = (body) => {
+}, "base64Bytes");
+var estimateBase64BufferAllocation = /* @__PURE__ */ __name((body) => {
   const len = body.length;
   let padding = 0;
   if (len > 0 && body.charCodeAt(len - 1) === 61) {
@@ -61384,8 +62332,8 @@ var estimateBase64BufferAllocation = (body) => {
     }
   }
   return Math.floor((len - padding) * 3 / 4);
-};
-var estimatePercentDecodedBase64Bytes = (body) => {
+}, "estimateBase64BufferAllocation");
+var estimatePercentDecodedBase64Bytes = /* @__PURE__ */ __name((body) => {
   const len = body.length;
   let significant = 0;
   let padding = 0;
@@ -61413,8 +62361,8 @@ var estimatePercentDecodedBase64Bytes = (body) => {
     return estimateBase64BufferAllocation(body);
   }
   return base64Bytes(significant);
-};
-var estimateDataURLBytes = (url2, estimateBase64) => {
+}, "estimatePercentDecodedBase64Bytes");
+var estimateDataURLBytes = /* @__PURE__ */ __name((url2, estimateBase64) => {
   if (!url2 || typeof url2 !== "string")
     return 0;
   if (!url2.startsWith("data:"))
@@ -61451,7 +62399,7 @@ var estimateDataURLBytes = (url2, estimateBase64) => {
     }
   }
   return bytes;
-};
+}, "estimateDataURLBytes");
 function estimateDataURLDecodedBytes(url2) {
   const fragmentIndex = typeof url2 === "string" ? url2.indexOf("#") : -1;
   return estimateDataURLBytes(
@@ -61459,9 +62407,11 @@ function estimateDataURLDecodedBytes(url2) {
     estimatePercentDecodedBase64Bytes
   );
 }
+__name(estimateDataURLDecodedBytes, "estimateDataURLDecodedBytes");
 function estimateDataURLBufferAllocation(url2) {
   return estimateDataURLBytes(url2, estimateBase64BufferAllocation);
 }
+__name(estimateDataURLBufferAllocation, "estimateDataURLBufferAllocation");
 
 // node_modules/axios/lib/adapters/http.js
 var zlibOptions = {
@@ -61491,6 +62441,7 @@ function handleSocketError(err) {
     current.destroy(err);
   }
 }
+__name(handleSocketError, "handleSocketError");
 var kAxiosInstalledTunnel = Symbol("axios.http.installedTunnel");
 var tunnelingAgentCache = /* @__PURE__ */ new Map();
 var tunnelingAgentCacheUser = /* @__PURE__ */ new WeakMap();
@@ -61511,6 +62462,7 @@ function isNodeNativeEnvProxySupported(nodeVersion = process.versions && process
   }
   return NODE_NATIVE_ENV_PROXY_SUPPORT[major] != null && minor >= NODE_NATIVE_ENV_PROXY_SUPPORT[major];
 }
+__name(isNodeNativeEnvProxySupported, "isNodeNativeEnvProxySupported");
 function isNodeEnvProxyEnabled(agent, nodeVersion = process.versions && process.versions.node) {
   if (!isNodeNativeEnvProxySupported(nodeVersion)) {
     return false;
@@ -61520,9 +62472,11 @@ function isNodeEnvProxyEnabled(agent, nodeVersion = process.versions && process.
     agentOptions && utils_default.hasOwnProp(agentOptions, "proxyEnv") && agentOptions.proxyEnv != null
   );
 }
+__name(isNodeEnvProxyEnabled, "isNodeEnvProxyEnabled");
 function getProxyEnvAgent(options, configHttpAgent, configHttpsAgent) {
   return isHttps.test(options.protocol) ? configHttpsAgent || import_https.default.globalAgent : configHttpAgent || import_http.default.globalAgent;
 }
+__name(getProxyEnvAgent, "getProxyEnvAgent");
 function getTunnelingAgent(agentOptions, userHttpsAgent) {
   const key = agentOptions.protocol + "//" + agentOptions.hostname + ":" + (agentOptions.port || "") + "#" + (agentOptions.auth || "");
   const cache = userHttpsAgent ? tunnelingAgentCacheUser.get(userHttpsAgent) || tunnelingAgentCacheUser.set(userHttpsAgent, /* @__PURE__ */ new Map()).get(userHttpsAgent) : tunnelingAgentCache;
@@ -61534,18 +62488,19 @@ function getTunnelingAgent(agentOptions, userHttpsAgent) {
   if (userHttpsAgent && userHttpsAgent.options) {
     const originTLSOptions = { ...userHttpsAgent.options };
     const callback = agent.callback;
-    agent.callback = function axiosTunnelingAgentCallback(req, opts) {
+    agent.callback = /* @__PURE__ */ __name(function axiosTunnelingAgentCallback(req, opts) {
       return callback.call(this, req, { ...originTLSOptions, ...opts });
-    };
+    }, "axiosTunnelingAgentCallback");
   }
   agent[kAxiosInstalledTunnel] = true;
   cache.set(key, agent);
   return agent;
 }
+__name(getTunnelingAgent, "getTunnelingAgent");
 var supportedProtocols = platform_default.protocols.map((protocol) => {
   return protocol + ":";
 });
-var decodeURIComponentSafe = (value) => {
+var decodeURIComponentSafe = /* @__PURE__ */ __name((value) => {
   if (!utils_default.isString(value)) {
     return value;
   }
@@ -61554,11 +62509,11 @@ var decodeURIComponentSafe = (value) => {
   } catch (error) {
     return value;
   }
-};
-var flushOnFinish = (stream4, [throttled, flush]) => {
+}, "decodeURIComponentSafe");
+var flushOnFinish = /* @__PURE__ */ __name((stream4, [throttled, flush]) => {
   stream4.on("end", flush).on("error", flush);
   return throttled;
-};
+}, "flushOnFinish");
 var http2Sessions = new Http2Sessions_default();
 function dispatchBeforeRedirect(options, responseDetails, requestDetails) {
   if (options.beforeRedirects.proxy) {
@@ -61574,6 +62529,7 @@ function dispatchBeforeRedirect(options, responseDetails, requestDetails) {
     options.beforeRedirects.config(options, responseDetails, requestDetails);
   }
 }
+__name(dispatchBeforeRedirect, "dispatchBeforeRedirect");
 function stripMatchingHeaders(headers, sensitiveSet) {
   if (!headers) {
     return;
@@ -61584,6 +62540,7 @@ function stripMatchingHeaders(headers, sensitiveSet) {
     }
   });
 }
+__name(stripMatchingHeaders, "stripMatchingHeaders");
 function isSameOriginRedirect(redirectOptions, requestDetails) {
   if (!requestDetails) {
     return false;
@@ -61594,6 +62551,7 @@ function isSameOriginRedirect(redirectOptions, requestDetails) {
     return false;
   }
 }
+__name(isSameOriginRedirect, "isSameOriginRedirect");
 function setProxy(options, configProxy, location, isRedirect, configHttpsAgent, configHttpAgent, allowEnvProxy = true) {
   let proxy = configProxy;
   const proxyEnvAgent = getProxyEnvAgent(options, configHttpAgent, configHttpsAgent);
@@ -61617,7 +62575,7 @@ function setProxy(options, configProxy, location, isRedirect, configHttpsAgent, 
   }
   if (proxy) {
     const isProxyURL = proxy instanceof URL;
-    const readProxyField = (key) => isProxyURL || utils_default.hasOwnProp(proxy, key) ? proxy[key] : void 0;
+    const readProxyField = /* @__PURE__ */ __name((key) => isProxyURL || utils_default.hasOwnProp(proxy, key) ? proxy[key] : void 0, "readProxyField");
     const proxyUsername = readProxyField("username");
     const proxyPassword = readProxyField("password");
     let proxyAuth = utils_default.hasOwnProp(proxy, "auth") ? proxy.auth : void 0;
@@ -61687,7 +62645,7 @@ function setProxy(options, configProxy, location, isRedirect, configHttpsAgent, 
       }
     }
   }
-  options.beforeRedirects.proxy = function beforeRedirect(redirectOptions) {
+  options.beforeRedirects.proxy = /* @__PURE__ */ __name(function beforeRedirect(redirectOptions) {
     setProxy(
       redirectOptions,
       configProxy,
@@ -61697,34 +62655,35 @@ function setProxy(options, configProxy, location, isRedirect, configHttpsAgent, 
       configHttpAgent,
       allowEnvProxy
     );
-  };
+  }, "beforeRedirect");
   return Boolean(
     proxy || configProxy !== false && allowEnvProxy && isNodeEnvProxyEnabled(proxyEnvAgent)
   );
 }
+__name(setProxy, "setProxy");
 var isHttpAdapterSupported = typeof process !== "undefined" && utils_default.kindOf(process) === "process";
-var wrapAsync = (asyncExecutor) => {
+var wrapAsync = /* @__PURE__ */ __name((asyncExecutor) => {
   return new Promise((resolve, reject) => {
     let onDone;
     let isDone;
-    const done = (value, isRejected) => {
+    const done = /* @__PURE__ */ __name((value, isRejected) => {
       if (isDone)
         return;
       isDone = true;
       onDone && onDone(value, isRejected);
-    };
-    const _resolve = (value) => {
+    }, "done");
+    const _resolve = /* @__PURE__ */ __name((value) => {
       done(value);
       resolve(value);
-    };
-    const _reject = (reason) => {
+    }, "_resolve");
+    const _reject = /* @__PURE__ */ __name((reason) => {
       done(reason, true);
       reject(reason);
-    };
+    }, "_reject");
     asyncExecutor(_resolve, _reject, (onDoneHandler) => onDone = onDoneHandler).catch(_reject);
   });
-};
-var resolveFamily = ({ address, family }) => {
+}, "wrapAsync");
+var resolveFamily = /* @__PURE__ */ __name(({ address, family }) => {
   if (!utils_default.isString(address)) {
     throw new AxiosError_default("address must be a string", AxiosError_default.ERR_BAD_OPTION_VALUE);
   }
@@ -61732,16 +62691,16 @@ var resolveFamily = ({ address, family }) => {
     address,
     family: family || (address.indexOf(".") < 0 ? 6 : 4)
   };
-};
-var buildAddressEntry = (address, family) => resolveFamily(utils_default.isObject(address) ? address : { address, family });
+}, "resolveFamily");
+var buildAddressEntry = /* @__PURE__ */ __name((address, family) => resolveFamily(utils_default.isObject(address) ? address : { address, family }), "buildAddressEntry");
 var normalizedLookupCache = /* @__PURE__ */ new WeakMap();
-var normalizeLookup = (lookup) => {
+var normalizeLookup = /* @__PURE__ */ __name((lookup) => {
   let normalized = normalizedLookupCache.get(lookup);
   if (normalized) {
     return normalized;
   }
   const callbackLookup = callbackify_default(lookup, (value) => utils_default.isArray(value) ? value : [value]);
-  normalized = (hostname, opt, cb) => {
+  normalized = /* @__PURE__ */ __name((hostname, opt, cb) => {
     callbackLookup(hostname, opt, (err, arg0, arg1) => {
       if (err) {
         return cb(err);
@@ -61754,10 +62713,10 @@ var normalizeLookup = (lookup) => {
       }
       opt.all ? cb(err, addresses) : cb(err, addresses[0].address, addresses[0].family);
     });
-  };
+  }, "normalized");
   normalizedLookupCache.set(lookup, normalized);
   return normalized;
-};
+}, "normalizeLookup");
 var http2Transport = {
   request(options, cb) {
     const authority = options.protocol + "//" + options.hostname + ":" + (options.port || (options.protocol === "https:" ? 443 : 80));
@@ -61785,9 +62744,9 @@ var http2Transport = {
     return req;
   }
 };
-var http_default = isHttpAdapterSupported && function httpAdapter(config) {
-  return wrapAsync(async function dispatchHttpRequest(resolve, reject, onDone) {
-    const own2 = (key) => utils_default.getSafeProp(config, key);
+var http_default = isHttpAdapterSupported && /* @__PURE__ */ __name(function httpAdapter(config) {
+  return wrapAsync(/* @__PURE__ */ __name(async function dispatchHttpRequest(resolve, reject, onDone) {
+    const own2 = /* @__PURE__ */ __name((key) => utils_default.getSafeProp(config, key), "own");
     const transitional2 = own2("transitional") || transitional_default;
     let data = own2("data");
     let lookup = own2("lookup");
@@ -61849,12 +62808,14 @@ var http_default = isHttpAdapterSupported && function httpAdapter(config) {
       } catch (err) {
       }
     }
+    __name(abort, "abort");
     function clearConnectPhaseTimer() {
       if (connectPhaseTimer) {
         clearTimeout(connectPhaseTimer);
         connectPhaseTimer = null;
       }
     }
+    __name(clearConnectPhaseTimer, "clearConnectPhaseTimer");
     function createTimeoutError() {
       const configTimeout = own2("timeout");
       let timeoutErrorMessage = configTimeout ? "timeout of " + configTimeout + "ms exceeded" : "timeout exceeded";
@@ -61869,8 +62830,9 @@ var http_default = isHttpAdapterSupported && function httpAdapter(config) {
         req
       );
     }
+    __name(createTimeoutError, "createTimeoutError");
     abortEmitter.once("abort", reject);
-    const onFinished = () => {
+    const onFinished = /* @__PURE__ */ __name(() => {
       clearConnectPhaseTimer();
       if (config.cancelToken) {
         config.cancelToken.unsubscribe(abort);
@@ -61879,7 +62841,7 @@ var http_default = isHttpAdapterSupported && function httpAdapter(config) {
         config.signal.removeEventListener("abort", abort);
       }
       abortEmitter.removeAllListeners();
-    };
+    }, "onFinished");
     if (config.cancelToken || config.signal) {
       config.cancelToken && config.cancelToken.subscribe(abort);
       if (config.signal) {
@@ -62176,14 +63138,14 @@ var http_default = isHttpAdapterSupported && function httpAdapter(config) {
         if (auth) {
           const requestOrigin = parsed.origin;
           const authToRestore = auth;
-          options.beforeRedirects.auth = function beforeRedirectAuth(redirectOptions) {
+          options.beforeRedirects.auth = /* @__PURE__ */ __name(function beforeRedirectAuth(redirectOptions) {
             try {
               if (new URL(redirectOptions.href).origin === requestOrigin) {
                 redirectOptions.auth = authToRestore;
               }
             } catch (e) {
             }
-          };
+          }, "beforeRedirectAuth");
         }
         const sensitiveHeaders = own2("sensitiveHeaders");
         if (sensitiveHeaders != null) {
@@ -62211,11 +63173,11 @@ var http_default = isHttpAdapterSupported && function httpAdapter(config) {
           }
           if (sensitiveSet.size) {
             options.sensitiveHeaders = Array.from(sensitiveSet);
-            options.beforeRedirects.sensitiveHeaders = function beforeRedirectSensitiveHeaders(redirectOptions, requestDetails) {
+            options.beforeRedirects.sensitiveHeaders = /* @__PURE__ */ __name(function beforeRedirectSensitiveHeaders(redirectOptions, requestDetails) {
               if (!isSameOriginRedirect(redirectOptions, requestDetails)) {
                 stripMatchingHeaders(redirectOptions.headers, sensitiveSet);
               }
-            };
+            }, "beforeRedirectSensitiveHeaders");
           }
         }
         transport = isHttpsRequest ? httpsFollow : httpFollow;
@@ -62227,7 +63189,7 @@ var http_default = isHttpAdapterSupported && function httpAdapter(config) {
       options.maxBodyLength = Infinity;
     }
     options.insecureHTTPParser = Boolean(own2("insecureHTTPParser"));
-    req = transport.request(options, function handleResponse(res) {
+    req = transport.request(options, /* @__PURE__ */ __name(function handleResponse(res) {
       clearConnectPhaseTimer();
       if (req.destroyed)
         return;
@@ -62313,6 +63275,7 @@ var http_default = isHttpAdapterSupported && function httpAdapter(config) {
               yield chunk;
             }
           }
+          __name(enforceMaxContentLength, "enforceMaxContentLength");
           responseStream = import_stream4.default.Readable.from(enforceMaxContentLength(), {
             objectMode: false
           });
@@ -62322,7 +63285,7 @@ var http_default = isHttpAdapterSupported && function httpAdapter(config) {
       } else {
         const responseBuffer = [];
         let totalResponseBytes = 0;
-        responseStream.on("data", function handleStreamData(chunk) {
+        responseStream.on("data", /* @__PURE__ */ __name(function handleStreamData(chunk) {
           responseBuffer.push(chunk);
           totalResponseBytes += chunk.length;
           if (maxContentLength > -1 && totalResponseBytes > maxContentLength) {
@@ -62337,8 +63300,8 @@ var http_default = isHttpAdapterSupported && function httpAdapter(config) {
               )
             );
           }
-        });
-        responseStream.on("aborted", function handlerStreamAborted() {
+        }, "handleStreamData"));
+        responseStream.on("aborted", /* @__PURE__ */ __name(function handlerStreamAborted() {
           if (rejected) {
             return;
           }
@@ -62351,13 +63314,13 @@ var http_default = isHttpAdapterSupported && function httpAdapter(config) {
           );
           responseStream.destroy(err);
           reject(err);
-        });
-        responseStream.on("error", function handleStreamError(err) {
+        }, "handlerStreamAborted"));
+        responseStream.on("error", /* @__PURE__ */ __name(function handleStreamError(err) {
           if (rejected)
             return;
           reject(AxiosError_default.from(err, null, config, lastRequest, response));
-        });
-        responseStream.on("end", function handleStreamEnd() {
+        }, "handleStreamError"));
+        responseStream.on("end", /* @__PURE__ */ __name(function handleStreamEnd() {
           try {
             let responseData = responseBuffer.length === 1 ? responseBuffer[0] : Buffer.concat(responseBuffer);
             if (responseType !== "arraybuffer") {
@@ -62371,7 +63334,7 @@ var http_default = isHttpAdapterSupported && function httpAdapter(config) {
             return reject(AxiosError_default.from(err, null, config, response.request, response));
           }
           settle(resolve, reject, response);
-        });
+        }, "handleStreamEnd"));
       }
       abortEmitter.once("abort", (err) => {
         if (!responseStream.destroyed) {
@@ -62379,7 +63342,7 @@ var http_default = isHttpAdapterSupported && function httpAdapter(config) {
           responseStream.destroy();
         }
       });
-    });
+    }, "handleResponse"));
     abortEmitter.once("abort", (err) => {
       if (req.close) {
         req.close();
@@ -62387,11 +63350,11 @@ var http_default = isHttpAdapterSupported && function httpAdapter(config) {
         req.destroy(err);
       }
     });
-    req.on("error", function handleRequestError(err) {
+    req.on("error", /* @__PURE__ */ __name(function handleRequestError(err) {
       reject(AxiosError_default.from(err, null, config, req));
-    });
+    }, "handleRequestError"));
     const boundSockets = /* @__PURE__ */ new Set();
-    req.on("socket", function handleRequestSocket(socket) {
+    req.on("socket", /* @__PURE__ */ __name(function handleRequestSocket(socket) {
       if (typeof socket.setKeepAlive === "function") {
         socket.setKeepAlive(true, 1e3 * 60);
       }
@@ -62401,8 +63364,8 @@ var http_default = isHttpAdapterSupported && function httpAdapter(config) {
       }
       socket[kAxiosCurrentReq] = req;
       boundSockets.add(socket);
-    });
-    req.once("close", function clearCurrentReq() {
+    }, "handleRequestSocket"));
+    req.once("close", /* @__PURE__ */ __name(function clearCurrentReq() {
       clearConnectPhaseTimer();
       for (const socket of boundSockets) {
         if (socket[kAxiosCurrentReq] === req) {
@@ -62410,7 +63373,7 @@ var http_default = isHttpAdapterSupported && function httpAdapter(config) {
         }
       }
       boundSockets.clear();
-    });
+    }, "clearCurrentReq"));
     if (own2("timeout")) {
       const timeout = parseInt(own2("timeout"), 10);
       if (Number.isNaN(timeout)) {
@@ -62424,11 +63387,11 @@ var http_default = isHttpAdapterSupported && function httpAdapter(config) {
         );
         return;
       }
-      const handleTimeout = function handleTimeout2() {
+      const handleTimeout = /* @__PURE__ */ __name(function handleTimeout2() {
         if (isDone)
           return;
         abort(createTimeoutError());
-      };
+      }, "handleTimeout");
       if (isNativeTransport && timeout > 0) {
         connectPhaseTimer = setTimeout(handleTimeout, timeout);
       }
@@ -62487,8 +63450,8 @@ var http_default = isHttpAdapterSupported && function httpAdapter(config) {
       data && req.write(data);
       req.end();
     }
-  });
-};
+  }, "dispatchHttpRequest"));
+}, "httpAdapter");
 
 // node_modules/axios/lib/helpers/isURLSameOrigin.js
 var isURLSameOrigin_default = platform_default.hasStandardBrowserEnv ? /* @__PURE__ */ ((origin2, isMSIE) => (url2) => {
@@ -62559,8 +63522,8 @@ var cookies_default = platform_default.hasStandardBrowserEnv ? (
 );
 
 // node_modules/axios/lib/core/mergeConfig.js
-var headersToObject = (thing) => thing instanceof AxiosHeaders_default ? { ...thing } : thing;
-var ownEnumerableKeys = (thing) => {
+var headersToObject = /* @__PURE__ */ __name((thing) => thing instanceof AxiosHeaders_default ? { ...thing } : thing, "headersToObject");
+var ownEnumerableKeys = /* @__PURE__ */ __name((thing) => {
   if (Object.getOwnPropertySymbols && Object.getOwnPropertyDescriptor) {
     return Object.keys(thing).concat(
       Object.getOwnPropertySymbols(thing).filter(
@@ -62569,7 +63532,7 @@ var ownEnumerableKeys = (thing) => {
     );
   }
   return Object.keys(thing);
-};
+}, "ownEnumerableKeys");
 function mergeConfig(config1, config2) {
   config1 = config1 || {};
   config2 = config2 || {};
@@ -62593,6 +63556,7 @@ function mergeConfig(config1, config2) {
     }
     return source;
   }
+  __name(getMergedValue, "getMergedValue");
   function mergeDeepProperties(a, b, prop, caseless) {
     if (!utils_default.isUndefined(b)) {
       return getMergedValue(a, b, prop, caseless);
@@ -62600,11 +63564,13 @@ function mergeConfig(config1, config2) {
       return getMergedValue(void 0, a, prop, caseless);
     }
   }
+  __name(mergeDeepProperties, "mergeDeepProperties");
   function valueFromConfig2(a, b) {
     if (!utils_default.isUndefined(b)) {
       return getMergedValue(void 0, b);
     }
   }
+  __name(valueFromConfig2, "valueFromConfig2");
   function defaultToConfig2(a, b) {
     if (!utils_default.isUndefined(b)) {
       return getMergedValue(void 0, b);
@@ -62612,6 +63578,7 @@ function mergeConfig(config1, config2) {
       return getMergedValue(void 0, a);
     }
   }
+  __name(defaultToConfig2, "defaultToConfig2");
   function getMergedTransitionalOption(prop) {
     const transitional2 = utils_default.hasOwnProp(config2, "transitional") ? config2.transitional : void 0;
     if (!utils_default.isUndefined(transitional2)) {
@@ -62629,6 +63596,7 @@ function mergeConfig(config1, config2) {
     }
     return void 0;
   }
+  __name(getMergedTransitionalOption, "getMergedTransitionalOption");
   function mergeDirectKeys(a, b, prop) {
     if (utils_default.hasOwnProp(config2, prop)) {
       return getMergedValue(a, b);
@@ -62636,6 +63604,7 @@ function mergeConfig(config1, config2) {
       return getMergedValue(void 0, a);
     }
   }
+  __name(mergeDirectKeys, "mergeDirectKeys");
   const mergeMap = {
     url: valueFromConfig2,
     method: valueFromConfig2,
@@ -62668,7 +63637,7 @@ function mergeConfig(config1, config2) {
     validateStatus: mergeDirectKeys,
     headers: (a, b, prop) => mergeDeepProperties(headersToObject(a), headersToObject(b), prop, true)
   };
-  utils_default.forEach(ownEnumerableKeys({ ...config1, ...config2 }), function computeConfigValue(prop) {
+  utils_default.forEach(ownEnumerableKeys({ ...config1, ...config2 }), /* @__PURE__ */ __name(function computeConfigValue(prop) {
     if (prop === "__proto__" || prop === "constructor" || prop === "prototype")
       return;
     const merge2 = utils_default.hasOwnProp(mergeMap, prop) ? mergeMap[prop] : mergeDeepProperties;
@@ -62676,7 +63645,7 @@ function mergeConfig(config1, config2) {
     const b = utils_default.hasOwnProp(config2, prop) ? config2[prop] : void 0;
     const configValue = merge2(a, b, prop);
     utils_default.isUndefined(configValue) && merge2 !== mergeDirectKeys || (config[prop] = configValue);
-  });
+  }, "computeConfigValue"));
   if (utils_default.hasOwnProp(config2, "validateStatus") && utils_default.isUndefined(config2.validateStatus) && getMergedTransitionalOption("validateStatusUndefinedResolves") === false) {
     if (utils_default.hasOwnProp(config1, "validateStatus")) {
       config.validateStatus = getMergedValue(void 0, config1.validateStatus);
@@ -62686,15 +63655,16 @@ function mergeConfig(config1, config2) {
   }
   return config;
 }
+__name(mergeConfig, "mergeConfig");
 
 // node_modules/axios/lib/helpers/resolveConfig.js
-var encodeUTF8 = (str) => encodeURIComponent(str).replace(
+var encodeUTF8 = /* @__PURE__ */ __name((str) => encodeURIComponent(str).replace(
   /%([0-9A-F]{2})/gi,
   (_, hex) => String.fromCharCode(parseInt(hex, 16))
-);
+), "encodeUTF8");
 function resolveConfig(config) {
   const newConfig = mergeConfig({}, config);
-  const own2 = (key) => utils_default.hasOwnProp(newConfig, key) ? newConfig[key] : void 0;
+  const own2 = /* @__PURE__ */ __name((key) => utils_default.hasOwnProp(newConfig, key) ? newConfig[key] : void 0, "own");
   const data = own2("data");
   let withXSRFToken = own2("withXSRFToken");
   const xsrfHeaderName = own2("xsrfHeaderName");
@@ -62744,12 +63714,13 @@ function resolveConfig(config) {
   }
   return newConfig;
 }
+__name(resolveConfig, "resolveConfig");
 var resolveConfig_default = resolveConfig;
 
 // node_modules/axios/lib/adapters/xhr.js
 var isXHRAdapterSupported = typeof XMLHttpRequest !== "undefined";
 var xhr_default = isXHRAdapterSupported && function(config) {
-  return new Promise(function dispatchXhrRequest(resolve, reject) {
+  return new Promise(/* @__PURE__ */ __name(function dispatchXhrRequest(resolve, reject) {
     const _config = resolveConfig_default(config);
     let requestData = _config.data;
     const requestHeaders = AxiosHeaders_default.from(_config.headers).normalize();
@@ -62763,6 +63734,7 @@ var xhr_default = isXHRAdapterSupported && function(config) {
       _config.cancelToken && _config.cancelToken.unsubscribe(onCanceled);
       _config.signal && _config.signal.removeEventListener("abort", onCanceled);
     }
+    __name(done, "done");
     let request = new XMLHttpRequest();
     request.open(_config.method.toUpperCase(), _config.url, true);
     request.timeout = _config.timeout;
@@ -62803,22 +63775,23 @@ var xhr_default = isXHRAdapterSupported && function(config) {
         request
       };
       settle(
-        function _resolve(value) {
+        /* @__PURE__ */ __name(function _resolve(value) {
           resolve(value);
           done();
-        },
-        function _reject(err) {
+        }, "_resolve"),
+        /* @__PURE__ */ __name(function _reject(err) {
           reject(err);
           done();
-        },
+        }, "_reject"),
         response
       );
       request = null;
     }
+    __name(onloadend, "onloadend");
     if ("onloadend" in request) {
       request.onloadend = onloadend;
     } else {
-      request.onreadystatechange = function handleLoad() {
+      request.onreadystatechange = /* @__PURE__ */ __name(function handleLoad() {
         if (!request || request.readyState !== 4) {
           return;
         }
@@ -62826,25 +63799,25 @@ var xhr_default = isXHRAdapterSupported && function(config) {
           return;
         }
         setTimeout(onloadend);
-      };
+      }, "handleLoad");
     }
-    request.onabort = function handleAbort() {
+    request.onabort = /* @__PURE__ */ __name(function handleAbort() {
       if (!request) {
         return;
       }
       reject(new AxiosError_default("Request aborted", AxiosError_default.ECONNABORTED, config, request));
       done();
       request = null;
-    };
-    request.onerror = function handleError(event) {
+    }, "handleAbort");
+    request.onerror = /* @__PURE__ */ __name(function handleError(event) {
       const msg = event && event.message ? event.message : "Network Error";
       const err = new AxiosError_default(msg, AxiosError_default.ERR_NETWORK, config, request);
       err.event = event || null;
       reject(err);
       done();
       request = null;
-    };
-    request.ontimeout = function handleTimeout() {
+    }, "handleError");
+    request.ontimeout = /* @__PURE__ */ __name(function handleTimeout() {
       let timeoutErrorMessage = _config.timeout ? "timeout of " + _config.timeout + "ms exceeded" : "timeout exceeded";
       const transitional2 = _config.transitional || transitional_default;
       if (_config.timeoutErrorMessage) {
@@ -62860,12 +63833,12 @@ var xhr_default = isXHRAdapterSupported && function(config) {
       );
       done();
       request = null;
-    };
+    }, "handleTimeout");
     requestData === void 0 && requestHeaders.setContentType(null);
     if ("setRequestHeader" in request) {
-      utils_default.forEach(toByteStringHeaderObject(requestHeaders), function setRequestHeader(val, key) {
+      utils_default.forEach(toByteStringHeaderObject(requestHeaders), /* @__PURE__ */ __name(function setRequestHeader(val, key) {
         request.setRequestHeader(key, val);
-      });
+      }, "setRequestHeader"));
     }
     if (!utils_default.isUndefined(_config.withCredentials)) {
       request.withCredentials = !!_config.withCredentials;
@@ -62886,7 +63859,7 @@ var xhr_default = isXHRAdapterSupported && function(config) {
       request.upload.addEventListener("loadend", flushUpload);
     }
     if (_config.cancelToken || _config.signal) {
-      onCanceled = (cancel) => {
+      onCanceled = /* @__PURE__ */ __name((cancel) => {
         if (!request) {
           return;
         }
@@ -62894,7 +63867,7 @@ var xhr_default = isXHRAdapterSupported && function(config) {
         request.abort();
         done();
         request = null;
-      };
+      }, "onCanceled");
       _config.cancelToken && _config.cancelToken.subscribe(onCanceled);
       if (_config.signal) {
         _config.signal.aborted ? onCanceled() : _config.signal.addEventListener("abort", onCanceled);
@@ -62913,18 +63886,18 @@ var xhr_default = isXHRAdapterSupported && function(config) {
       return;
     }
     request.send(requestData || null);
-  });
+  }, "dispatchXhrRequest"));
 };
 
 // node_modules/axios/lib/helpers/composeSignals.js
-var composeSignals = (signals, timeout) => {
+var composeSignals = /* @__PURE__ */ __name((signals, timeout) => {
   signals = signals ? signals.filter(Boolean) : [];
   if (!timeout && !signals.length) {
     return;
   }
   const controller = new AbortController();
   let aborted = false;
-  const onabort = function(reason) {
+  const onabort = /* @__PURE__ */ __name(function(reason) {
     if (!aborted) {
       aborted = true;
       unsubscribe();
@@ -62933,12 +63906,12 @@ var composeSignals = (signals, timeout) => {
         err instanceof AxiosError_default ? err : new CanceledError_default(err instanceof Error ? err.message : err)
       );
     }
-  };
+  }, "onabort");
   let timer = timeout && setTimeout(() => {
     timer = null;
     onabort(new AxiosError_default(`timeout of ${timeout}ms exceeded`, AxiosError_default.ETIMEDOUT));
   }, timeout);
-  const unsubscribe = () => {
+  const unsubscribe = /* @__PURE__ */ __name(() => {
     if (!signals) {
       return;
     }
@@ -62948,7 +63921,7 @@ var composeSignals = (signals, timeout) => {
       signal2.unsubscribe ? signal2.unsubscribe(onabort) : signal2.removeEventListener("abort", onabort);
     });
     signals = null;
-  };
+  }, "unsubscribe");
   signals.forEach((signal2) => {
     if (aborted) {
       return;
@@ -62962,11 +63935,11 @@ var composeSignals = (signals, timeout) => {
   const { signal } = controller;
   signal.unsubscribe = () => utils_default.asap(unsubscribe);
   return signal;
-};
+}, "composeSignals");
 var composeSignals_default = composeSignals;
 
 // node_modules/axios/lib/helpers/trackStream.js
-var streamChunk = function* (chunk, chunkSize) {
+var streamChunk = /* @__PURE__ */ __name(function* (chunk, chunkSize) {
   let len = chunk.byteLength;
   if (!chunkSize || len < chunkSize) {
     yield chunk;
@@ -62979,13 +63952,13 @@ var streamChunk = function* (chunk, chunkSize) {
     yield chunk.slice(pos, end);
     pos = end;
   }
-};
-var readBytes = async function* (iterable, chunkSize) {
+}, "streamChunk");
+var readBytes = /* @__PURE__ */ __name(async function* (iterable, chunkSize) {
   for await (const chunk of readStream(iterable)) {
     yield* streamChunk(chunk, chunkSize);
   }
-};
-var readStream = async function* (stream4) {
+}, "readBytes");
+var readStream = /* @__PURE__ */ __name(async function* (stream4) {
   if (stream4[Symbol.asyncIterator]) {
     yield* stream4;
     return;
@@ -63002,17 +63975,17 @@ var readStream = async function* (stream4) {
   } finally {
     await reader.cancel();
   }
-};
-var trackStream = (stream4, chunkSize, onProgress, onFinish) => {
+}, "readStream");
+var trackStream = /* @__PURE__ */ __name((stream4, chunkSize, onProgress, onFinish) => {
   const iterator2 = readBytes(stream4, chunkSize);
   let bytes = 0;
   let done;
-  let _onFinish = (e) => {
+  let _onFinish = /* @__PURE__ */ __name((e) => {
     if (!done) {
       done = true;
       onFinish && onFinish(e);
     }
-  };
+  }, "_onFinish");
   return new ReadableStream(
     {
       async pull(controller) {
@@ -63043,7 +64016,7 @@ var trackStream = (stream4, chunkSize, onProgress, onFinish) => {
       highWaterMark: 2
     }
   );
-};
+}, "trackStream");
 
 // node_modules/axios/lib/adapters/fetch.js
 var DEFAULT_CHUNK_SIZE = 64 * 1024;
@@ -63059,11 +64032,11 @@ var DEFAULT_REQUEST_OPTIONS = {
   window: null
 };
 var { isFunction: isFunction2 } = utils_default;
-var encodeUTF82 = (str) => encodeURIComponent(str).replace(
+var encodeUTF82 = /* @__PURE__ */ __name((str) => encodeURIComponent(str).replace(
   /%([0-9A-F]{2})/gi,
   (_, hex) => String.fromCharCode(parseInt(hex, 16))
-);
-var decodeURIComponentSafe2 = (value) => {
+), "encodeUTF8");
+var decodeURIComponentSafe2 = /* @__PURE__ */ __name((value) => {
   if (!utils_default.isString(value)) {
     return value;
   }
@@ -63072,23 +64045,23 @@ var decodeURIComponentSafe2 = (value) => {
   } catch (error) {
     return value;
   }
-};
-var test = (fn, ...args) => {
+}, "decodeURIComponentSafe");
+var test = /* @__PURE__ */ __name((fn, ...args) => {
   try {
     return !!fn(...args);
   } catch (e) {
     return false;
   }
-};
-var maybeWithAuthCredentials = (url2) => {
+}, "test");
+var maybeWithAuthCredentials = /* @__PURE__ */ __name((url2) => {
   const protocolIndex = url2.indexOf("://");
   let urlToCheck = url2;
   if (protocolIndex !== -1) {
     urlToCheck = urlToCheck.slice(protocolIndex + 3);
   }
   return urlToCheck.includes("@") || urlToCheck.includes(":");
-};
-var factory = (env) => {
+}, "maybeWithAuthCredentials");
+var factory = /* @__PURE__ */ __name((env) => {
   const globalObject = utils_default.global !== void 0 && utils_default.global !== null ? utils_default.global : globalThis;
   const { ReadableStream: ReadableStream2, TextEncoder: TextEncoder2 } = globalObject;
   env = utils_default.merge.call(
@@ -63145,7 +64118,7 @@ var factory = (env) => {
       });
     });
   })();
-  const getBodyLength = async (body) => {
+  const getBodyLength = /* @__PURE__ */ __name(async (body) => {
     if (body == null) {
       return 0;
     }
@@ -63168,11 +64141,11 @@ var factory = (env) => {
     if (utils_default.isString(body)) {
       return (await encodeText(body)).byteLength;
     }
-  };
-  const resolveBodyLength = async (headers, body) => {
+  }, "getBodyLength");
+  const resolveBodyLength = /* @__PURE__ */ __name(async (headers, body) => {
     const length = utils_default.toFiniteNumber(headers.getContentLength());
     return length == null ? getBodyLength(body) : length;
-  };
+  }, "resolveBodyLength");
   return async (config) => {
     let {
       url: url2,
@@ -63193,7 +64166,7 @@ var factory = (env) => {
     } = resolveConfig_default(config);
     const hasMaxContentLength = utils_default.isNumber(maxContentLength) && maxContentLength > -1;
     const hasMaxBodyLength = utils_default.isNumber(maxBodyLength) && maxBodyLength > -1;
-    const own2 = (key) => utils_default.hasOwnProp(config, key) ? config[key] : void 0;
+    const own2 = /* @__PURE__ */ __name((key) => utils_default.hasOwnProp(config, key) ? config[key] : void 0, "own");
     let _fetch = envFetch || fetch;
     responseType = responseType ? (responseType + "").toLowerCase() : "text";
     let composedSignal = composeSignals_default(
@@ -63206,12 +64179,12 @@ var factory = (env) => {
     });
     let requestContentLength;
     let pendingBodyError = null;
-    const maxBodyLengthError = () => new AxiosError_default(
+    const maxBodyLengthError = /* @__PURE__ */ __name(() => new AxiosError_default(
       "Request body larger than maxBodyLength limit",
       AxiosError_default.ERR_BAD_REQUEST,
       config,
       request
-    );
+    ), "maxBodyLengthError");
     try {
       let auth = void 0;
       const configAuth = own2("auth");
@@ -63267,7 +64240,7 @@ var factory = (env) => {
         }
       }
       const mustEnforceStreamBody = hasMaxBodyLength && (utils_default.isReadableStream(data) || utils_default.isStream(data));
-      const trackRequestStream = (stream4, onProgress, flush) => trackStream(
+      const trackRequestStream = /* @__PURE__ */ __name((stream4, onProgress, flush) => trackStream(
         stream4,
         DEFAULT_CHUNK_SIZE,
         (loadedBytes) => {
@@ -63277,7 +64250,7 @@ var factory = (env) => {
           onProgress && onProgress(loadedBytes);
         },
         flush
-      );
+      ), "trackRequestStream");
       if (supportsRequestStream && method2 !== "get" && method2 !== "head" && (onUploadProgress || mustEnforceStreamBody)) {
         requestContentLength = requestContentLength == null ? await resolveBodyLength(headers, data) : requestContentLength;
         if (requestContentLength !== 0 || mustEnforceStreamBody) {
@@ -63381,7 +64354,7 @@ var factory = (env) => {
           progressEventReducer(asyncDecorator(onDownloadProgress), true)
         ) || [];
         let bytesRead = 0;
-        const onChunkProgress = (loadedBytes) => {
+        const onChunkProgress = /* @__PURE__ */ __name((loadedBytes) => {
           if (hasMaxContentLength) {
             bytesRead = loadedBytes;
             if (bytesRead > maxContentLength) {
@@ -63394,7 +64367,7 @@ var factory = (env) => {
             }
           }
           onProgress && onProgress(loadedBytes);
-        };
+        }, "onChunkProgress");
         response = new Response(
           trackStream(response.body, DEFAULT_CHUNK_SIZE, onChunkProgress, () => {
             flush && flush();
@@ -63484,9 +64457,9 @@ var factory = (env) => {
       throw AxiosError_default.from(err, err && err.code, config, request, err && err.response);
     }
   };
-};
+}, "factory");
 var seedCache = /* @__PURE__ */ new Map();
-var getFetch = (config) => {
+var getFetch = /* @__PURE__ */ __name((config) => {
   let env = config && config.env || {};
   const { fetch: fetch2, Request, Response } = env;
   const seeds = [Request, Response, fetch2];
@@ -63498,7 +64471,7 @@ var getFetch = (config) => {
     map = target;
   }
   return target;
-};
+}, "getFetch");
 var adapter = getFetch();
 
 // node_modules/axios/lib/adapters/adapters.js
@@ -63518,8 +64491,8 @@ utils_default.forEach(knownAdapters, (fn, value) => {
     Object.defineProperty(fn, "adapterName", { __proto__: null, value });
   }
 });
-var renderReason = (reason) => `- ${reason}`;
-var isResolvedHandle = (adapter2) => utils_default.isFunction(adapter2) || adapter2 === null || adapter2 === false;
+var renderReason = /* @__PURE__ */ __name((reason) => `- ${reason}`, "renderReason");
+var isResolvedHandle = /* @__PURE__ */ __name((adapter2) => utils_default.isFunction(adapter2) || adapter2 === null || adapter2 === false, "isResolvedHandle");
 function getAdapter(adapters, config) {
   adapters = utils_default.isArray(adapters) ? adapters : [adapters];
   const { length } = adapters;
@@ -63553,6 +64526,7 @@ function getAdapter(adapters, config) {
   }
   return adapter2;
 }
+__name(getAdapter, "getAdapter");
 var adapters_default = {
   /**
    * Resolve an adapter from a list of adapter names or functions.
@@ -63575,6 +64549,7 @@ function throwIfCancellationRequested(config) {
     throw new CanceledError_default(null, config);
   }
 }
+__name(throwIfCancellationRequested, "throwIfCancellationRequested");
 function dispatchRequest(_config) {
   const config = utils_default.toSafeFlatObject(_config);
   throwIfCancellationRequested(config);
@@ -63585,7 +64560,7 @@ function dispatchRequest(_config) {
   }
   const adapter2 = adapters_default.getAdapter(config.adapter || defaults_default.adapter, config);
   return adapter2(config).then(
-    function onAdapterResolution(response) {
+    /* @__PURE__ */ __name(function onAdapterResolution(response) {
       throwIfCancellationRequested(config);
       config.response = response;
       try {
@@ -63595,8 +64570,8 @@ function dispatchRequest(_config) {
       }
       response.headers = AxiosHeaders_default.from(response.headers);
       return response;
-    },
-    function onAdapterRejection(reason) {
+    }, "onAdapterResolution"),
+    /* @__PURE__ */ __name(function onAdapterRejection(reason) {
       if (!isCancel(reason)) {
         throwIfCancellationRequested(config);
         if (reason && reason.response) {
@@ -63614,22 +64589,24 @@ function dispatchRequest(_config) {
         }
       }
       return Promise.reject(reason);
-    }
+    }, "onAdapterRejection")
   );
 }
+__name(dispatchRequest, "dispatchRequest");
 
 // node_modules/axios/lib/helpers/validator.js
 var validators = {};
 ["object", "boolean", "number", "function", "string", "symbol"].forEach((type, i) => {
-  validators[type] = function validator(thing) {
+  validators[type] = /* @__PURE__ */ __name(function validator(thing) {
     return typeof thing === type || "a" + (i < 1 ? "n " : " ") + type;
-  };
+  }, "validator");
 });
 var deprecatedWarnings = {};
-validators.transitional = function transitional(validator, version, message) {
+validators.transitional = /* @__PURE__ */ __name(function transitional(validator, version, message) {
   function formatMessage(opt, desc) {
     return "[Axios v" + VERSION + "] Transitional option '" + opt + "'" + desc + (message ? ". " + message : "");
   }
+  __name(formatMessage, "formatMessage");
   return (value, opt, opts) => {
     if (validator === false) {
       throw new AxiosError_default(
@@ -63648,13 +64625,13 @@ validators.transitional = function transitional(validator, version, message) {
     }
     return validator ? validator(value, opt, opts) : true;
   };
-};
-validators.spelling = function spelling(correctSpelling) {
+}, "transitional");
+validators.spelling = /* @__PURE__ */ __name(function spelling(correctSpelling) {
   return (value, opt) => {
     console.warn(`${opt} is likely a misspelling of ${correctSpelling}`);
     return true;
   };
-};
+}, "spelling");
 function assertOptions(options, schema, allowUnknown) {
   if (typeof options !== "object" || options === null) {
     throw new AxiosError_default("options must be an object", AxiosError_default.ERR_BAD_OPTION_VALUE);
@@ -63680,6 +64657,7 @@ function assertOptions(options, schema, allowUnknown) {
     }
   }
 }
+__name(assertOptions, "assertOptions");
 var validator_default = {
   assertOptions,
   validators
@@ -63688,6 +64666,9 @@ var validator_default = {
 // node_modules/axios/lib/core/Axios.js
 var validators2 = validator_default.validators;
 var Axios = class {
+  static {
+    __name(this, "Axios");
+  }
   constructor(instanceConfig) {
     this.defaults = instanceConfig || {};
     this.interceptors = {
@@ -63794,7 +64775,7 @@ var Axios = class {
     config.headers = AxiosHeaders_default.concat(contextHeaders, headers);
     const requestInterceptorChain = [];
     let synchronousRequestInterceptors = true;
-    this.interceptors.request.forEach(function unshiftRequestInterceptors(interceptor) {
+    this.interceptors.request.forEach(/* @__PURE__ */ __name(function unshiftRequestInterceptors(interceptor) {
       if (typeof interceptor.runWhen === "function" && interceptor.runWhen(config) === false) {
         return;
       }
@@ -63806,11 +64787,11 @@ var Axios = class {
       } else {
         requestInterceptorChain.push(interceptor.fulfilled, interceptor.rejected);
       }
-    });
+    }, "unshiftRequestInterceptors"));
     const responseInterceptorChain = [];
-    this.interceptors.response.forEach(function pushResponseInterceptors(interceptor) {
+    this.interceptors.response.forEach(/* @__PURE__ */ __name(function pushResponseInterceptors(interceptor) {
       responseInterceptorChain.push(interceptor.fulfilled, interceptor.rejected);
-    });
+    }, "pushResponseInterceptors"));
     let promise;
     let i = 0;
     let len;
@@ -63870,7 +64851,7 @@ var Axios = class {
     return buildURL(fullPath, config.params, config.paramsSerializer);
   }
 };
-utils_default.forEach(["delete", "get", "head", "options"], function forEachMethodNoData(method2) {
+utils_default.forEach(["delete", "get", "head", "options"], /* @__PURE__ */ __name(function forEachMethodNoData(method2) {
   Axios.prototype[method2] = function(url2, config) {
     return this.request(
       mergeConfig(config || {}, {
@@ -63880,10 +64861,10 @@ utils_default.forEach(["delete", "get", "head", "options"], function forEachMeth
       })
     );
   };
-});
-utils_default.forEach(["post", "put", "patch", "query"], function forEachMethodWithData(method2) {
+}, "forEachMethodNoData"));
+utils_default.forEach(["post", "put", "patch", "query"], /* @__PURE__ */ __name(function forEachMethodWithData(method2) {
   function generateHTTPMethod(isForm) {
-    return function httpMethod(url2, data, config) {
+    return /* @__PURE__ */ __name(function httpMethod(url2, data, config) {
       return this.request(
         mergeConfig(config || {}, {
           method: method2,
@@ -63894,25 +64875,29 @@ utils_default.forEach(["post", "put", "patch", "query"], function forEachMethodW
           data
         })
       );
-    };
+    }, "httpMethod");
   }
+  __name(generateHTTPMethod, "generateHTTPMethod");
   Axios.prototype[method2] = generateHTTPMethod();
   if (method2 !== "query") {
     Axios.prototype[method2 + "Form"] = generateHTTPMethod(true);
   }
-});
+}, "forEachMethodWithData"));
 var Axios_default = Axios;
 
 // node_modules/axios/lib/cancel/CancelToken.js
 var CancelToken = class _CancelToken {
+  static {
+    __name(this, "CancelToken");
+  }
   constructor(executor) {
     if (typeof executor !== "function") {
       throw new TypeError("executor must be a function.");
     }
     let resolvePromise;
-    this.promise = new Promise(function promiseExecutor(resolve) {
+    this.promise = new Promise(/* @__PURE__ */ __name(function promiseExecutor(resolve) {
       resolvePromise = resolve;
-    });
+    }, "promiseExecutor"));
     const token = this;
     this.promise.then((cancel) => {
       if (!token._listeners)
@@ -63929,18 +64914,18 @@ var CancelToken = class _CancelToken {
         token.subscribe(resolve);
         _resolve = resolve;
       }).then(onfulfilled);
-      promise.cancel = function reject() {
+      promise.cancel = /* @__PURE__ */ __name(function reject() {
         token.unsubscribe(_resolve);
-      };
+      }, "reject");
       return promise;
     };
-    executor(function cancel(message, config, request) {
+    executor(/* @__PURE__ */ __name(function cancel(message, config, request) {
       if (token.reason) {
         return;
       }
       token.reason = new CanceledError_default(message, config, request);
       resolvePromise(token.reason);
-    });
+    }, "cancel"));
   }
   /**
    * Throws a `CanceledError` if cancellation has been requested.
@@ -63978,9 +64963,9 @@ var CancelToken = class _CancelToken {
   }
   toAbortSignal() {
     const controller = new AbortController();
-    const abort = (err) => {
+    const abort = /* @__PURE__ */ __name((err) => {
       controller.abort(err);
-    };
+    }, "abort");
     this.subscribe(abort);
     controller.signal.unsubscribe = () => this.unsubscribe(abort);
     return controller.signal;
@@ -63991,9 +64976,9 @@ var CancelToken = class _CancelToken {
    */
   static source() {
     let cancel;
-    const token = new _CancelToken(function executor(c) {
+    const token = new _CancelToken(/* @__PURE__ */ __name(function executor(c) {
       cancel = c;
-    });
+    }, "executor"));
     return {
       token,
       cancel
@@ -64004,15 +64989,17 @@ var CancelToken_default = CancelToken;
 
 // node_modules/axios/lib/helpers/spread.js
 function spread(callback) {
-  return function wrap(arr) {
+  return /* @__PURE__ */ __name(function wrap(arr) {
     return callback.apply(null, arr);
-  };
+  }, "wrap");
 }
+__name(spread, "spread");
 
 // node_modules/axios/lib/helpers/isAxiosError.js
 function isAxiosError(payload) {
   return utils_default.isObject(payload) && payload.isAxiosError === true;
 }
+__name(isAxiosError, "isAxiosError");
 
 // node_modules/axios/lib/helpers/HttpStatusCode.js
 var HttpStatusCode = {
@@ -64108,11 +65095,12 @@ function createInstance(defaultConfig) {
   const instance = bind(Axios_default.prototype.request, context);
   utils_default.extend(instance, Axios_default.prototype, context, { allOwnKeys: true });
   utils_default.extend(instance, context, null, { allOwnKeys: true });
-  instance.create = function create2(instanceConfig) {
+  instance.create = /* @__PURE__ */ __name(function create2(instanceConfig) {
     return createInstance(mergeConfig(defaultConfig, instanceConfig));
-  };
+  }, "create");
   return instance;
 }
+__name(createInstance, "createInstance");
 var axios = createInstance(defaults_default);
 axios.Axios = Axios_default;
 axios.CanceledError = CanceledError_default;
@@ -64122,9 +65110,9 @@ axios.VERSION = VERSION;
 axios.toFormData = toFormData_default;
 axios.AxiosError = AxiosError_default;
 axios.Cancel = axios.CanceledError;
-axios.all = function all(promises) {
+axios.all = /* @__PURE__ */ __name(function all(promises) {
   return Promise.all(promises);
-};
+}, "all");
 axios.spread = spread;
 axios.isAxiosError = isAxiosError;
 axios.mergeConfig = mergeConfig;
@@ -64161,6 +65149,9 @@ var import_bitcoincashjs_lib = __toESM(require_src4(), 1);
 var import_ecashaddrjs = __toESM(require_cashaddr(), 1);
 var import_coininfo = __toESM(require_coininfo(), 1);
 var Address = class {
+  static {
+    __name(this, "Address");
+  }
   constructor(config) {
     const tmp = {};
     if (!config || !config.restURL)
@@ -65016,6 +66007,7 @@ function encodeVarint(value) {
   buffer.writeUInt32LE(value, 1);
   return buffer;
 }
+__name(encodeVarint, "encodeVarint");
 function magicHash(message) {
   const messageBuffer = Buffer.isBuffer(message) ? message : Buffer.from(message, "utf8");
   return import_bitcoincashjs_lib2.default.crypto.hash256(Buffer.concat([
@@ -65024,6 +66016,7 @@ function magicHash(message) {
     messageBuffer
   ]));
 }
+__name(magicHash, "magicHash");
 function recoverPublicKey(hash, signature, recovery) {
   const n = curve.n;
   const G2 = curve.G;
@@ -65049,6 +66042,7 @@ function recoverPublicKey(hash, signature, recovery) {
     return null;
   return Q;
 }
+__name(recoverPublicKey, "recoverPublicKey");
 function sign(message, keyPair) {
   const hash = magicHash(message);
   const signature = keyPair.sign(hash);
@@ -65063,6 +66057,7 @@ function sign(message, keyPair) {
   }
   throw new Error("Unable to sign message");
 }
+__name(sign, "sign");
 function verify(message, address, signature) {
   const signatureBuffer = Buffer.isBuffer(signature) ? signature : Buffer.from(signature, "base64");
   const parsed = import_bitcoincashjs_lib2.default.ECSignature.parseCompact(signatureBuffer);
@@ -65074,6 +66069,7 @@ function verify(message, address, signature) {
   const expected = import_bitcoincashjs_lib2.default.address.fromBase58Check(address).hash;
   return actual.equals(expected);
 }
+__name(verify, "verify");
 var message_default = {
   sign,
   verify
@@ -65087,6 +66083,9 @@ var import_bip38 = __toESM(require_bip38(), 1);
 var import_wif = __toESM(require_wif(), 1);
 var import_safe_buffer = __toESM(require_safe_buffer(), 1);
 var BitcoinCash = class {
+  static {
+    __name(this, "BitcoinCash");
+  }
   constructor(address) {
     this._address = address;
   }
@@ -65579,6 +66578,9 @@ var bitcoincash_default = BitcoinCash;
 var import_bitcoincashjs_lib4 = __toESM(require_src4(), 1);
 var import_coininfo3 = __toESM(require_coininfo(), 1);
 var ECPair = class _ECPair {
+  static {
+    __name(this, "ECPair");
+  }
   static setAddress(address) {
     _ECPair._address = address;
   }
@@ -65740,6 +66742,9 @@ var ecpair_default = ECPair;
 
 // node_modules/@psf/bch-js/src/blockchain.js
 var Blockchain = class {
+  static {
+    __name(this, "Blockchain");
+  }
   constructor(config) {
     this.restURL = config.restURL;
     this.authToken = config.authToken;
@@ -66574,6 +67579,9 @@ var blockchain_default = Blockchain;
 
 // node_modules/@psf/bch-js/src/electrumx.js
 var ElectrumX = class {
+  static {
+    __name(this, "ElectrumX");
+  }
   constructor(config) {
     this.restURL = config.restURL;
     this.authToken = config.authToken;
@@ -67249,6 +68257,9 @@ var electrumx_default = ElectrumX;
 
 // node_modules/@psf/bch-js/src/raw-transactions.js
 var RawTransactions = class {
+  static {
+    __name(this, "RawTransactions");
+  }
   constructor(config) {
     this.restURL = config.restURL;
     this.authToken = config.authToken;
@@ -67732,6 +68743,9 @@ var import_coininfo4 = __toESM(require_coininfo(), 1);
 var import_bip66 = __toESM(require_bip66(), 1);
 var import_bc_bip68 = __toESM(require_bc_bip68(), 1);
 var TransactionBuilder = class _TransactionBuilder {
+  static {
+    __name(this, "TransactionBuilder");
+  }
   static setAddress(address) {
     _TransactionBuilder._address = address;
   }
@@ -67914,6 +68928,7 @@ function isBCHNetwork(network) {
     return true;
   return network.startsWith("bip122:");
 }
+__name(isBCHNetwork, "isBCHNetwork");
 function createSigner(privateKeyWIF, paymentAmountSats) {
   const addressLib = new address_default({});
   const ecpair = ecpair_default.fromWIF(privateKeyWIF);
@@ -67928,6 +68943,7 @@ function createSigner(privateKeyWIF, paymentAmountSats) {
     }
   };
 }
+__name(createSigner, "createSigner");
 function selectPaymentRequirements(accepts = []) {
   const bchRequirements = accepts.filter((req) => {
     return isBCHNetwork(req?.network) && req?.scheme === "utxo";
@@ -67937,6 +68953,7 @@ function selectPaymentRequirements(accepts = []) {
   }
   return bchRequirements[0];
 }
+__name(selectPaymentRequirements, "selectPaymentRequirements");
 async function createPaymentHeader(signer, paymentRequirements, x402Version = 2, txid = null, vout = null, resource = null, extensions = null) {
   const amountRequired = paymentRequirements.amount || paymentRequirements.minAmountRequired;
   const isCheckMyTabMode = txid === "*";
@@ -67969,12 +68986,14 @@ async function createPaymentHeader(signer, paymentRequirements, x402Version = 2,
   };
   return JSON.stringify(paymentHeader);
 }
+__name(createPaymentHeader, "createPaymentHeader");
 function ensureAddressCodec() {
   if (transaction_builder_default._address)
     return;
   const address = new address_default({});
   transaction_builder_default.setAddress(address);
 }
+__name(ensureAddressCodec, "ensureAddressCodec");
 async function sendPayment(signer, paymentRequirements, bchServerConfig = {}) {
   const { bchServerURL, bearerToken } = bchServerConfig;
   if (!bchServerURL) {
@@ -68027,6 +69046,7 @@ async function sendPayment(signer, paymentRequirements, bchServerConfig = {}) {
     satsSent: paymentAmountSats
   };
 }
+__name(sendPayment, "sendPayment");
 function readPaymentRequired(response) {
   const paymentRequiredHeader = response.headers?.["payment-required"] || response.headers?.["PAYMENT-REQUIRED"];
   if (paymentRequiredHeader) {
@@ -68038,6 +69058,7 @@ function readPaymentRequired(response) {
   }
   return response.data || {};
 }
+__name(readPaymentRequired, "readPaymentRequired");
 function withPaymentInterceptor(axiosInstance, signer, paymentRequirementsSelectorOrConfig, maybeConfig) {
   let paymentRequirementsSelector = selectPaymentRequirements;
   let bchServerConfig = {};
@@ -68131,11 +69152,15 @@ function withPaymentInterceptor(axiosInstance, signer, paymentRequirementsSelect
   );
   return axiosInstance;
 }
+__name(withPaymentInterceptor, "withPaymentInterceptor");
 
 // node_modules/@psf/bch-js/src/crypto.js
 var import_randombytes = __toESM(require_randombytes(), 1);
 var import_bitcoincashjs_lib6 = __toESM(require_src4(), 1);
 var Crypto = class {
+  static {
+    __name(this, "Crypto");
+  }
   /**
    * @api Crypto.sha256() sha256()
    * @apiName sha256
@@ -68268,6 +69293,9 @@ var crypto_default = Crypto;
 
 // node_modules/@psf/bch-js/src/util.js
 var Util = class {
+  static {
+    __name(this, "Util");
+  }
   constructor(config) {
     this.restURL = config.restURL;
     this.authToken = config.authToken;
@@ -68460,6 +69488,9 @@ var util_default = Util;
 
 // node_modules/@psf/bch-js/src/control.js
 var Control = class {
+  static {
+    __name(this, "Control");
+  }
   constructor(config) {
     this.restURL = config.restURL;
     this.authToken = config.authToken;
@@ -68560,6 +69591,9 @@ var control_default = Control;
 
 // node_modules/@psf/bch-js/src/generating.js
 var Generating = class {
+  static {
+    __name(this, "Generating");
+  }
   constructor(config) {
     this.restURL = config.restURL;
     this.authToken = config.authToken;
@@ -68589,6 +69623,9 @@ var generating_default = Generating;
 
 // node_modules/@psf/bch-js/src/mining.js
 var Mining = class {
+  static {
+    __name(this, "Mining");
+  }
   constructor(config) {
     this.restURL = config.restURL;
     this.authToken = config.authToken;
@@ -68665,6 +69702,9 @@ var import_bitcoincashjs_lib7 = __toESM(require_src4(), 1);
 var import_safe_buffer2 = __toESM(require_safe_buffer(), 1);
 var import_wif2 = __toESM(require_wif(), 1);
 var Mnemonic = class {
+  static {
+    __name(this, "Mnemonic");
+  }
   constructor(address) {
     this._address = address;
   }
@@ -68978,7 +70018,7 @@ var Mnemonic = class {
   }
 };
 var mnemonic_default = Mnemonic;
-var _extend = function(dst) {
+var _extend = /* @__PURE__ */ __name(function(dst) {
   const sources = Array.prototype.slice.call(arguments, 1);
   for (let i = 0; i < sources.length; ++i) {
     const src = sources[i];
@@ -68987,12 +70027,12 @@ var _extend = function(dst) {
         dst[p] = src[p];
   }
   return dst;
-};
-var _defer = function(func) {
+}, "_extend");
+var _defer = /* @__PURE__ */ __name(function(func) {
   if (typeof setImmediate === "function")
     return setImmediate(func);
   return setTimeout(func, 0);
-};
+}, "_defer");
 var Levenshtein = {
   /**
    * Calculate levenshtein distance of the two strings.
@@ -69059,7 +70099,7 @@ var Levenshtein = {
     nextCol = 1;
     i = 0;
     j = -1;
-    const __calculate = function() {
+    const __calculate = /* @__PURE__ */ __name(function() {
       startTime = (/* @__PURE__ */ new Date()).valueOf();
       currentTime = startTime;
       while (currentTime - startTime < 1e3) {
@@ -69089,7 +70129,7 @@ var Levenshtein = {
         }
       }
       _defer(__calculate);
-    };
+    }, "__calculate");
     __calculate();
   }
 };
@@ -69100,6 +70140,9 @@ var import_coininfo5 = __toESM(require_coininfo(), 1);
 var import_bip32_utils = __toESM(require_bip32_utils(), 1);
 var import_bchaddrjs_slp = __toESM(require_bchaddr(), 1);
 var HDNode = class {
+  static {
+    __name(this, "HDNode");
+  }
   constructor(address) {
     this._address = address;
   }
@@ -69840,6 +70883,9 @@ var opcodes = {
   OP_INVALIDOPCODE: 255
 };
 var Script = class {
+  static {
+    __name(this, "Script");
+  }
   constructor() {
     this.opcodes = opcodes;
     this.nullData = import_bitcoincashjs_lib9.default.script.nullData;
@@ -70074,6 +71120,9 @@ var script_default = Script;
 
 // node_modules/@psf/bch-js/src/price.js
 var Price = class {
+  static {
+    __name(this, "Price");
+  }
   constructor(config) {
     this.restURL = config.restURL;
     this.authToken = config.authToken;
@@ -70236,6 +71285,9 @@ var price_default = Price;
 // node_modules/@psf/bch-js/src/schnorr.js
 var import_bip_schnorr = __toESM(require_src6(), 1);
 var Schnorr = class {
+  static {
+    __name(this, "Schnorr");
+  }
   constructor(config) {
     this.restURL = config.restURL;
     this.authToken = config.authToken;
@@ -70714,6 +71766,9 @@ var schnorr_default = Schnorr;
 var import_bchaddrjs_slp2 = __toESM(require_bchaddr(), 1);
 var bchAddress;
 var Address2 = class extends address_default {
+  static {
+    __name(this, "Address");
+  }
   constructor(config) {
     super(config);
     this.restURL = config.restURL;
@@ -71360,6 +72415,9 @@ var address_default2 = Address2;
 // node_modules/@psf/bch-js/src/slp/ecpair.js
 var import_bchaddrjs_slp3 = __toESM(require_bchaddr(), 1);
 var ECPair2 = class extends ecpair_default {
+  static {
+    __name(this, "ECPair");
+  }
   /*
   constructor(restURL) {
     super(restURL)
@@ -71537,6 +72595,7 @@ function clone(configObject) {
       x.c = [x.e = 0];
     }
   }
+  __name(BigNumber2, "BigNumber");
   BigNumber2.clone = clone;
   BigNumber2.ROUND_UP = 0;
   BigNumber2.ROUND_DOWN = 1;
@@ -71788,6 +72847,7 @@ function clone(configObject) {
       }
       return arr.reverse();
     }
+    __name(toBaseOut, "toBaseOut");
     return function(str, baseIn, baseOut, sign2, callerIsToString) {
       var alphabet, d, e, k, r, x, xc, y, i = str.indexOf("."), dp = DECIMAL_PLACES, rm = ROUNDING_MODE;
       if (i >= 0) {
@@ -71864,6 +72924,7 @@ function clone(configObject) {
         x = [carry].concat(x);
       return x;
     }
+    __name(multiply, "multiply");
     function compare2(a, b, aL, bL) {
       var i, cmp;
       if (aL != bL) {
@@ -71878,6 +72939,7 @@ function clone(configObject) {
       }
       return cmp;
     }
+    __name(compare2, "compare");
     function subtract(a, b, aL, base) {
       var i = 0;
       for (; aL--; ) {
@@ -71888,6 +72950,7 @@ function clone(configObject) {
       for (; !a[0] && a.length > 1; a.splice(0, 1))
         ;
     }
+    __name(subtract, "subtract");
     return function(x, y, dp, rm, base) {
       var cmp, e, i, more, n, prod, prodL, q, qc, rem, remL, rem0, xi, xL, yc0, yL, yz, s = x.s == y.s ? 1 : -1, xc = x.c, yc = y.c;
       if (!xc || !xc[0] || !yc || !yc[0]) {
@@ -72044,6 +73107,7 @@ function clone(configObject) {
     }
     return n.s < 0 && c0 ? "-" + str : str;
   }
+  __name(format, "format");
   function maxOrMin(args, n) {
     var k, y, i = 1, x = new BigNumber2(args[0]);
     for (; i < args.length; i++) {
@@ -72054,6 +73118,7 @@ function clone(configObject) {
     }
     return x;
   }
+  __name(maxOrMin, "maxOrMin");
   function normalise(n, c, e) {
     var i = 1, j = c.length;
     for (; !c[--j]; c.pop())
@@ -72070,6 +73135,7 @@ function clone(configObject) {
     }
     return n;
   }
+  __name(normalise, "normalise");
   parseNumeric = /* @__PURE__ */ function() {
     var basePrefix = /^(-?)0([xbo])(?=\w[\w.]*$)/i, dotAfter = /^([^.]+)\.$/, dotBefore = /^\.([^.]+)$/, isInfinityOrNaN = /^-?(Infinity|NaN)$/, whitespaceOrPlus = /^\s*\+(?=[\w.])|^\s+|\s+$/g;
     return function(x, str, isNum, b) {
@@ -72191,6 +73257,7 @@ function clone(configObject) {
     }
     return x;
   }
+  __name(round, "round");
   function valueOf(n) {
     var str, e = n.e;
     if (e === null)
@@ -72199,6 +73266,7 @@ function clone(configObject) {
     str = e <= TO_EXP_NEG || e >= TO_EXP_POS ? toExponential(str, e) : toFixedPoint(str, e, "0");
     return n.s < 0 ? "-" + str : str;
   }
+  __name(valueOf, "valueOf");
   P.absoluteValue = P.abs = function() {
     var x = new BigNumber2(this);
     if (x.s < 0)
@@ -72788,10 +73856,12 @@ function clone(configObject) {
     BigNumber2.set(configObject);
   return BigNumber2;
 }
+__name(clone, "clone");
 function bitFloor(n) {
   var i = n | 0;
   return n > 0 || n === i ? i : i - 1;
 }
+__name(bitFloor, "bitFloor");
 function coeffToString(a) {
   var s, z, i = 1, j = a.length, r = a[0] + "";
   for (; i < j; ) {
@@ -72805,6 +73875,7 @@ function coeffToString(a) {
     ;
   return r.slice(0, j + 1 || 1);
 }
+__name(coeffToString, "coeffToString");
 function compare(x, y) {
   var a, b, xc = x.c, yc = y.c, i = x.s, j = y.s, k = x.e, l = y.e;
   if (!i || !j)
@@ -72827,18 +73898,22 @@ function compare(x, y) {
       return xc[i] > yc[i] ^ a ? 1 : -1;
   return k == l ? 0 : k > l ^ a ? 1 : -1;
 }
+__name(compare, "compare");
 function intCheck(n, min, max, name) {
   if (n < min || n > max || n !== mathfloor(n)) {
     throw Error(bignumberError + (name || "Argument") + (typeof n == "number" ? n < min || n > max ? " out of range: " : " not an integer: " : " not a primitive number: ") + String(n));
   }
 }
+__name(intCheck, "intCheck");
 function isOdd(n) {
   var k = n.c.length - 1;
   return bitFloor(n.e / LOG_BASE) == k && n.c[k] % 2 != 0;
 }
+__name(isOdd, "isOdd");
 function toExponential(str, e) {
   return (str.length > 1 ? str.charAt(0) + "." + str.slice(1) : str) + (e < 0 ? "e" : "e+") + e;
 }
+__name(toExponential, "toExponential");
 function toFixedPoint(str, e, z) {
   var len, zs;
   if (e < 0) {
@@ -72857,6 +73932,7 @@ function toFixedPoint(str, e, z) {
   }
   return str;
 }
+__name(toFixedPoint, "toFixedPoint");
 var BigNumber = clone();
 var bignumber_default = BigNumber;
 
@@ -72865,6 +73941,9 @@ var import_slp_mdm = __toESM(require_dist2(), 1);
 var addy;
 var _this;
 var TokenType1 = class {
+  static {
+    __name(this, "TokenType1");
+  }
   constructor(config) {
     this.restURL = config.restURL;
     this.authToken = config.authToken;
@@ -73244,6 +74323,9 @@ var tokentype1_default = TokenType1;
 var import_slp_mdm2 = __toESM(require_dist2(), 1);
 var addy2;
 var Nft1 = class {
+  static {
+    __name(this, "Nft1");
+  }
   constructor(config) {
     this.restURL = config.restURL;
     addy2 = new address_default2(config);
@@ -73574,6 +74656,9 @@ var nft1_default = Nft1;
 var import_slp_parser = __toESM(require_dist3(), 1);
 var _this2;
 var Utils = class {
+  static {
+    __name(this, "Utils");
+  }
   constructor(config = {}) {
     this.restURL = config.restURL;
     this.slpParser = import_slp_parser.default;
@@ -73701,6 +74786,9 @@ var utils_default2 = Utils;
 
 // node_modules/@psf/bch-js/src/slp/slp.js
 var SLP = class {
+  static {
+    __name(this, "SLP");
+  }
   constructor(config) {
     this.restURL = config.restURL;
     this.authToken = config.authToken;
@@ -73721,6 +74809,9 @@ var slp_default = SLP;
 // node_modules/@psf/bch-js/src/encryption.js
 var _this3;
 var Encryption = class {
+  static {
+    __name(this, "Encryption");
+  }
   constructor(config) {
     this.restURL = config.restURL;
     this.authToken = config.authToken;
@@ -73776,6 +74867,9 @@ var encryption_default = Encryption;
 
 // node_modules/@psf/bch-js/src/psf-slp-indexer.js
 var PsfSlpIndexer = class {
+  static {
+    __name(this, "PsfSlpIndexer");
+  }
   constructor(config = {}) {
     this.restURL = config.restURL;
     this.authToken = config.authToken;
@@ -74247,6 +75341,9 @@ var psf_slp_indexer_default = PsfSlpIndexer;
 
 // node_modules/@psf/bch-js/src/utxo.js
 var UTXO = class {
+  static {
+    __name(this, "UTXO");
+  }
   constructor(config = {}) {
     this.electrumx = new electrumx_default(config);
     this.slp = new slp_default(config);
@@ -74557,6 +75654,9 @@ var utxo_default = UTXO;
 
 // node_modules/@psf/bch-js/src/transaction.js
 var Transaction = class {
+  static {
+    __name(this, "Transaction");
+  }
   constructor(config = {}) {
     this.slpUtils = new utils_default2(config);
     this.rawTransaction = new raw_transactions_default(config);
@@ -74622,6 +75722,9 @@ var transaction_default = Transaction;
 // node_modules/@psf/bch-js/src/dsproof.js
 var _this4;
 var DSProof = class {
+  static {
+    __name(this, "DSProof");
+  }
   constructor(config) {
     this.restURL = config.restURL;
     this.authToken = config.authToken;
@@ -74690,6 +75793,9 @@ var dsproof_default = DSProof;
 
 // node_modules/@psf/bch-js/src/ecash.js
 var eCash = class {
+  static {
+    __name(this, "eCash");
+  }
   /**
    * @api eCash.toSatoshi() toSatoshi()
    * @apiName toSatoshi
@@ -74731,6 +75837,9 @@ var ecash_default = eCash;
 
 // node_modules/@psf/bch-js/src/bch-js.js
 var BCHJS = class {
+  static {
+    __name(this, "BCHJS");
+  }
   constructor(config) {
     if (config && config.restURL && config.restURL !== "") {
       this.restURL = config.restURL;
@@ -74864,11 +75973,15 @@ function getAddress(org) {
   }
   return matches[0].addresses;
 }
+__name(getAddress, "getAddress");
 var donation_default = getAddress;
 
 // lib/send-bch.js
 var PSF_DONATION = 2e3;
 var SendBCH = class {
+  static {
+    __name(this, "SendBCH");
+  }
   constructor(localConfig = {}) {
     this.bchjs = localConfig.bchjs;
     if (!this.bchjs) {
@@ -75109,6 +76222,9 @@ var send_bch_default = SendBCH;
 
 // lib/utxos.js
 var UTXOs = class {
+  static {
+    __name(this, "UTXOs");
+  }
   constructor(localConfig = {}) {
     this.bchjs = localConfig.bchjs;
     if (!this.bchjs) {
@@ -75159,6 +76275,9 @@ var utxos_default = UTXOs;
 // lib/tokens.js
 var PSF_DONATION2 = 2e3;
 var Tokens = class {
+  static {
+    __name(this, "Tokens");
+  }
   constructor(localConfig = {}) {
     this.bchjs = localConfig.bchjs;
     if (!this.bchjs) {
@@ -75532,6 +76651,9 @@ var tokens_default = Tokens;
 // lib/bch-consumer.js
 var DEFAULT_REST_URL = "https://free-bch.fullstack.cash";
 var BchApi = class {
+  static {
+    __name(this, "BchApi");
+  }
   constructor({ restURL, axios: http3 }) {
     this.restURL = restURL;
     this.axios = http3;
@@ -75642,6 +76764,9 @@ var BchApi = class {
   }
 };
 var MessageApi = class {
+  static {
+    __name(this, "MessageApi");
+  }
   constructor({ restURL, axios: http3 }) {
     this.restURL = restURL;
     this.axios = http3;
@@ -75658,6 +76783,9 @@ var MessageApi = class {
   }
 };
 var BchConsumer = class {
+  static {
+    __name(this, "BchConsumer");
+  }
   constructor(localConfig = {}) {
     this.restURL = localConfig.restURL || DEFAULT_REST_URL;
     const http3 = localConfig.axios || axios_default;
@@ -75669,6 +76797,9 @@ var bch_consumer_default = BchConsumer;
 
 // lib/adapters/router.js
 var AdapterRouter = class {
+  static {
+    __name(this, "AdapterRouter");
+  }
   constructor(localConfig = {}) {
     this.bchjs = localConfig.bchjs;
     if (!this.bchjs) {
@@ -75987,6 +77118,9 @@ var router_default = AdapterRouter;
 // lib/op-return.js
 var PSF_DONATION3 = 2e3;
 var OpReturn = class {
+  static {
+    __name(this, "OpReturn");
+  }
   constructor(localConfig = {}) {
     this.bchjs = localConfig.bchjs;
     if (!this.bchjs) {
@@ -76136,23 +77270,29 @@ var import_eventemitter3 = __toESM(require_eventemitter3(), 1);
 
 // node_modules/p-timeout/index.js
 var TimeoutError = class extends Error {
+  static {
+    __name(this, "TimeoutError");
+  }
   constructor(message) {
     super(message);
     this.name = "TimeoutError";
   }
 };
 var AbortError = class extends Error {
+  static {
+    __name(this, "AbortError");
+  }
   constructor(message) {
     super();
     this.name = "AbortError";
     this.message = message;
   }
 };
-var getDOMException = (errorMessage) => globalThis.DOMException === void 0 ? new AbortError(errorMessage) : new DOMException(errorMessage);
-var getAbortedReason = (signal) => {
+var getDOMException = /* @__PURE__ */ __name((errorMessage) => globalThis.DOMException === void 0 ? new AbortError(errorMessage) : new DOMException(errorMessage), "getDOMException");
+var getAbortedReason = /* @__PURE__ */ __name((signal) => {
   const reason = signal.reason === void 0 ? getDOMException("This operation was aborted.") : signal.reason;
   return reason instanceof Error ? reason : getDOMException(reason);
-};
+}, "getAbortedReason");
 function pTimeout(promise, milliseconds, fallback, options) {
   let timer;
   const cancelablePromise = new Promise((resolve, reject) => {
@@ -76208,6 +77348,7 @@ function pTimeout(promise, milliseconds, fallback, options) {
   };
   return cancelablePromise;
 }
+__name(pTimeout, "pTimeout");
 
 // node_modules/p-queue/dist/lower-bound.js
 function lowerBound(array, value, comparator) {
@@ -76225,6 +77366,7 @@ function lowerBound(array, value, comparator) {
   }
   return first;
 }
+__name(lowerBound, "lowerBound");
 
 // node_modules/p-queue/dist/priority-queue.js
 var __classPrivateFieldGet = function(receiver, state, kind, f) {
@@ -76236,6 +77378,9 @@ var __classPrivateFieldGet = function(receiver, state, kind, f) {
 };
 var _PriorityQueue_queue;
 var PriorityQueue = class {
+  static {
+    __name(this, "PriorityQueue");
+  }
   constructor() {
     _PriorityQueue_queue.set(this, []);
   }
@@ -76313,8 +77458,14 @@ var _PQueue_processQueue;
 var _PQueue_onEvent;
 var timeoutError = new TimeoutError();
 var AbortError2 = class extends Error {
+  static {
+    __name(this, "AbortError");
+  }
 };
 var PQueue = class extends import_eventemitter3.default {
+  static {
+    __name(this, "PQueue");
+  }
   constructor(options) {
     var _a, _b, _c, _d;
     super();
@@ -76380,7 +77531,7 @@ var PQueue = class extends import_eventemitter3.default {
   */
   async add(fn, options = {}) {
     return new Promise((resolve, reject) => {
-      const run = async () => {
+      const run = /* @__PURE__ */ __name(async () => {
         var _a;
         var _b, _c;
         __classPrivateFieldSet(this, _PQueue_pendingCount, (_b = __classPrivateFieldGet2(this, _PQueue_pendingCount, "f"), _b++, _b), "f");
@@ -76404,7 +77555,7 @@ var PQueue = class extends import_eventemitter3.default {
           this.emit("error", error);
         }
         __classPrivateFieldGet2(this, _PQueue_instances, "m", _PQueue_next).call(this);
-      };
+      }, "run");
       __classPrivateFieldGet2(this, _PQueue_queue, "f").enqueue(run, options);
       __classPrivateFieldGet2(this, _PQueue_instances, "m", _PQueue_tryToStartAnother).call(this);
       this.emit("add");
@@ -76503,25 +77654,25 @@ var PQueue = class extends import_eventemitter3.default {
     return __classPrivateFieldGet2(this, _PQueue_isPaused, "f");
   }
 };
-_PQueue_carryoverConcurrencyCount = /* @__PURE__ */ new WeakMap(), _PQueue_isIntervalIgnored = /* @__PURE__ */ new WeakMap(), _PQueue_intervalCount = /* @__PURE__ */ new WeakMap(), _PQueue_intervalCap = /* @__PURE__ */ new WeakMap(), _PQueue_interval = /* @__PURE__ */ new WeakMap(), _PQueue_intervalEnd = /* @__PURE__ */ new WeakMap(), _PQueue_intervalId = /* @__PURE__ */ new WeakMap(), _PQueue_timeoutId = /* @__PURE__ */ new WeakMap(), _PQueue_queue = /* @__PURE__ */ new WeakMap(), _PQueue_queueClass = /* @__PURE__ */ new WeakMap(), _PQueue_pendingCount = /* @__PURE__ */ new WeakMap(), _PQueue_concurrency = /* @__PURE__ */ new WeakMap(), _PQueue_isPaused = /* @__PURE__ */ new WeakMap(), _PQueue_throwOnTimeout = /* @__PURE__ */ new WeakMap(), _PQueue_instances = /* @__PURE__ */ new WeakSet(), _PQueue_doesIntervalAllowAnother_get = function _PQueue_doesIntervalAllowAnother_get2() {
+_PQueue_carryoverConcurrencyCount = /* @__PURE__ */ new WeakMap(), _PQueue_isIntervalIgnored = /* @__PURE__ */ new WeakMap(), _PQueue_intervalCount = /* @__PURE__ */ new WeakMap(), _PQueue_intervalCap = /* @__PURE__ */ new WeakMap(), _PQueue_interval = /* @__PURE__ */ new WeakMap(), _PQueue_intervalEnd = /* @__PURE__ */ new WeakMap(), _PQueue_intervalId = /* @__PURE__ */ new WeakMap(), _PQueue_timeoutId = /* @__PURE__ */ new WeakMap(), _PQueue_queue = /* @__PURE__ */ new WeakMap(), _PQueue_queueClass = /* @__PURE__ */ new WeakMap(), _PQueue_pendingCount = /* @__PURE__ */ new WeakMap(), _PQueue_concurrency = /* @__PURE__ */ new WeakMap(), _PQueue_isPaused = /* @__PURE__ */ new WeakMap(), _PQueue_throwOnTimeout = /* @__PURE__ */ new WeakMap(), _PQueue_instances = /* @__PURE__ */ new WeakSet(), _PQueue_doesIntervalAllowAnother_get = /* @__PURE__ */ __name(function _PQueue_doesIntervalAllowAnother_get2() {
   return __classPrivateFieldGet2(this, _PQueue_isIntervalIgnored, "f") || __classPrivateFieldGet2(this, _PQueue_intervalCount, "f") < __classPrivateFieldGet2(this, _PQueue_intervalCap, "f");
-}, _PQueue_doesConcurrentAllowAnother_get = function _PQueue_doesConcurrentAllowAnother_get2() {
+}, "_PQueue_doesIntervalAllowAnother_get"), _PQueue_doesConcurrentAllowAnother_get = /* @__PURE__ */ __name(function _PQueue_doesConcurrentAllowAnother_get2() {
   return __classPrivateFieldGet2(this, _PQueue_pendingCount, "f") < __classPrivateFieldGet2(this, _PQueue_concurrency, "f");
-}, _PQueue_next = function _PQueue_next2() {
+}, "_PQueue_doesConcurrentAllowAnother_get"), _PQueue_next = /* @__PURE__ */ __name(function _PQueue_next2() {
   var _a;
   __classPrivateFieldSet(this, _PQueue_pendingCount, (_a = __classPrivateFieldGet2(this, _PQueue_pendingCount, "f"), _a--, _a), "f");
   __classPrivateFieldGet2(this, _PQueue_instances, "m", _PQueue_tryToStartAnother).call(this);
   this.emit("next");
-}, _PQueue_emitEvents = function _PQueue_emitEvents2() {
+}, "_PQueue_next"), _PQueue_emitEvents = /* @__PURE__ */ __name(function _PQueue_emitEvents2() {
   this.emit("empty");
   if (__classPrivateFieldGet2(this, _PQueue_pendingCount, "f") === 0) {
     this.emit("idle");
   }
-}, _PQueue_onResumeInterval = function _PQueue_onResumeInterval2() {
+}, "_PQueue_emitEvents"), _PQueue_onResumeInterval = /* @__PURE__ */ __name(function _PQueue_onResumeInterval2() {
   __classPrivateFieldGet2(this, _PQueue_instances, "m", _PQueue_onInterval).call(this);
   __classPrivateFieldGet2(this, _PQueue_instances, "m", _PQueue_initializeIntervalIfNeeded).call(this);
   __classPrivateFieldSet(this, _PQueue_timeoutId, void 0, "f");
-}, _PQueue_isIntervalPaused_get = function _PQueue_isIntervalPaused_get2() {
+}, "_PQueue_onResumeInterval"), _PQueue_isIntervalPaused_get = /* @__PURE__ */ __name(function _PQueue_isIntervalPaused_get2() {
   const now = Date.now();
   if (__classPrivateFieldGet2(this, _PQueue_intervalId, "f") === void 0) {
     const delay = __classPrivateFieldGet2(this, _PQueue_intervalEnd, "f") - now;
@@ -76537,7 +77688,7 @@ _PQueue_carryoverConcurrencyCount = /* @__PURE__ */ new WeakMap(), _PQueue_isInt
     }
   }
   return false;
-}, _PQueue_tryToStartAnother = function _PQueue_tryToStartAnother2() {
+}, "_PQueue_isIntervalPaused_get"), _PQueue_tryToStartAnother = /* @__PURE__ */ __name(function _PQueue_tryToStartAnother2() {
   if (__classPrivateFieldGet2(this, _PQueue_queue, "f").size === 0) {
     if (__classPrivateFieldGet2(this, _PQueue_intervalId, "f")) {
       clearInterval(__classPrivateFieldGet2(this, _PQueue_intervalId, "f"));
@@ -76562,7 +77713,7 @@ _PQueue_carryoverConcurrencyCount = /* @__PURE__ */ new WeakMap(), _PQueue_isInt
     }
   }
   return false;
-}, _PQueue_initializeIntervalIfNeeded = function _PQueue_initializeIntervalIfNeeded2() {
+}, "_PQueue_tryToStartAnother"), _PQueue_initializeIntervalIfNeeded = /* @__PURE__ */ __name(function _PQueue_initializeIntervalIfNeeded2() {
   if (__classPrivateFieldGet2(this, _PQueue_isIntervalIgnored, "f") || __classPrivateFieldGet2(this, _PQueue_intervalId, "f") !== void 0) {
     return;
   }
@@ -76570,28 +77721,28 @@ _PQueue_carryoverConcurrencyCount = /* @__PURE__ */ new WeakMap(), _PQueue_isInt
     __classPrivateFieldGet2(this, _PQueue_instances, "m", _PQueue_onInterval).call(this);
   }, __classPrivateFieldGet2(this, _PQueue_interval, "f")), "f");
   __classPrivateFieldSet(this, _PQueue_intervalEnd, Date.now() + __classPrivateFieldGet2(this, _PQueue_interval, "f"), "f");
-}, _PQueue_onInterval = function _PQueue_onInterval2() {
+}, "_PQueue_initializeIntervalIfNeeded"), _PQueue_onInterval = /* @__PURE__ */ __name(function _PQueue_onInterval2() {
   if (__classPrivateFieldGet2(this, _PQueue_intervalCount, "f") === 0 && __classPrivateFieldGet2(this, _PQueue_pendingCount, "f") === 0 && __classPrivateFieldGet2(this, _PQueue_intervalId, "f")) {
     clearInterval(__classPrivateFieldGet2(this, _PQueue_intervalId, "f"));
     __classPrivateFieldSet(this, _PQueue_intervalId, void 0, "f");
   }
   __classPrivateFieldSet(this, _PQueue_intervalCount, __classPrivateFieldGet2(this, _PQueue_carryoverConcurrencyCount, "f") ? __classPrivateFieldGet2(this, _PQueue_pendingCount, "f") : 0, "f");
   __classPrivateFieldGet2(this, _PQueue_instances, "m", _PQueue_processQueue).call(this);
-}, _PQueue_processQueue = function _PQueue_processQueue2() {
+}, "_PQueue_onInterval"), _PQueue_processQueue = /* @__PURE__ */ __name(function _PQueue_processQueue2() {
   while (__classPrivateFieldGet2(this, _PQueue_instances, "m", _PQueue_tryToStartAnother).call(this)) {
   }
-}, _PQueue_onEvent = async function _PQueue_onEvent2(event, filter2) {
+}, "_PQueue_processQueue"), _PQueue_onEvent = /* @__PURE__ */ __name(async function _PQueue_onEvent2(event, filter2) {
   return new Promise((resolve) => {
-    const listener = () => {
+    const listener = /* @__PURE__ */ __name(() => {
       if (filter2 && !filter2()) {
         return;
       }
       this.off(event, listener);
       resolve();
-    };
+    }, "listener");
     this.on(event, listener);
   });
-};
+}, "_PQueue_onEvent");
 
 // node_modules/p-retry/index.js
 var import_retry = __toESM(require_retry2(), 1);
@@ -76606,6 +77757,9 @@ var networkErrorMsgs = /* @__PURE__ */ new Set([
   // `cross-fetch`
 ]);
 var AbortError3 = class extends Error {
+  static {
+    __name(this, "AbortError");
+  }
   constructor(message) {
     super();
     if (message instanceof Error) {
@@ -76619,14 +77773,14 @@ var AbortError3 = class extends Error {
     this.message = message;
   }
 };
-var decorateErrorWithCounts = (error, attemptNumber, options) => {
+var decorateErrorWithCounts = /* @__PURE__ */ __name((error, attemptNumber, options) => {
   const retriesLeft = options.retries - (attemptNumber - 1);
   error.attemptNumber = attemptNumber;
   error.retriesLeft = retriesLeft;
   return error;
-};
-var isNetworkError = (errorMessage) => networkErrorMsgs.has(errorMessage);
-var getDOMException2 = (errorMessage) => globalThis.DOMException === void 0 ? new Error(errorMessage) : new DOMException(errorMessage);
+}, "decorateErrorWithCounts");
+var isNetworkError = /* @__PURE__ */ __name((errorMessage) => networkErrorMsgs.has(errorMessage), "isNetworkError");
+var getDOMException2 = /* @__PURE__ */ __name((errorMessage) => globalThis.DOMException === void 0 ? new Error(errorMessage) : new DOMException(errorMessage), "getDOMException");
 async function pRetry(input, options) {
   return new Promise((resolve, reject) => {
     options = {
@@ -76675,9 +77829,13 @@ async function pRetry(input, options) {
     }
   });
 }
+__name(pRetry, "pRetry");
 
 // node_modules/@chris.troutner/retry-queue/lib/retry-queue.js
 var RetryQueue = class {
+  static {
+    __name(this, "RetryQueue");
+  }
   constructor(localConfig = {}) {
     let concurrency = 1;
     this.attempts = 5;
@@ -76769,6 +77927,9 @@ var retry_queue_default2 = retry_queue_default;
 
 // lib/consolidate-utxos.js
 var ConsolidateUtxos = class {
+  static {
+    __name(this, "ConsolidateUtxos");
+  }
   constructor(wallet) {
     this.wallet = wallet;
     if (!this.wallet) {
@@ -76880,6 +78041,9 @@ var consolidate_utxos_default = ConsolidateUtxos;
 
 // index.js
 var MinimalBCHWallet = class {
+  static {
+    __name(this, "MinimalBCHWallet");
+  }
   constructor(hdPrivateKeyOrMnemonic, advancedOptions = {}) {
     this.advancedOptions = advancedOptions;
     this.hdPath = this.advancedOptions.hdPath || "m/44'/245'/0'/0/0";
