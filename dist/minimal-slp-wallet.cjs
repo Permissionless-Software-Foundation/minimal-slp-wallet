@@ -64198,6 +64198,24 @@ var Address = class {
    * bchjs.Address.toLegacyAddress('qph2v4mkxjgdqgmlyjx6njmey0ftrxlnggt9t0a6zy')
    * // mqc1tmwY2368LLGktnePzEyPAsgADxbksi
    */
+  // P2SH32 support: detect a P2SH32 cash address. A P2SH32 address has a
+  // 32-byte hash (cashaddr version byte 11: type P2SH bits 0b001 = 8, hash
+  // size bits 0b011 = 3) and commit to it with OP_HASH256, so it can not be
+  // represented in legacy base58.
+  isP2SH32Address(address) {
+    if (typeof address !== "string")
+      return false;
+    let decoded;
+    try {
+      decoded = this._decodeCashAddress(address);
+    } catch (error) {
+      return false;
+    }
+    if (!["bitcoincash", "bchtest", "bchreg"].includes(decoded.prefix)) {
+      return false;
+    }
+    return decoded.type === "P2SH" && decoded.hash.length === 32;
+  }
   // Translate address from any address format into a specific format.
   toLegacyAddress(address) {
     const { prefix, type, hash } = this._decode(address);
@@ -67785,6 +67803,11 @@ var TransactionBuilder = class _TransactionBuilder {
    *  transactionBuilder.addOutput('bitcoincash:qpuax2tarq33f86wccwlx8ge7tad2wgvqgjqlwshpw', sendAmount);
    */
   addOutput(scriptPubKey, amount) {
+    const p2sh32Script = _TransactionBuilder.p2sh32OutputScript(scriptPubKey);
+    if (p2sh32Script) {
+      this.transaction.addOutput(p2sh32Script, amount);
+      return;
+    }
     try {
       this.transaction.addOutput(
         _TransactionBuilder._address.toLegacyAddress(scriptPubKey),
@@ -67793,6 +67816,22 @@ var TransactionBuilder = class _TransactionBuilder {
     } catch (error) {
       this.transaction.addOutput(scriptPubKey, amount);
     }
+  }
+  // Build the P2SH32 locking script for a P2SH32 cash address, or return null
+  // if the input is not a P2SH32 cash address.
+  // Locking bytecode: OP_HASH256 <32-byte hash256> OP_EQUAL -> aa20<hash>87
+  static p2sh32OutputScript(address) {
+    if (typeof address !== "string")
+      return null;
+    if (!_TransactionBuilder._address || !_TransactionBuilder._address.isP2SH32Address(address)) {
+      return null;
+    }
+    const { hash } = _TransactionBuilder._address._decodeCashAddress(address);
+    return Buffer.concat([
+      Buffer.from([170, 32]),
+      Buffer.from(hash),
+      Buffer.from([135])
+    ]);
   }
   /**
    * @api Transaction-Builder.setLockTime() setLockTime()
@@ -74875,8 +74914,24 @@ var SendBCH = class {
       }
       if (!walletInfo.fee)
         walletInfo.fee = 1;
+      const txOutputs = outputs.map((receiver) => {
+        const output = Object.assign({}, receiver);
+        if (!this.bchjs.Address.isP2SH32Address(output.address))
+          return output;
+        const script = this.bchjs.TransactionBuilder.p2sh32OutputScript(
+          output.address
+        );
+        const dustFloor = Math.ceil((script.length + 148) * 3 / 100) * 100;
+        if (output.amountSat < dustFloor) {
+          console.log(
+            "P2SH32 output to " + output.address + " raised from " + output.amountSat + " to " + dustFloor + " sats (dust floor)."
+          );
+          output.amountSat = dustFloor;
+        }
+        return output;
+      });
       const { necessaryUtxos, change } = this.getNecessaryUtxosAndChange(
-        outputs,
+        txOutputs,
         utxos,
         walletInfo.fee
       );
@@ -74884,11 +74939,9 @@ var SendBCH = class {
       necessaryUtxos.forEach((utxo) => {
         transactionBuilder.addInput(utxo.tx_hash, utxo.tx_pos);
       });
-      outputs.forEach((receiver) => {
-        transactionBuilder.addOutput(
-          this.bchjs.Address.toLegacyAddress(receiver.address),
-          receiver.amountSat
-        );
+      txOutputs.forEach((receiver) => {
+        const address = this.bchjs.Address.isP2SH32Address(receiver.address) ? receiver.address : this.bchjs.Address.toLegacyAddress(receiver.address);
+        transactionBuilder.addOutput(address, receiver.amountSat);
       });
       transactionBuilder.addOutput(donation_default("psf").donations, PSF_DONATION);
       if (change && change > 546) {
